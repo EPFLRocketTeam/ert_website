@@ -70,8 +70,8 @@
 
 - name: Hugo Jorand
   position: System Engineer, Space Shot
-  image: "/board/DefaultProfile.png"
-  object_fit: "scale-down"
+  image: "/board/HugoJorand.jpg"
+  object_position: "51%"
   email: hugo.jorand@epfl.ch
   linkedin: https://linkedin.com/in/hugo-jorand-002498342/
 
