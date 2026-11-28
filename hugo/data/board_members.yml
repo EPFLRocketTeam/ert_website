@@ -61,6 +61,13 @@
   email: tea.cherbuliez@epfl.ch
   linkedin: https://linkedin.com/in/téa-cherbuliez-945588370/
 
+- name: Victor Lancieux
+  position: Space Race V board member
+  image: "/board/VictorLancieux.jpg"
+  object_position: "51%"
+  email: victor.lancieux@epfl.ch
+  linkedin: https://www.linkedin.com/in/victorlancieux/
+
 - name: Hugo Jorand
   position: System Engineer, Space Shot
   image: "/board/DefaultProfile.png"
