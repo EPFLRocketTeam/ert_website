@@ -85,7 +85,7 @@
 - name: Pedro Soares
   position: System Engineer, Propulsion
   image: "/board/PedroSoares.jpg"
-  object_fit: "scale-down"
+  object_position: "51%"
   email: pedro.oliveiradebritorodriguessoares@epfl.ch
 
 - name: Celestin Balas
