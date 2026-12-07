@@ -31,15 +31,19 @@
         </a>
       </li>
       {{ range .Site.Menus.main.ByWeight }}
+      {{ $children := slice }}
+      {{ with .Page }}
+      {{ $children = .Params.children }}
+      {{ end }}
       <!--li class="desktop-menu-item"><a href="{{ .URL }}">{{ .Name }}</a></li-->
       <li class="desktop-menu-item">
-        <a href="{{ .URL }}">{{ .Name }}{{ if .Page.Params.children }} ▾{{
+        <a href="{{ .URL }}">{{ .Name }}{{ if $children }} ▾{{
           end
         }}</a
         >
-        {{ if .Page.Params.children }}
+        {{ if $children }}
         <ul class="submenu">
-          {{ range .Page.Params.children }}
+          {{ range $children }}
           <li class="submenu-item">
             <a class="submenu-item-text" href="{{ .url }}">{{ .name }}</a>
           </li>
@@ -57,28 +61,41 @@
       {{ end }}
 
       <!-- Create a link to every translation -->
-      {{ range where .Site.Languages "Lang" "!=" .Page.Lang }}
-      {{ with (index $translations .Lang) }}
+      {{ range where hugo.Sites "Language.Lang" "!=" .Page.Lang }}
+      {{ $languageSite := . }}
+      {{ with (index $translations $languageSite.Language.Lang) }}
       <li><a class="desktop-menu-item" href="{{ .RelPermalink }}">{{
         .Language.LanguageName
       }}</a></li>
       {{ else }}
       <!-- The complicated setup was necessary to make a grayed out link -->
-      {{ if not .Params.hideUntranslated }}
+      {{ if not $.Params.hideUntranslated }}
       <a class="disabled desktop-menu-item" role="link" aria-disabled="true">{{
-        .LanguageName
+        $languageSite.Language.LanguageName
       }}</a>
       {{ end }}
       {{ end }}
       {{ end }}
       <li>
-        <button id="menuButton" class="menu-icon" onclick="toggleMenu()">
-          ☰
+        <button
+          id="menuButton"
+          class="menu-icon"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          onclick="toggleMenu()"
+        >
+          <span class="menu-icon-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </li>
     </ul>
 
-    <div class="mobile-menu-items">
+    <div id="mobileMenu" class="mobile-menu-items">
       {{ range .Site.Menus.main.ByWeight }}
       <a href="{{ .URL }}">{{ .Name }}</a>
       {{ end }}
@@ -90,22 +107,30 @@
       {{ end }}
 
       <!-- Create a link to every translation -->
-      {{ range where .Site.Languages "Lang" "!=" .Page.Lang }}
-      {{ with (index $translations .Lang) }}
+      {{ range where hugo.Sites "Language.Lang" "!=" .Page.Lang }}
+      {{ $languageSite := . }}
+      {{ with (index $translations $languageSite.Language.Lang) }}
       <li class="mobile-menu-item-translation">
         <a href="{{ .RelPermalink }}">{{ .Language.LanguageName }}</a>
       </li>
       {{ else }}
       <!-- The complicated setup was necessary to make a grayed out link -->
-      {{ if not .Params.hideUntranslated }}
+      {{ if not $.Params.hideUntranslated }}
       <a class="disabled desktop-menu-item" role="link" aria-disabled="true">{{
-        .LanguageName
+        $languageSite.Language.LanguageName
       }}</a>
       {{ end }}
       {{ end }}
       {{ end }}
     </div>
   </nav>
+  <button
+    type="button"
+    class="mobile-menu-backdrop"
+    aria-label="Close menu"
+    tabindex="-1"
+    onclick="closeMenu()"
+  ></button>
 
   <div class="header-content-wrapper">
     <div class="header-content-flex-container">

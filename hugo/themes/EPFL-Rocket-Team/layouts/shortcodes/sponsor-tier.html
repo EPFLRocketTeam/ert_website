@@ -1,5 +1,5 @@
 {{ $tier := .Get "tier" }}
-{{ $sponsors := index site.Data.sponsors $tier }}
+{{ $sponsors := index hugo.Data.sponsors $tier }}
 <div class="{{ $tier }}-box">
   <span class="{{ $tier }}-label">{{ $sponsors.label }}</span>
   <div class="{{ $tier }}-sponsors">

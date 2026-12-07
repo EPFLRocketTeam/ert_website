@@ -1,3 +1,4 @@
+{{ $boardMemberCount := len hugo.Data.board_members }}
 <div style="margin-left: 30px; width: auto; margin-right: 0; position: relative">
   <div class="desktop-only" style="height: 718px;">
     <h1 style="width: 40%;">
@@ -34,6 +35,7 @@
                  linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%), 
                  linear-gradient(203deg, rgba(0, 0, 0, 0.3) 43%, rgba(0, 0, 0, 0.5) 68%), 
                  url('/board/ERT.png');
+                 background-color: #222222;
                  background-blend-mode: multiply, multiply, normal;
                  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
                  background-size: contain;
@@ -56,7 +58,7 @@
           </div>
           <div
               style="color: #F6F6F6; font-size: 16px; font-family: Aspekta; font-weight: 400; line-height: 20px; word-wrap: break-word">
-            The board is composed of 19 members.</div>
+            The board is composed of {{ $boardMemberCount }} {{ if eq $boardMemberCount 1 }}member{{ else }}members{{ end }}.</div>
         </div>
       </div>
     </a>
@@ -73,7 +75,7 @@
   <div style="display: flex">
     <a href="/about/board/" class="card" x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false">
 
-      <div class="card-bg" style="background-image: url('/board/ERT.png'); transform: scale(1);" x-bind:style="{ transform: open ? 'scale(1.1)' : 'scale(1)' }"></div>
+      <div class="card-bg" style="background-color: #222222; background-image: url('/board/ERT.png'); transform: scale(1);" x-bind:style="{ transform: open ? 'scale(1.1)' : 'scale(1)' }"></div>
 
 
       <div class="card-overlay"></div>
@@ -83,7 +85,7 @@
         <h3 class="card-title" :class="{ 'title-up': open }">Board</h3>
 
         <div x-collapse="" x-show="open" style="height: 0px; overflow: hidden; display: none;" hidden="">
-          <p class="card-desc">The board is composed of 19 members.</p>
+          <p class="card-desc">The board is composed of {{ $boardMemberCount }} {{ if eq $boardMemberCount 1 }}member{{ else }}members{{ end }}.</p>
         </div>
       </div>
     </a>

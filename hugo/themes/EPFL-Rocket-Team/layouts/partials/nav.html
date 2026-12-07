@@ -10,13 +10,14 @@
 {{ end }}
 
 <!-- Create a link to every translation -->
-{{ range where .Site.Languages "Lang" "!=" .Page.Lang }}
-  {{ with (index $translations .Lang) }}
+{{ range where hugo.Sites "Language.Lang" "!=" .Page.Lang }}
+  {{ $languageSite := . }}
+  {{ with (index $translations $languageSite.Language.Lang) }}
     <a href="{{ .RelPermalink }}">{{ .Language.LanguageName }}</a>
   {{ else }}
     <!-- The complicated setup was necessary to make a grayed out link -->
-    {{ if not .Params.hideUntranslated }}
-      <a class="disabled" role="link" aria-disabled="true">{{ .LanguageName }}</a>
+    {{ if not $.Params.hideUntranslated }}
+      <a class="disabled" role="link" aria-disabled="true">{{ $languageSite.Language.LanguageName }}</a>
     {{ end }}
   {{ end }}
 {{ end }}
