@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 
-FROM hugomods/hugo:exts AS builder
+# hugo.Sites and hugo.Data require Hugo 0.156 or newer.
+FROM hugomods/hugo:nightly AS builder
 
 WORKDIR /src
 COPY . .

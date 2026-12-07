@@ -35,6 +35,8 @@ Dokploy builds the website from the Compose file at `hugo/compose.yml`. Configur
 
 The Compose service uses `context: .` and `dockerfile: Dockerfile`, so its build context is the `hugo/` directory. The Dockerfile runs `hugo --minify --destination /site`, then copies the generated site into Nginx. The container serves the static site on port `80`; Compose does not publish a host port because Dokploy routes traffic to the service through its proxy. Configure the site domain to target the `website` service on port `80`.
 
+The builder uses `hugomods/hugo:nightly` (currently Hugo `0.166.0-DEV`). Keep it at Hugo `0.156` or newer because the templates use the `hugo.Sites` and `hugo.Data` APIs.
+
 Dokploy builds and deploys the configured Git revision when a deployment is triggered. Automatic deploy-on-push depends on the repository and branch settings configured in Dokploy.
 
 The Hugo `.dockerignore` excludes generated output, local Node/TinaCMS artifacts, editor files, and `.env` secrets from the image build context.
