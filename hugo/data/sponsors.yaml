@@ -73,6 +73,9 @@ bronze:
     - link: https://www.cfturbo.com/
       image: /images/originalQuality/CFturbo.png
       alt: CFturbo
+    - link: https://aisler.net
+      image: /images/originalQuality/AISLER.png
+      alt: Aisler
 support:
   label: SUPPORT
   sponsors:

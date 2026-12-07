@@ -1,0 +1,8 @@
+<h5>{{ .Get "name" }}</h5>
+{{ .Inner | markdownify }}
+<p>
+  {{ with .Get "professor" }}<b>Professor:</b> {{ . }}<br>{{ end }}
+  {{ with .Get "professors" }}<b>Professors:</b> {{ . }}<br>{{ end }}
+  {{ with .Get "skills" }}<b>Skills:</b> {{ . }}{{ end }}
+  {{ with .Get "credits" }}<br><b>Credits:</b> {{ . }}{{ end }}
+</p>
