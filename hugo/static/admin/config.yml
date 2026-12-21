@@ -366,6 +366,7 @@ collections:
         preview_path: "/join-us/"
         fields:
           - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text", required: false }
           - { label: "Header Title", name: "header_title", widget: "string", required: false }
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
@@ -382,6 +383,7 @@ collections:
         preview_path: "/join-us/open-positions/"
         fields:
           - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "SEO Description", name: "description", widget: "text", required: false }
           - { label: "Header Title", name: "header_title", widget: "string", required: false }
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }

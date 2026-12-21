@@ -1,5 +1,6 @@
 ---
 title: "Open Positions"
+description: "Browse open positions at the EPFL Rocket Team across management, competition rocketry, Icarus, Plasma, and Space Race."
 header_title: "OPEN POSITIONS"
 header_text: "‎ "
 header_background: ""
