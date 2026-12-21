@@ -29,7 +29,8 @@
 
 {{- if or (.HasShortcode "swiper") (.HasShortcode "photo-gallery") (.HasShortcode "testimonials") (.HasShortcode "shop") }}
 <!-- Swiper.js -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
 <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script defer src="/swiper-initialisation.js"></script>
 {{- end }}

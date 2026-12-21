@@ -4,19 +4,19 @@
     <div id="our-projects">
         <div class="our-project-list">
             <div class="zero-margin highlighted-project" id="op-firehorn" data-project-image="/images/op/op_firehorn.webp" data-project-model>
-                <h1 class="zero-margin">Firehorn II</h1>
+                <h3 class="zero-margin">Firehorn II</h3>
                 <p class="zero-margin">Designing and manufacturing a supersonic bi-liquid rocket for international competitions</p>
             </div>
             <div id="op-spacerace" data-project-image="/images/op/op_spacerace.webp">
-                <h1 class="zero-margin">Space Race</h1>
+                <h3 class="zero-margin">Space Race</h3>
                 <p class="zero-margin">Training students in aerospace technologies</p>
             </div>
             <div id="op-icarus" data-project-image="/images/op/op_icarus.webp">
-                <h1 class="zero-margin">Icarus</h1>
+                <h3 class="zero-margin">Icarus</h3>
                 <p class="zero-margin">Developing efficient GNC algorithms for a re-landing systems</p>
             </div>
             <div id="op-plasma" data-project-image="/images/op/op_plasma.webp">
-                <h1 class="zero-margin">Plasma</h1>
+                <h3 class="zero-margin">Plasma</h3>
                 <p class="zero-margin">Develops and tests student-built plasma propulsion systems</p>
             </div>
         </div>
@@ -46,8 +46,13 @@
   .op-model.is-visible { opacity: 1; visibility: visible; }
   .our-project-list > div { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .our-project-list > div:focus-visible { outline: 2px solid #da291c; outline-offset: 4px; border-radius: 6px; }
+  .our-project-list h3 { font-family: 'Aspekta'; font-size: 64px; }
+  @media (max-width: 1280px) {
+    .our-project-list h3 { font-size: 50px; }
+  }
   @media (max-width: 744px) {
     .op-model { height: 180px; }
+    .our-project-list h3 { font-size: 24px; }
   }
 </style>
 <script>
@@ -170,7 +175,7 @@
       if (!entries[0].isIntersecting) return;
       io.disconnect();
       whenIdle(loadModel);
-    }, { rootMargin: "300px" });
+    }, { threshold: 0.05 });
     io.observe(section);
   }
 
