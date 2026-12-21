@@ -132,7 +132,7 @@ PDF.js 5.4.394 is self-hosted in `static/vendor/pdfjs/` with its Apache-2.0 lice
 
 ## Development Workflow
 
-1. Create/edit content in `content/` or `data/`
+1. Create/edit content in `content/` or `data/` (directly or via Sveltia CMS at `/admin/`, configured in `static/admin/config.yml`)
 2. Run `hugo server -D` to preview changes
 3. Build for production with `hugo`
 4. Commit changes to git

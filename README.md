@@ -50,6 +50,19 @@ The Hugo `.dockerignore` excludes generated output, editor files, and `.env` sec
 
 Run `hugo --minify` from `hugo/` to generate a production build in `hugo/public/`.
 
+## Sveltia CMS (`/admin/`)
+
+A browser-based content editor powered by **Sveltia CMS** is served as static files from `hugo/static/admin/` (no Node build step required).
+
+- Configuration: `hugo/static/admin/config.yml`
+- Editable collections:
+  - **Team & Sponsors**: `hugo/data/board_members.yml` (photos in `hugo/static/board/`) and `hugo/data/sponsors.yaml` (logos in `hugo/static/images/originalQuality/`)
+  - **Projects**: `hugo/content/projects/` (overview page + individual projects with specs, highlights, FAQ, and call-to-action banners)
+  - **Pages**: all standalone pages under `hugo/content/`
+  - **Posts**: `hugo/content/posts/`
+- **Local editing**: run `hugo server -D` and open `http://localhost:1313/admin/` in a Chromium browser to edit the local repository directly, or sign in with a GitHub Personal Access Token.
+- **Production GitHub login**: to enable one-click "Sign in with GitHub" at `https://epflrocketteam.ch/admin/` (without Personal Access Tokens), deploy a GitHub OAuth proxy (e.g. `sveltia-cms-auth` on Cloudflare Workers or as a companion service in Dokploy) and set `backend.base_url` in `hugo/static/admin/config.yml`.
+
 ## Validation
 
 There is no automated test suite configured. A Hugo production build (`hugo --minify`) validates templates and generates the site; the Dokploy Docker build runs the same Hugo production build inside its builder stage.

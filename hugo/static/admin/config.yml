@@ -1,108 +1,404 @@
- # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
 backend:
   name: github
   repo: EPFLRocketTeam/ert_website
   branch: main
 
-media_folder: "hugo/static/images/uploads" # Media files will be stored in the repo under static/images/uploads
-public_folder: "/images/uploads" # The src attribute for uploaded media will begin with /images/uploads
+site_url: https://epflrocketteam.ch
+logo_url: /icons/favicon.png
+
+media_folder: "hugo/static/images"
+public_folder: "/images"
+
+output:
+  omit_empty_optional_fields: true
+
+# Reusable field definitions
+x-fields:
+  cta: &cta_field
+    label: "Call to Action Banner"
+    name: "callToAction"
+    widget: "object"
+    required: false
+    collapsed: true
+    fields:
+      - { label: "Banner Text", name: "text", widget: "string", required: false }
+      - { label: "Button Label", name: "action", widget: "string", required: false }
+      - { label: "Button Link", name: "link", widget: "string", required: false, hint: "Optional URL or mailto: link (defaults to /join-us/ if left empty)" }
+
+  children: &children_field
+    label: "Sub-Navigation Links"
+    name: "children"
+    widget: "list"
+    label_singular: "Link"
+    summary: "{{name}} ({{url}})"
+    required: false
+    collapsed: true
+    fields:
+      - { label: "Label", name: "name", widget: "string" }
+      - { label: "URL", name: "url", widget: "string" }
+
+  sponsor_tier_fields: &sponsor_tier_fields
+    - { label: "Section Heading", name: "label", widget: "string" }
+    - label: "Sponsors"
+      name: "sponsors"
+      widget: "list"
+      label_singular: "Sponsor"
+      summary: "{{alt}}"
+      thumbnail: "image"
+      collapsed: true
+      fields:
+        - { label: "Sponsor Name", name: "alt", widget: "string" }
+        - { label: "Logo", name: "image", widget: "image" }
+        - { label: "Website URL", name: "link", widget: "string" }
 
 collections:
-  - name: "home" # Used in routes, e.g., /admin/collections/blog
-    label: "Homepage" # Used in the UI
-    folder: "hugo/content/" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's root _index.md file
-    create: false # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
+  # =========================================================================
+  # Structured YAML data files (Board Members & Sponsors)
+  # =========================================================================
+  - name: "data"
+    label: "Team & Sponsors"
+    icon: "groups"
+    description: "Manage board member cards and sponsor logos/tiers."
+    files:
+      - name: "board_members"
+        label: "Board Members"
+        icon: "badge"
+        file: "hugo/data/board_members.yml"
+        format: "yaml"
+        media_folder: "hugo/static/board"
+        public_folder: "/board"
+        preview_path: "/about/board/"
+        editor:
+          preview: false
+        fields:
+          - label: "Board Members"
+            name: "members"
+            widget: "list"
+            root: true
+            label_singular: "Board Member"
+            summary: "{{name}} — {{position}}"
+            thumbnail: "image"
+            collapsed: true
+            fields:
+              - { label: "Full Name", name: "name", widget: "string" }
+              - { label: "Position / Role", name: "position", widget: "string" }
+              - { label: "Photo", name: "image", widget: "image", default: "/board/DefaultProfile.png" }
+              - { label: "Photo Vertical Crop", name: "object_position", widget: "string", required: false, hint: "Optional CSS vertical position, e.g. 50% (center) or 58%" }
+              - label: "Photo Fit"
+                name: "object_fit"
+                widget: "select"
+                required: false
+                options: ["cover", "contain", "scale-down"]
+                hint: "Leave empty for default crop; use scale-down for the default silhouette"
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+
+      - name: "sponsors"
+        label: "Sponsors"
+        icon: "handshake"
+        file: "hugo/data/sponsors.yaml"
+        format: "yaml"
+        media_folder: "hugo/static/images/originalQuality"
+        public_folder: "/images/originalQuality"
+        preview_path: "/sponsors/"
+        editor:
+          preview: false
+        fields:
+          - label: "Main / Prestige Sponsors"
+            name: "prestige"
+            widget: "object"
+            collapsed: true
+            fields: *sponsor_tier_fields
+          - label: "Gold Sponsors"
+            name: "gold"
+            widget: "object"
+            collapsed: true
+            fields: *sponsor_tier_fields
+          - label: "Silver Sponsors"
+            name: "silver"
+            widget: "object"
+            collapsed: true
+            fields: *sponsor_tier_fields
+          - label: "Bronze Sponsors"
+            name: "bronze"
+            widget: "object"
+            collapsed: true
+            fields: *sponsor_tier_fields
+          - label: "Support Partners"
+            name: "support"
+            widget: "object"
+            collapsed: true
+            fields: *sponsor_tier_fields
+
+  # =========================================================================
+  # Projects (overview + individual project pages)
+  # =========================================================================
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    icon: "rocket_launch"
+    description: "Edit existing rocket projects or create a new project page."
+    folder: "hugo/content/projects"
+    path: "{{slug}}/_index"
+    create: true
+    thumbnail: "header_background"
+    summary: "{{title}}"
+    preview_path: "/projects/{{dirname}}/"
+    index_file:
+      label: "Projects Overview Page"
+      icon: "home"
+      summary: "Projects Overview Page"
+      fields:
+        - { label: "Page Title", name: "title", widget: "string" }
+        - { label: "Header Title", name: "header_title", widget: "string", required: false }
+        - { label: "Header Description", name: "header_text", widget: "text", required: false }
+        - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+        - { label: "Date", name: "date", widget: "datetime", required: false }
+        - *cta_field
+        - *children_field
+        - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"], hint: "Use Raw mode when editing Hugo shortcodes like {{< ... >}}." }
+        - { label: "Menu", name: "menu", widget: "string", required: false, default: "main" }
+        - { label: "Menu Order", name: "weight", widget: "number", value_type: "int", required: false, default: 2 }
+        - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+        - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+    fields:
+      - { label: "Project Name", name: "title", widget: "string" }
+      - { label: "Subtitle / Category", name: "subtitle", widget: "string", required: false, hint: "e.g. COMPETITION PROJECT, RESEARCH PROJECT, R&D PROJECT, EDUCATION PROJECT" }
+      - { label: "Header Title", name: "header_title", widget: "string", required: false }
+      - { label: "Header Description", name: "header_text", widget: "text", required: false }
+      - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - label: "Specifications"
+        name: "specs"
+        widget: "list"
+        label_singular: "Specification"
+        summary: "{{key}}: {{value}}"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Label", name: "key", widget: "string" }
+          - { label: "Value", name: "value", widget: "string" }
+      - label: "Highlights"
+        name: "highlights"
+        widget: "list"
+        label_singular: "Highlight"
+        summary: "{{key}} {{value}}"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Label / Statement", name: "key", widget: "string" }
+          - { label: "Value", name: "value", widget: "string", required: false }
+      - label: "FAQ"
+        name: "faq"
+        widget: "list"
+        label_singular: "Question"
+        summary: "{{question}}"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Question", name: "question", widget: "string" }
+          - { label: "Answer", name: "answer", widget: "text" }
+      - *cta_field
+      - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"], hint: "Use Raw mode when editing Hugo shortcodes like {{< specs >}}, {{< highlights >}}, or {{< pdf-report >}}." }
+      - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+      - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+  # =========================================================================
+  # Standalone Site Pages
+  # =========================================================================
+  - name: "pages"
+    label: "Pages"
+    icon: "description"
+    description: "Edit standalone website pages."
+    files:
+      - name: "home"
+        label: "Homepage"
+        icon: "home"
+        file: "hugo/content/_index.md"
+        preview_path: "/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Homepage uses Hugo shortcodes; keep Raw mode when editing blocks." }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 1 }
+
+      - name: "about"
+        label: "About Us"
+        icon: "info"
+        file: "hugo/content/about/_index.md"
+        preview_path: "/about/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - *children_field
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "board_page"
+        label: "Board Page (Header)"
+        icon: "badge"
+        file: "hugo/content/about/board/_index.md"
+        preview_path: "/about/board/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< board >}} here. Edit individual board members under Team & Sponsors → Board Members." }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "sponsors_page"
+        label: "Sponsors Page (Header & CTA)"
+        icon: "handshake"
+        file: "hugo/content/sponsors/_index.md"
+        preview_path: "/sponsors/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - *cta_field
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< sponsor-tier ... >}} shortcodes here. Edit sponsor logos under Team & Sponsors → Sponsors." }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "join_us"
+        label: "Join Us"
+        icon: "group_add"
+        file: "hugo/content/join-us/_index.md"
+        preview_path: "/join-us/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - *children_field
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 3 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "open_positions"
+        label: "Open Positions"
+        icon: "work"
+        file: "hugo/content/join-us/open-positions/_index.md"
+        preview_path: "/join-us/open-positions/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - *cta_field
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Uses Hugo collapsible/subsystem shortcodes; Raw mode is recommended." }
+          - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+          - { label: "Enable Math", name: "math", widget: "boolean", required: false }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "semester_projects"
+        label: "Semester Projects"
+        icon: "school"
+        file: "hugo/content/join-us/semester-projects/_index.md"
+        preview_path: "/join-us/semester-projects/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "gallery"
+        label: "Gallery"
+        icon: "photo_library"
+        file: "hugo/content/gallery/index.md"
+        preview_path: "/gallery/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"] }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "contact"
+        label: "Contact"
+        icon: "mail"
+        file: "hugo/content/contact/_index.md"
+        preview_path: "/contact/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 6 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "shop"
+        label: "Shop"
+        icon: "shopping_bag"
+        file: "hugo/content/shop/_index.md"
+        preview_path: "/shop/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 8 }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+      - name: "privacy_policy"
+        label: "Privacy Policy"
+        icon: "policy"
+        file: "hugo/content/privacy-policy/_index.md"
+        preview_path: "/privacy-policy/"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Last Updated", name: "date", widget: "datetime", required: false }
+          - { label: "Header Title", name: "header_title", widget: "string", required: false }
+          - { label: "Header Description", name: "header_text", widget: "text", required: false }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
+
+  # =========================================================================
+  # Blog Posts / News
+  # =========================================================================
+  - name: "posts"
+    label: "Posts"
+    label_singular: "Post"
+    icon: "article"
+    description: "News articles and announcements."
+    folder: "hugo/content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "/posts/{{slug}}/"
+    fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "projects" # Used in routes, e.g., /admin/collections/blog
-    label: "Projects" # Used in the UI
-    folder: "hugo/content/projects" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    nested:
-      subfolders: false # Existing project pages use nested _index.md files
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "join-us" # Used in routes, e.g., /admin/collections/blog
-    label: "Join Us" # Used in the UI
-    folder: "hugo/content/join-us" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    nested:
-      subfolders: false # Existing pages use nested _index.md files
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "sponsors" # Used in routes, e.g., /admin/collections/blog
-    label: "Sponsors" # Used in the UI
-    folder: "hugo/content/sponsors" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "about" # Used in routes, e.g., /admin/collections/blog
-    label: "About" # Used in the UI
-    folder: "hugo/content/about" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    nested:
-      subfolders: false # Existing pages use nested _index.md files
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "contact" # Used in routes, e.g., /admin/collections/blog
-    label: "Contact" # Used in the UI
-    folder: "hugo/content/contact" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "posts" # Used in routes, e.g., /admin/collections/posts
-    label: "Posts" # Used in the UI
-    folder: "hugo/content/posts" # The path to the folder where the documents are stored
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: "shop" # Used in routes, e.g., /admin/collections/blog
-    label: "Shop" # Used in the UI
-    folder: "hugo/content/shop" # The path to the folder where the documents are stored
-    index_file: true # Include Hugo's collection _index.md file
-    create: true # Allow users to create new documents in this collection
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
-    fields: # The fields for each document, usually in front matter
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-        #- { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Author", name: "author", widget: "string", required: false }
+      - { label: "Summary / Description", name: "description", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
