@@ -1,107 +1,26 @@
-/* Sveltia preview only: mirrors the live site's dark visual foundation. */
+/* Sveltia preview overrides on top of the live site's stylesheets. */
 :root {
   color-scheme: dark;
 }
 
-* {
-  box-sizing: border-box;
-}
-
 html,
 body {
-  min-height: 100%;
   margin: 0;
   padding: 0;
-  color: var(--color-text, #f6f6f6);
-  font-family: var(--font-family-base, "Aspekta", sans-serif);
-  background: var(--color-canvas, #000);
+  background: #000;
+  color: #f6f6f6;
 }
 
-body {
-  padding: 1.5rem;
+/* Keep the live hero header compact inside the split preview pane */
+.cms-preview-header.header {
+  height: auto !important;
+  min-height: 260px;
+  padding: 28px 24px;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--color-text, #f6f6f6);
-  font-family: var(--font-family-base, "Aspekta", sans-serif);
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: clamp(1.8rem, 4vw, 3rem);
-}
-
-h2 {
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
-}
-
-h3 {
-  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-}
-
-p,
-li {
-  color: var(--color-text, #f6f6f6);
-  font-family: var(--font-family-light, "Aspekta-200", sans-serif);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-a {
-  color: var(--color-accent, #da291c);
-}
-
-img,
-video,
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-pre,
-code {
-  color: var(--color-text, #f6f6f6);
-  background: var(--color-surface, #1e1e1e);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
-}
-
-/* Hero header */
-.cms-page-preview {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.cms-hero {
-  background: #141414 center / cover no-repeat;
-  border: 1px solid #2a2a2a;
-  border-radius: 12px;
-  padding: 2rem 1.75rem;
-  margin-bottom: 1.75rem;
-}
-
-.cms-hero-subtitle {
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #da291c;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-
-.cms-hero-title {
-  margin: 0 0 0.75rem;
-}
-
-.cms-hero-text {
-  margin: 0;
-  color: #d8d8d8;
-  max-width: 68ch;
+.cms-preview-header .header-content-wrapper {
+  position: relative;
+  padding: 0;
 }
 
 .cms-post-meta {
@@ -110,330 +29,28 @@ code {
   color: #9e9e9e;
 }
 
-.cms-cta-box {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 1.25rem;
-  padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+/* Hide default browser disclosure triangle on styled <details> shortcodes */
+.cms-live-details > summary {
+  list-style: none;
 }
 
-.cms-cta-text {
-  font-size: 0.95rem;
-  color: #ececec;
+.cms-live-details > summary::-webkit-details-marker {
+  display: none;
 }
 
-.cms-cta-btn {
-  display: inline-block;
-  padding: 0.45rem 0.95rem;
-  background: #da291c;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  border-radius: 4px;
-}
-
-/* Body & shortcodes */
-.cms-body > * {
-  max-width: 80ch;
-}
-
+/* Subtle placeholder badge for dynamic Hugo-only blocks (3D viewer, forms, etc.) */
 .cms-placeholder {
-  margin: 0.9rem 0;
-  padding: 0.75rem 1rem;
+  margin: 12px 0;
+  padding: 12px 16px;
   background: #161616;
   border: 1px dashed #3a3a3a;
   border-radius: 8px;
   color: #b5b5b5;
-  font-size: 0.9rem;
-}
-
-.cms-separator-text {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 1.75rem 0 1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #da291c;
-  font-size: 0.85rem;
-}
-
-.cms-separator-text::before,
-.cms-separator-text::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #333;
-}
-
-.cms-separator {
-  border: 0;
-  border-top: 1px solid #2c2c2c;
-  margin: 1.5rem 0;
-}
-
-.cms-collapsible {
-  margin: 0.75rem 0;
-  border: 1px solid #2e2e2e;
-  border-radius: 8px;
-  background: #121212;
-  overflow: hidden;
-}
-
-.cms-collapsible summary {
-  cursor: pointer;
-  padding: 0.85rem 1rem;
-  font-weight: 600;
-  background: #1b1b1b;
-  color: #f6f6f6;
-}
-
-.cms-collapsible-body {
-  padding: 0.85rem 1rem;
-}
-
-.cms-requirements {
-  margin-top: 0.65rem;
-  padding: 0.6rem 0.85rem;
-  background: rgba(218, 41, 28, 0.1);
-  border-left: 3px solid #da291c;
-  border-radius: 4px;
-  font-size: 0.92rem;
-}
-
-.cms-subsystem {
-  margin: 1.25rem 0 0.4rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid #2a2a2a;
-}
-
-.cms-specs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-  max-width: 100%;
-}
-
-.cms-spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.75rem;
-  background: #141414;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-}
-
-.cms-spec-key {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #9b9b9b;
-}
-
-.cms-spec-val {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.cms-highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-  max-width: 100%;
-}
-
-.cms-highlight-card {
-  padding: 0.9rem 1rem;
-  background: #141414;
-  border-left: 3px solid #da291c;
-  border-radius: 6px;
-}
-
-.cms-highlight-val {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.25rem;
-}
-
-.cms-highlight-key {
-  font-size: 0.9rem;
-  color: #ccc;
-}
-
-.cms-image-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 1rem 0;
-  max-width: 100%;
-}
-
-.cms-row-img {
-  height: 84px;
-  width: auto;
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-.cms-logotype {
-  max-height: 90px;
-  width: auto;
-  margin: 0.5rem 0;
-}
-
-.cms-stat-pill {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 96px;
-  height: 84px;
-  padding: 0.5rem 0.75rem;
-  background: #da291c;
-  color: #fff;
-  border-radius: 6px;
-}
-
-.cms-stat-pill strong {
-  font-size: 1.25rem;
-}
-
-.cms-stat-pill span {
-  font-size: 0.75rem;
-}
-
-/* Board Members & Sponsors data previews */
-.cms-data-preview {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.cms-section-heading {
-  margin: 0 0 1.25rem;
-}
-
-.cms-board-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.cms-board-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 16px;
-  background-color: #171717;
-  border-radius: 16px;
-}
-
-.cms-board-photo-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #121212;
-}
-
-.cms-board-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.cms-board-info {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  padding: 0 12px 14px;
-}
-
-.cms-board-name {
-  color: #da291c;
-  font-size: 22px;
   font-family: var(--font-family-base, "Aspekta", sans-serif);
-  font-weight: 400;
-  line-height: 1.2;
-  word-wrap: break-word;
-}
-
-.cms-board-divider {
-  height: 0;
-  border: 1px solid #da291c;
-}
-
-.cms-board-role {
-  color: #f6f6f6;
-  font-size: 15px;
-  font-family: var(--font-family-base, "Aspekta", sans-serif);
-  font-weight: 400;
-  line-height: 20px;
-  word-wrap: break-word;
-}
-
-.cms-board-icons {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cms-linkedin-icon {
-  height: 15px;
-  width: 15px;
-}
-
-.cms-mail-icon {
-  height: 20px;
-  width: 20px;
-}
-
-.cms-sponsor-tier {
-  margin-bottom: 1.75rem;
-}
-
-.cms-tier-label {
-  margin: 0 0 0.75rem;
   font-size: 0.9rem;
-  letter-spacing: 0.1em;
-  color: #da291c;
 }
 
-.cms-sponsor-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 0.75rem;
+.cms-sponsors-preview {
+  padding: 8px 0;
 }
 
-.cms-sponsor-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 82px;
-  padding: 0.65rem;
-  background: #fff;
-  border-radius: 8px;
-}
-
-.cms-sponsor-card img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}

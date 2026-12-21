@@ -2,9 +2,13 @@
   const { CMS, h, createClass } = window;
   if (!CMS || !h || !createClass) return;
 
+  // Load the real site stylesheets so previews match production 1:1
   CMS.registerPreviewStyle("/fonts.css");
   CMS.registerPreviewStyle("/tokens.css");
+  CMS.registerPreviewStyle("/stylesheet.css");
+  CMS.registerPreviewStyle("/header.css");
   CMS.registerPreviewStyle("/content-components.css");
+  CMS.registerPreviewStyle("/sponsors/page.css");
   CMS.registerPreviewStyle("/admin/preview.css");
 
   const escapeHtml = (str) =>
@@ -30,6 +34,7 @@
     return attrs;
   };
 
+  // Exact markup from layouts/shortcodes/specs.html
   const renderSpecsHtml = (specs) => {
     if (!Array.isArray(specs) || !specs.length) {
       return '<div class="cms-placeholder">Specifications (add items in the Specifications field)</div>';
@@ -37,25 +42,27 @@
     const rows = specs
       .map(
         (s) =>
-          `<div class="cms-spec-item"><span class="cms-spec-key">${escapeHtml(s.key)}</span><span class="cms-spec-val">${escapeHtml(s.value)}</span></div>`,
+          `<hr style="margin: 5px 0;"><div style="display: flex;"><div style="flex: 1; text-align: left; font-size: 1rem;">${escapeHtml(s.key)}:</div><div style="text-align: right; font-size: 2rem; height: 4rem;">${escapeHtml(s.value)}</div></div>`,
       )
       .join("");
-    return `<div class="cms-specs-grid" data-key-path="specs">${rows}</div>`;
+    return `<div data-key-path="specs" style="flex: 1; display: flex; flex-direction: column; min-width: 300px; max-width: 100%;">${rows}</div>`;
   };
 
+  // Exact markup from layouts/shortcodes/highlights.html
   const renderHighlightsHtml = (highlights) => {
     if (!Array.isArray(highlights) || !highlights.length) {
       return '<div class="cms-placeholder">Highlights (add items in the Highlights field)</div>';
     }
-    const cards = highlights
-      .map(
-        (item) =>
-          `<div class="cms-highlight-card">${item.value && item.value.trim() ? `<div class="cms-highlight-val">${escapeHtml(item.value)}</div>` : ""}<div class="cms-highlight-key">${escapeHtml(item.key)}</div></div>`,
-      )
+    const items = highlights
+      .map((item, idx) => {
+        const sep = idx + 1 < highlights.length ? '<hr style="margin: 30px 0; color: #da291c;">' : "";
+        return `<div style="flex: 1; display: flex; flex-direction: column; margin: 30px; justify-content: center; text-align: center"><div style="font-size: 2.5rem;">${escapeHtml(item.value)}</div><div style="font-size: 1.25rem;">${escapeHtml(item.key)}</div></div>${sep}`;
+      })
       .join("");
-    return `<div class="cms-highlights-grid" data-key-path="highlights">${cards}</div>`;
+    return `<div data-key-path="highlights" style="display: flex; flex-direction: row; flex-wrap: wrap; min-width: 250px; width: 100%; justify-content: center; color: #da291c">${items}</div>`;
   };
 
+  // Exact markup from layouts/shortcodes/faq.html
   const renderFaqHtml = (faq) => {
     if (!Array.isArray(faq) || !faq.length) {
       return '<div class="cms-placeholder">FAQ (add items in the FAQ field)</div>';
@@ -63,10 +70,10 @@
     const items = faq
       .map(
         (item) =>
-          `<details class="cms-collapsible" open><summary>${escapeHtml(item.question)}</summary><div class="cms-collapsible-body"><p>${escapeHtml(item.answer)}</p></div></details>`,
+          `<div style="flex: 1 1 260px; display: flex; flex-direction: column; margin: 12px; padding: 20px; justify-content: flex-start; text-align: center; background-color: #8787872f; border-radius: 20px;"><div style="font-size: 1.5rem; text-align: left; color: #da291c; font-weight: bold; margin-bottom: 20px;">${escapeHtml(item.question)}?</div><div style="font-family:'Aspekta-300'; font-size: 1.15rem; text-align: left;">${escapeHtml(item.answer)}</div></div>`,
       )
       .join("");
-    return `<div class="cms-faq-list" data-key-path="faq">${items}</div>`;
+    return `<div data-key-path="faq" style="display: flex; flex-direction: row; flex-wrap: wrap; width: 100%; justify-content: center; color: #f6f6f6; margin: auto;">${items}</div>`;
   };
 
   const DYNAMIC_LABELS = {
@@ -75,6 +82,7 @@
     sponsors: "Sponsors Section",
     "contact-form": "Contact Form (Cloudflare Turnstile)",
     "photo-gallery": "Photo Gallery",
+    gallery: "Image Gallery",
     "rocket-3d": "Interactive 3D Rocket Viewer",
     "our-projects": "Homepage Projects Showcase",
     "our-mission": "Our Mission Section",
@@ -83,11 +91,14 @@
     "open-positions": "Open Positions Intro",
     "semester-projects": "Semester Projects Section",
     "join-us": "Join Us Section",
+    "diagonal-display": "Diagonal Display Section",
+    "diagonal-join-section": "Diagonal Join Section",
     shop: "Merch Shop Section",
     testimonials: "Testimonials",
+    "tabs-state": "Tabs State",
   };
 
-  // Lightweight Markdown + Hugo shortcode renderer for the CMS preview pane.
+  // Renders Markdown + Hugo shortcodes using the live theme's real markup.
   const renderBodyHtml = (rawBody, data, getAsset) => {
     if (!rawBody) return "";
 
@@ -96,44 +107,125 @@
     // Strip template-only stylesheet links that aren't valid outside Hugo
     html = html.replace(/<link[^>]*\{\{[^}]*\}\}[^>]*>/gi, "");
 
-    // Paired shortcodes
-    html = html.replace(
-      /\{\{<\s*collapsible-section-(?:big|small)\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/collapsible-section-(?:big|small)\s*>\}\}/g,
-      (_, attrStr, inner) => {
-        const { name = "Section" } = parseAttrs(attrStr);
-        return `<details class="cms-collapsible" open><summary>${escapeHtml(name)}</summary><div class="cms-collapsible-body">${inner}</div></details>`;
-      },
-    );
+    // Paired shortcodes — run multiple passes so nested shortcodes expand cleanly
+    for (let pass = 0; pass < 4; pass++) {
+      const prev = html;
 
-    html = html.replace(
-      /\{\{<\s*boxed-collapsible\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/boxed-collapsible\s*>\}\}/g,
-      (_, attrStr, inner) => {
-        const { title, name } = parseAttrs(attrStr);
-        return `<details class="cms-collapsible" open><summary>${escapeHtml(title || name || "Section")}</summary><div class="cms-collapsible-body">${inner}</div></details>`;
-      },
-    );
+      // requirements.html
+      html = html.replace(
+        /\{\{<\s*requirements\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/requirements\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const { label = "Requirements" } = parseAttrs(attrStr);
+          return `<p><b>${escapeHtml(label)}:</b> ${inner.trim()}</p>`;
+        },
+      );
 
-    html = html.replace(
-      /\{\{<\s*requirements\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/requirements\s*>\}\}/g,
-      (_, attrStr, inner) => {
-        const { label = "Requirements" } = parseAttrs(attrStr);
-        return `<div class="cms-requirements"><strong>${escapeHtml(label)}:</strong> ${inner}</div>`;
-      },
-    );
+      // semester-project.html
+      html = html.replace(
+        /\{\{<\s*semester-project\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/semester-project\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const attrs = parseAttrs(attrStr);
+          const meta = [
+            attrs.professor && `<b>Professor:</b> ${escapeHtml(attrs.professor)}`,
+            attrs.professors && `<b>Professors:</b> ${escapeHtml(attrs.professors)}`,
+            attrs.skills && `<b>Skills:</b> ${escapeHtml(attrs.skills)}`,
+            attrs.credits && `<b>Credits:</b> ${escapeHtml(attrs.credits)}`,
+          ]
+            .filter(Boolean)
+            .join("<br>");
+          return `<h5>${escapeHtml(attrs.name || "")}</h5>\n${inner.trim()}${meta ? `\n<p>${meta}</p>` : ""}`;
+        },
+      );
 
-    html = html.replace(
-      /\{\{<\s*image_row[^>]*>\}\}([\s\S]*?)\{\{<\s*\/image_row\s*>\}\}/g,
-      (_, inner) => `<div class="cms-image-row">${inner}</div>`,
-    );
+      // component-section.html
+      html = html.replace(
+        /\{\{<\s*component-section\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/component-section\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const attrs = parseAttrs(attrStr);
+          const fit = attrs["object-fit"] || "contain";
+          const imgs = [attrs.image, attrs.image2]
+            .filter(Boolean)
+            .map(
+              (src) =>
+                `<img loading="lazy" style="margin: 0; max-width: 100%; height: auto; max-height: 16rem; width: auto; object-fit: ${escapeHtml(fit)};" src="${escapeHtml(resolveAsset(getAsset, src))}" />`,
+            )
+            .join("");
+          return `<details class="cms-live-details component-section-wrapper" style="margin-bottom: 15px;" open><summary style="min-height: 1.5rem; font-family: 'Aspekta-600'; font-size: 1.5rem; display: flex; align-items: center; cursor: pointer;"><div>${escapeHtml(attrs.component || "")}</div><div style="margin-left: auto;"><span class="cms-plus-btn" style="background: #222222; height: 2.25rem; width: 2.25rem; border-radius: 1.125em; color: white; font-size: 1.5rem; display: inline-flex; align-items: center; justify-content: center;">−</span></div></summary><hr style="margin: 2px 0;" /><div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 15px; padding-top: 8px;"><div style="flex: 1; display: flex; flex-direction: column; min-width: 250px; max-width: 100%;"><p style="max-width: 60ch">${inner.trim()}</p></div>${imgs ? `<div style="flex: 1; display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; min-width: 250px; max-width: 100%; margin: 15px 0;">${imgs}</div>` : ""}</div></details>`;
+        },
+      );
 
-    html = html.replace(
-      /\{\{<\s*(?:flexbox|grid|max-width|div|p|component-section|card)[^>]*>\}\}/g,
-      '<div class="cms-layout-block">',
-    );
-    html = html.replace(
-      /\{\{<\s*\/(?:flexbox|grid|max-width|div|p|component-section|card)\s*>\}\}/g,
-      "</div>",
-    );
+      // collapsible-section-big.html
+      html = html.replace(
+        /\{\{<\s*collapsible-section-big\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/collapsible-section-big\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const { name = "Section" } = parseAttrs(attrStr);
+          return `<details class="cms-live-details details-big-wrapper" style="background: #171717; border-radius: 12px; overflow: hidden; margin-bottom: 8px;" open><summary class="summary-big" style="background: #171717; padding: 12px; display: flex; align-items: center; cursor: pointer; font-family: 'Aspekta-600'; font-size: 1.8rem; min-height: 1.8rem;"><div style="flex-grow: 1;">${escapeHtml(name)}</div><div style="margin-left: auto;"><span style="background: #222222; height: 2.25rem; width: 2.25rem; border-radius: 1.125em; color: white; font-size: 1.5rem; display: inline-flex; align-items: center; justify-content: center;">−</span></div></summary><div style="min-height: 20px; padding: 12px; padding-top: 0;">${inner.trim()}</div></details>`;
+        },
+      );
+
+      // collapsible-section-small.html
+      html = html.replace(
+        /\{\{<\s*collapsible-section-small\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/collapsible-section-small\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const { name = "Section" } = parseAttrs(attrStr);
+          return `<details class="cms-live-details details-small-wrapper" style="background: #292929; border-radius: 16px; overflow: hidden; margin-bottom: 8px;" open><summary class="summary-small" style="padding: 8px 12px; display: flex; align-items: center; cursor: pointer; font-family: 'Aspekta-600'; font-size: 1.5rem; min-height: 1.5rem;"><div style="flex-grow: 1;">${escapeHtml(name)}</div><div style="margin-left: auto;"><span style="background: #222222; height: 2rem; width: 2rem; border-radius: 1em; color: white; font-size: 1.2rem; display: inline-flex; align-items: center; justify-content: center;">−</span></div></summary><div style="min-height: 20px; padding: 8px 12px; padding-top: 0;">${inner.trim()}</div></details>`;
+        },
+      );
+
+      // boxed-collapsible.html
+      html = html.replace(
+        /\{\{<\s*boxed-collapsible\s+([^>]*?)>\}\}([\s\S]*?)\{\{<\s*\/boxed-collapsible\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const attrs = parseAttrs(attrStr);
+          return `<div class="boxed-collapsible"><details open><summary><span class="indicator"></span> ${escapeHtml(attrs.summary || attrs.title || attrs.name || "Section")}</summary>${inner.trim()}</details></div>`;
+        },
+      );
+
+      // image_row.html
+      html = html.replace(
+        /\{\{<\s*image_row([^>]*)>\}\}([\s\S]*?)\{\{<\s*\/image_row\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const { margin } = parseAttrs(attrStr);
+          return `<div class="image-row" style="display: flex; align-items: center; padding: 5px 0;${margin ? ` margin: ${escapeHtml(margin)};` : ""}">${inner}</div>`;
+        },
+      );
+
+      // flexbox.html
+      html = html.replace(
+        /\{\{<\s*flexbox([^>]*)>\}\}([\s\S]*?)\{\{<\s*\/flexbox\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const attrs = parseAttrs(attrStr);
+          return `<div style="display: flex; flex-wrap: ${escapeHtml(attrs.wrap || "wrap")}; gap: ${escapeHtml(attrs.gap || "15px")}; justify-content: ${escapeHtml(attrs.justify || "flex-start")}; align-items: ${escapeHtml(attrs.align || "stretch")};">${inner}</div>`;
+        },
+      );
+
+      // grid.html
+      html = html.replace(
+        /\{\{<\s*grid([^>]*)>\}\}([\s\S]*?)\{\{<\s*\/grid\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const attrs = parseAttrs(attrStr);
+          return `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(${escapeHtml(attrs.min || "275px")}, ${escapeHtml(attrs.max || "1fr")})); gap: 15px;">${inner}</div>`;
+        },
+      );
+
+      // max-width.html
+      html = html.replace(
+        /\{\{<\s*max-width([^>]*)>\}\}([\s\S]*?)\{\{<\s*\/max-width\s*>\}\}/g,
+        (_, attrStr, inner) => {
+          const { max = "1000px" } = parseAttrs(attrStr);
+          return `<div style="margin: 0 auto; max-width: ${escapeHtml(max)};">${inner}</div>`;
+        },
+      );
+
+      if (html === prev) break;
+    }
+
+    // Unclosed max-width / layout wrappers (some pages omit the closing tag)
+    html = html.replace(/\{\{<\s*max-width([^>]*)>\}\}/g, (_, attrStr) => {
+      const { max = "1000px" } = parseAttrs(attrStr);
+      return `<div style="margin: 0 auto; max-width: ${escapeHtml(max)};">`;
+    });
+    html = html.replace(/\{\{<\s*\/(?:max-width|flexbox|grid|div|p)\s*>\}\}/g, "</div>");
 
     // Self-closing / single shortcodes
     html = html.replace(/\{\{<\s*([a-zA-Z0-9_-]+)([^>]*?)>\}\}/g, (_, name, attrStr) => {
@@ -142,30 +234,37 @@
       if (name === "highlights") return renderHighlightsHtml(data.highlights);
       if (name === "faq") return renderFaqHtml(data.faq);
       if (name === "separator-with-text") {
-        return `<div class="cms-separator-text"><span>${escapeHtml(attrs.text || "")}</span></div>`;
+        return `<span class="line"><h5>${escapeHtml(attrs.text || "")}</h5></span>`;
       }
       if (name === "separator") {
-        return '<hr class="cms-separator" />';
+        return `<div style="height: ${escapeHtml(attrs.height || "1px")}; background-color: ${escapeHtml(attrs.color || "#aaa")}; margin: ${escapeHtml(attrs.margin || "1em 0")};"></div>`;
       }
       if (name === "subsystem") {
-        return `<h3 class="cms-subsystem">${escapeHtml(attrs.name || "Subsystem")}</h3>`;
+        return `<h5 style="color: #da291c">${escapeHtml(attrs.name || "Subsystem")}</h5>`;
+      }
+      if (name === "available-roles") {
+        return '<h6 style="font-size: 26px">Available <span style="color: #da291c">Roles</span>:</h6>';
       }
       if (name === "logotype" && attrs.logo) {
-        return `<img class="cms-logotype" src="${escapeHtml(resolveAsset(getAsset, attrs.logo))}" alt="" />`;
+        return `<div style="flex: 1; display: flex; flex-direction: column; min-width: 300px; max-width: 100%;"><hr style="margin: 5px 0;"><div style="display: flex;"><div style="flex: 0.5;"></div><div style="text-align: right; height: max-content;"><img loading="lazy" style="max-height: 18rem; max-width: 100%;" src="${escapeHtml(resolveAsset(getAsset, attrs.logo))}" alt="" /></div></div></div>`;
       }
       if (name === "image_in_row" && attrs.src) {
-        return `<img class="cms-row-img" src="${escapeHtml(resolveAsset(getAsset, attrs.src))}" alt="" />`;
+        return `<div class="image_in_row" style="flex: 1; min-width: 0; overflow: hidden; aspect-ratio: 4/3;"><img loading="lazy" src="${escapeHtml(resolveAsset(getAsset, attrs.src))}" alt="${escapeHtml(attrs.alt || "Image")}" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>`;
       }
       if (name === "number_in_row") {
-        return `<div class="cms-stat-pill"><strong>${escapeHtml(attrs.value || "")}</strong><span>${escapeHtml(attrs.unit || "")}</span></div>`;
+        return `<div style="flex: 0 0 auto; padding: 0 12px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; align-self: stretch;"><h3 class="zero-margin number-row-target">${escapeHtml(attrs.value || "")}</h3><p style="margin: 0">${escapeHtml(attrs.unit || "")}</p></div>`;
+      }
+      if (name === "card") {
+        const bg = resolveAsset(getAsset, attrs.image);
+        return `<a href="${escapeHtml(attrs.link || "#")}" class="card" onclick="return false;"><div class="card-bg" style="background-image: url('${escapeHtml(bg)}');"></div><div class="card-overlay"></div><div class="card-text"><h3 class="card-title">${escapeHtml(attrs.title || "")}</h3>${attrs.description ? `<p class="card-desc">${escapeHtml(attrs.description)}</p>` : ""}</div></a>`;
+      }
+      if (name === "video" && attrs.src) {
+        return `<div style="max-width: 800px; width: 100%; margin: 16px auto; aspect-ratio: 16/9; position: relative;"><video controls${attrs.poster ? ` poster="${escapeHtml(resolveAsset(getAsset, attrs.poster))}"` : ""} style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 15px; object-fit: cover;"><source src="${escapeHtml(resolveAsset(getAsset, attrs.src))}" type="video/mp4"></video></div>`;
       }
       if (name === "pdf-report") {
         const title = attrs.title || "PDF Report";
         const size = attrs.size ? ` (${attrs.size})` : "";
         return `<div class="cms-placeholder">📄 PDF Reader: <strong>${escapeHtml(title)}</strong>${escapeHtml(size)}</div>`;
-      }
-      if (name === "video" && attrs.src) {
-        return `<div class="cms-placeholder">🎬 Video: <code>${escapeHtml(attrs.src)}</code></div>`;
       }
       if (name === "sponsor-tier") {
         const tier = attrs.tier ? ` (${attrs.tier})` : "";
@@ -190,7 +289,7 @@
         return `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" />`;
       });
 
-    // Wrap plain text paragraphs separated by blank lines (skipping lines that start with HTML tags)
+    // Wrap plain text paragraphs separated by blank lines (skipping HTML blocks)
     html = html
       .split(/\n{2,}/)
       .map((block) => {
@@ -205,7 +304,7 @@
   };
 
   // =========================================================================
-  // Page / Project / Post Preview Template
+  // Page / Project / Post Preview Template (matches partials/header.html)
   // =========================================================================
   const PagePreview = createClass({
     render() {
@@ -215,55 +314,98 @@
       const collection = entry.get("collection");
 
       const bgUrl = resolveAsset(getAsset, data.header_background);
-      const headerTitle = data.header_title || data.title || "";
+      const headerTitle = data.header_title || data.title || "EPFL ROCKET TEAM";
       const headerText = (data.header_text || "").replace(/\u200e/g, "").trim();
       const cta = data.callToAction;
       const hasCta = cta && (cta.text || cta.action);
-
-      const heroStyle = bgUrl
-        ? {
-            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.88)), url("${bgUrl}")`,
-          }
-        : undefined;
-
+      const bodyPadding = data.padding || "30px";
       const bodyHtml = renderBodyHtml(data.body, data, getAsset);
 
       return h(
-        "article",
-        { className: "cms-page-preview" },
+        "div",
+        { className: "cms-live-page" },
         h(
           "header",
-          { className: "cms-hero", style: heroStyle, "data-key-path": "header_background" },
-          data.subtitle &&
-            h("div", { className: "cms-hero-subtitle", "data-key-path": "subtitle" }, data.subtitle),
-          headerTitle &&
-            h(
-              "h1",
-              { className: "cms-hero-title", "data-key-path": data.header_title ? "header_title" : "title" },
-              headerTitle,
-            ),
-          headerText &&
-            h("p", { className: "cms-hero-text", "data-key-path": "header_text" }, headerText),
-          collection === "posts" &&
-            (data.date || data.author) &&
+          { className: "header cms-preview-header", "data-key-path": "header_background" },
+          bgUrl &&
+            h("div", {
+              className: "background-image",
+              style: { backgroundImage: `url("${bgUrl}")` },
+            }),
+          h("div", { className: "background-overlay" }),
+          h(
+            "div",
+            { className: "header-content-wrapper" },
             h(
               "div",
-              { className: "cms-post-meta" },
-              data.date ? String(data.date).slice(0, 10) : "",
-              data.date && data.author ? " · " : "",
-              data.author || "",
+              { className: "header-content-flex-container" },
+              h(
+                "div",
+                { className: "header-content-left" },
+                data.subtitle &&
+                  h("h2", { className: "header-subtitle", "data-key-path": "subtitle" }, data.subtitle),
+                h(
+                  "div",
+                  { className: "header-title-container" },
+                  h("hr", { className: "header-title-hr" }),
+                  h("div", { className: "header-title-spacer" }),
+                  h(
+                    "h1",
+                    {
+                      className: "header-title",
+                      "data-key-path": data.header_title ? "header_title" : "title",
+                    },
+                    headerTitle,
+                  ),
+                ),
+                headerText &&
+                  h(
+                    "div",
+                    { className: "header-text-container" },
+                    h("p", { className: "header-text", "data-key-path": "header_text" }, headerText),
+                  ),
+                collection === "posts" &&
+                  (data.date || data.author) &&
+                  h(
+                    "div",
+                    { className: "cms-post-meta" },
+                    data.date ? String(data.date).slice(0, 10) : "",
+                    data.date && data.author ? " · " : "",
+                    data.author || "",
+                  ),
+              ),
+              hasCta &&
+                h(
+                  "div",
+                  { className: "call-to-action", "data-key-path": "callToAction" },
+                  h(
+                    "div",
+                    { className: "call-to-action-content" },
+                    cta.text || "",
+                    cta.action &&
+                      h(
+                        "div",
+                        { className: "call-to-action-button-container" },
+                        h(
+                          "a",
+                          {
+                            className: "callToActionButton",
+                            href: cta.link || "/join-us/",
+                            onClick: (e) => e.preventDefault(),
+                          },
+                          cta.action,
+                          h("img", { src: "/icons/left-arrow.svg", alt: "", className: "button-icon" }),
+                        ),
+                      ),
+                  ),
+                ),
             ),
-          hasCta &&
-            h(
-              "div",
-              { className: "cms-cta-box", "data-key-path": "callToAction" },
-              cta.text && h("span", { className: "cms-cta-text" }, cta.text),
-              cta.action && h("span", { className: "cms-cta-btn" }, cta.action),
-            ),
+          ),
         ),
         bodyHtml &&
-          h("section", {
-            className: "cms-body",
+          h("main", {
+            className: "cms-live-body",
+            style: { padding: bodyPadding },
             "data-key-path": "body",
             dangerouslySetInnerHTML: { __html: bodyHtml },
           }),
@@ -272,7 +414,7 @@
   });
 
   // =========================================================================
-  // Board Members Preview Template (matches live board.html 1:1)
+  // Board Members Preview Template (exact markup from shortcodes/board.html)
   // =========================================================================
   const BoardPreview = createClass({
     render() {
@@ -282,62 +424,63 @@
 
       return h(
         "div",
-        { className: "cms-data-preview" },
-        h("h2", { className: "cms-section-heading" }, `Board Members (${members.length})`),
-        h(
-          "div",
-          { className: "cms-board-grid" },
-          members.map((m, idx) => {
-            const imgUrl = resolveAsset(getAsset, m.image);
-            return h(
+        { className: "board-container" },
+        members.map((m, idx) => {
+          const imgUrl = resolveAsset(getAsset, m.image);
+          return h(
+            "div",
+            { className: "board-item", key: idx, "data-key-path": `members.${idx}` },
+            h(
               "div",
-              { className: "cms-board-card", key: idx, "data-key-path": `members.${idx}` },
+              { className: "image-container" },
+              h("div", {
+                style: { background: "#121212", width: "100%", height: "100%", position: "absolute" },
+              }),
+              imgUrl &&
+                h("img", {
+                  loading: "lazy",
+                  src: imgUrl,
+                  alt: m.name || "",
+                  style: {
+                    width: "100%",
+                    height: "100%",
+                    position: "absolute",
+                    objectFit: m.object_fit || "cover",
+                    objectPosition: `${m.object_position || "50%"} center`,
+                  },
+                }),
+            ),
+            h(
+              "div",
+              { className: "info-container" },
+              h("div", { className: "info-title" }, m.name || "Unnamed"),
+              h("div", { className: "info-divider" }),
+              h("div", { className: "info-subtitle" }, m.position || ""),
               h(
                 "div",
-                { className: "cms-board-photo-wrap" },
-                imgUrl &&
-                  h("img", {
-                    className: "cms-board-photo",
-                    src: imgUrl,
-                    alt: m.name || "",
-                    style: {
-                      objectFit: m.object_fit || "cover",
-                      objectPosition: `${m.object_position || "50%"} center`,
-                    },
-                  }),
+                { style: { display: "flex" } },
+                m.linkedin &&
+                  h(
+                    "a",
+                    { href: m.linkedin, target: "_blank", rel: "noopener" },
+                    h("img", { className: "linkedin-icon", src: "/icons/LinkedIn.svg", alt: "LinkedIn" }),
+                  ),
+                m.email &&
+                  h(
+                    "a",
+                    { href: `mailto:${m.email}` },
+                    h("img", { className: "mail-icon", src: "/icons/mail.svg", alt: "Email" }),
+                  ),
               ),
-              h(
-                "div",
-                { className: "cms-board-info" },
-                h("div", { className: "cms-board-name" }, m.name || "Unnamed"),
-                h("div", { className: "cms-board-divider" }),
-                h("div", { className: "cms-board-role" }, m.position || ""),
-                h(
-                  "div",
-                  { className: "cms-board-icons" },
-                  m.linkedin &&
-                    h(
-                      "a",
-                      { href: m.linkedin, target: "_blank", rel: "noopener" },
-                      h("img", { className: "cms-linkedin-icon", src: "/icons/LinkedIn.svg", alt: "LinkedIn" }),
-                    ),
-                  m.email &&
-                    h(
-                      "a",
-                      { href: `mailto:${m.email}` },
-                      h("img", { className: "cms-mail-icon", src: "/icons/mail.svg", alt: "Email" }),
-                    ),
-                ),
-              ),
-            );
-          }),
-        ),
+            ),
+          );
+        }),
       );
     },
   });
 
   // =========================================================================
-  // Sponsors Preview Template
+  // Sponsors Preview Template (exact markup from shortcodes/sponsor-tier.html)
   // =========================================================================
   const SponsorsPreview = createClass({
     render() {
@@ -348,35 +491,33 @@
 
       return h(
         "div",
-        { className: "cms-data-preview" },
+        { className: "cms-sponsors-preview" },
         tiers.map((tierKey) => {
           const tier = data[tierKey];
           if (!tier) return null;
           const items = Array.isArray(tier.sponsors) ? tier.sponsors : [];
           return h(
-            "section",
-            { className: "cms-sponsor-tier", key: tierKey, "data-key-path": tierKey },
-            h(
-              "h3",
-              { className: "cms-tier-label" },
-              `${tier.label || tierKey.toUpperCase()} (${items.length})`,
-            ),
+            "div",
+            { className: `${tierKey}-box`, key: tierKey, "data-key-path": tierKey },
+            h("span", { className: `${tierKey}-label` }, tier.label || tierKey.toUpperCase()),
             h(
               "div",
-              { className: "cms-sponsor-grid" },
+              { className: `${tierKey}-sponsors` },
               items.map((s, idx) => {
                 const logoUrl = resolveAsset(getAsset, s.image);
                 return h(
-                  "div",
+                  "a",
                   {
-                    className: "cms-sponsor-card",
+                    className: `${tierKey}-sponsor sponsor-logo-card`,
                     key: idx,
+                    href: s.link || "#",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    onClick: (e) => e.preventDefault(),
                     "data-key-path": `${tierKey}.sponsors.${idx}`,
                     title: s.alt || "",
                   },
-                  logoUrl
-                    ? h("img", { src: logoUrl, alt: s.alt || "" })
-                    : h("span", {}, s.alt || "No logo"),
+                  logoUrl ? h("img", { src: logoUrl, alt: s.alt || "" }) : h("span", {}, s.alt || "No logo"),
                 );
               }),
             ),
@@ -406,3 +547,4 @@
   CMS.registerPreviewTemplate("board_members", BoardPreview);
   CMS.registerPreviewTemplate("sponsors", SponsorsPreview);
 })();
+
