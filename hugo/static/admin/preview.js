@@ -7,9 +7,21 @@
   CMS.registerPreviewStyle("/tokens.css");
   CMS.registerPreviewStyle("/stylesheet.css");
   CMS.registerPreviewStyle("/header.css");
-  CMS.registerPreviewStyle("/content-components.css");
+  CMS.registerPreviewStyle("/content-components.css?v=2");
   CMS.registerPreviewStyle("/sponsors/page.css");
-  CMS.registerPreviewStyle("/admin/preview.css");
+  CMS.registerPreviewStyle("/admin/preview.css?v=2");
+
+  const safeRender = (fn) => {
+    try {
+      return fn();
+    } catch (err) {
+      return h(
+        "div",
+        { className: "cms-placeholder", style: { color: "#ff8a80", borderColor: "#da291c" } },
+        `Preview render error: ${err?.message || String(err)}`,
+      );
+    }
+  };
 
   const escapeHtml = (str) =>
     String(str ?? "")
@@ -534,176 +546,178 @@
   // =========================================================================
   const SemesterProjectsPreview = createClass({
     render() {
-      const { entry } = this.props;
-      const raw = entry.get("data");
-      const data = raw ? raw.toJS() : {};
-      const subsystems = Array.isArray(data.subsystems) ? data.subsystems : [];
+      return safeRender(() => {
+        const { entry } = this.props;
+        const raw = entry?.get("data");
+        const data = raw && typeof raw.toJS === "function" ? raw.toJS() : raw || {};
+        const subsystems = Array.isArray(data.subsystems) ? data.subsystems : [];
 
-      return h(
-        "div",
-        { style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
-        h(
-          "details",
-          {
-            className: "cms-live-details details-big-wrapper",
-            open: true,
-            style: { background: "#171717", borderRadius: "12px", overflow: "hidden", marginBottom: "8px" },
-          },
+        return h(
+          "div",
+          { style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
           h(
-            "summary",
+            "details",
             {
-              className: "summary-big",
-              "data-key-path": "title",
-              style: {
-                background: "#171717",
-                padding: "12px",
-                display: "flex",
-                alignItems: "center",
-                cursor: "pointer",
-                fontFamily: "'Aspekta-600'",
-                fontSize: "1.8rem",
-                minHeight: "1.8rem",
-              },
+              className: "cms-live-details details-big-wrapper",
+              open: true,
+              style: { background: "#171717", borderRadius: "12px", overflow: "hidden", marginBottom: "8px" },
             },
-            h("div", { style: { flexGrow: 1 } }, data.title || "SEMESTER PROJECTS"),
             h(
-              "div",
-              { style: { marginLeft: "auto" } },
+              "summary",
+              {
+                className: "summary-big",
+                "data-key-path": "title",
+                style: {
+                  background: "#171717",
+                  padding: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  fontFamily: "'Aspekta-600'",
+                  fontSize: "1.8rem",
+                  minHeight: "1.8rem",
+                },
+              },
+              h("div", { style: { flexGrow: 1 } }, data.title || "SEMESTER PROJECTS"),
               h(
-                "span",
-                {
-                  style: {
-                    background: "#222222",
-                    height: "2.25rem",
-                    width: "2.25rem",
-                    borderRadius: "1.125em",
-                    color: "white",
-                    fontSize: "1.5rem",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  },
-                },
-                "−",
-              ),
-            ),
-          ),
-          h(
-            "div",
-            { style: { minHeight: "20px", padding: "12px", paddingTop: 0 } },
-            data.intro && h("p", { "data-key-path": "intro" }, data.intro),
-            subsystems.map((sub, sIdx) => {
-              const projects = Array.isArray(sub.projects) ? sub.projects : [];
-              return h(
-                "details",
-                {
-                  key: sIdx,
-                  className: "cms-live-details details-small-wrapper",
-                  open: true,
-                  "data-key-path": `subsystems.${sIdx}`,
-                  style: {
-                    background: "#292929",
-                    borderRadius: "16px",
-                    overflow: "hidden",
-                    marginBottom: "8px",
-                  },
-                },
+                "div",
+                { style: { marginLeft: "auto" } },
                 h(
-                  "summary",
+                  "span",
                   {
-                    className: "summary-small",
                     style: {
-                      padding: "8px 12px",
-                      display: "flex",
-                      alignItems: "center",
-                      cursor: "pointer",
-                      fontFamily: "'Aspekta-600'",
+                      background: "#222222",
+                      height: "2.25rem",
+                      width: "2.25rem",
+                      borderRadius: "1.125em",
+                      color: "white",
                       fontSize: "1.5rem",
-                      minHeight: "1.5rem",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     },
                   },
-                  h("div", { style: { flexGrow: 1 } }, sub.name || "Unnamed Subsystem"),
+                  "−",
+                ),
+              ),
+            ),
+            h(
+              "div",
+              { style: { minHeight: "20px", padding: "12px", paddingTop: 0 } },
+              data.intro && h("p", { "data-key-path": "intro" }, data.intro),
+              subsystems.map((sub, sIdx) => {
+                const s = sub || {};
+                const projects = Array.isArray(s.projects) ? s.projects : [];
+                return h(
+                  "details",
+                  {
+                    key: sIdx,
+                    className: "cms-live-details details-small-wrapper",
+                    open: true,
+                    "data-key-path": `subsystems.${sIdx}`,
+                    style: {
+                      background: "#292929",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      marginBottom: "8px",
+                    },
+                  },
                   h(
-                    "div",
-                    { style: { marginLeft: "auto" } },
-                    h(
-                      "span",
-                      {
-                        style: {
-                          background: "#222222",
-                          height: "2rem",
-                          width: "2rem",
-                          borderRadius: "1em",
-                          color: "white",
-                          fontSize: "1.2rem",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        },
+                    "summary",
+                    {
+                      className: "summary-small",
+                      style: {
+                        padding: "8px 12px",
+                        display: "flex",
+                        alignItems: "center",
+                        cursor: "pointer",
+                        fontFamily: "'Aspekta-600'",
+                        fontSize: "1.5rem",
+                        minHeight: "1.5rem",
                       },
-                      "−",
+                    },
+                    h("div", { style: { flexGrow: 1 } }, s.name || "Unnamed Subsystem"),
+                    h(
+                      "div",
+                      { style: { marginLeft: "auto" } },
+                      h(
+                        "span",
+                        {
+                          style: {
+                            background: "#222222",
+                            height: "2rem",
+                            width: "2rem",
+                            borderRadius: "1em",
+                            color: "white",
+                            fontSize: "1.2rem",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          },
+                        },
+                        "−",
+                      ),
                     ),
                   ),
-                ),
-                h(
-                  "div",
-                  { style: { minHeight: "20px", padding: "8px 12px", paddingTop: 0 } },
-                  projects.map((proj, pIdx) => {
-                    const prof = proj.professor || "";
-                    const profLabel = prof.includes(",") || prof.includes(" and ") ? "Professors" : "Professor";
-                    return h(
-                      "div",
-                      { key: pIdx, "data-key-path": `subsystems.${sIdx}.projects.${pIdx}` },
-                      h("h5", {}, proj.name || "Untitled Project"),
-                      proj.description && h("p", {}, proj.description),
-                      h(
-                        "p",
-                        {},
-                        prof && [h("b", { key: "pl" }, `${profLabel}:`), ` ${prof}`, h("br", { key: "pbr" })],
-                        proj.skills && [h("b", { key: "sl" }, "Skills:"), ` ${proj.skills}`],
-                        proj.credits && [
-                          proj.skills ? h("br", { key: "cbr" }) : null,
-                          h("b", { key: "cl" }, "Credits:"),
-                          ` ${proj.credits}`,
-                        ],
-                      ),
-                    );
-                  }),
-                ),
-              );
-            }),
+                  h(
+                    "div",
+                    { style: { minHeight: "20px", padding: "8px 12px", paddingTop: 0 } },
+                    projects.map((proj, pIdx) => {
+                      const p = proj || {};
+                      const prof = String(p.professor || "");
+                      const profLabel = prof.includes(",") || prof.includes(" and ") ? "Professors" : "Professor";
+                      return h(
+                        "div",
+                        { key: pIdx, "data-key-path": `subsystems.${sIdx}.projects.${pIdx}` },
+                        h("h5", {}, p.name || "Untitled Project"),
+                        p.description && h("p", {}, p.description),
+                        h(
+                          "p",
+                          {},
+                          prof && h("span", {}, h("b", {}, `${profLabel}:`), ` ${prof}`, h("br", {})),
+                          p.skills && h("span", {}, h("b", {}, "Skills:"), ` ${p.skills}`),
+                          p.credits && h("span", {}, p.skills ? h("br", {}) : null, h("b", {}, "Credits:"), ` ${p.credits}`),
+                        ),
+                      );
+                    }),
+                  ),
+                );
+              }),
+            ),
           ),
-        ),
-      );
+        );
+      });
     },
   });
 
   // =========================================================================
   // Open Positions Preview Template (matches open-positions-list.html 1:1)
   // =========================================================================
-  const renderRoleCard = (role, keyPath, applyEmail, idx) =>
-    h(
+  const renderRoleCard = (role, keyPath, applyEmail, idx) => {
+    const r = role || {};
+    const reqs = Array.isArray(r.requirements) ? r.requirements : [];
+    return h(
       "details",
       { className: "cms-live-details op-role-card", open: true, key: idx, "data-key-path": keyPath },
       h(
         "summary",
         { className: "op-role-header" },
-        h("span", { className: "op-role-title" }, role.title || "Untitled Role"),
+        h("span", { className: "op-role-title" }, r.title || "Untitled Role"),
         h("span", { className: "op-toggle-icon op-toggle-icon--sm" }, "−"),
       ),
       h(
         "div",
         { className: "op-role-body" },
-        role.description && h("p", { className: "op-role-desc" }, role.description),
-        Array.isArray(role.requirements) &&
-          role.requirements.map((req, rIdx) =>
-            h(
-              "div",
-              { className: "op-req-box", key: rIdx },
-              h("strong", {}, `${req.label || "Requirements"}:`),
-              ` ${req.text || ""}`,
-            ),
-          ),
+        r.description && h("p", { className: "op-role-desc" }, r.description),
+        reqs.map((req, rIdx) => {
+          const rq = req || {};
+          return h(
+            "div",
+            { className: "op-req-box", key: rIdx },
+            h("strong", {}, `${rq.label || "Requirements"}:`),
+            ` ${rq.text || ""}`,
+          );
+        }),
         h(
           "a",
           {
@@ -715,145 +729,176 @@
         ),
       ),
     );
+  };
 
   const OpenPositionsPreview = createClass({
+    getInitialState() {
+      return { activeGroup: "all" };
+    },
     render() {
-      const { entry } = this.props;
-      const raw = entry.get("data");
-      const data = raw ? raw.toJS() : {};
-      const applyEmail = data.apply_email || "info@epflrocketteam.ch";
-      const groups = Array.isArray(data.groups) ? data.groups : [];
+      return safeRender(() => {
+        const { entry } = this.props;
+        const activeGroup = this.state?.activeGroup || "all";
+        const raw = entry?.get("data");
+        const data = raw && typeof raw.toJS === "function" ? raw.toJS() : raw || {};
+        const applyEmail = data.apply_email || "info@epflrocketteam.ch";
+        const groups = Array.isArray(data.groups) ? data.groups : [];
 
-      const countRoles = (g) => {
-        let total = Array.isArray(g.roles) ? g.roles.length : 0;
-        if (Array.isArray(g.subsystems)) {
-          g.subsystems.forEach((s) => {
-            total += Array.isArray(s.roles) ? s.roles.length : 0;
-          });
-        }
-        return total;
-      };
+        const countRoles = (g) => {
+          if (!g) return 0;
+          let total = Array.isArray(g.roles) ? g.roles.length : 0;
+          if (Array.isArray(g.subsystems)) {
+            g.subsystems.forEach((s) => {
+              total += Array.isArray(s?.roles) ? s.roles.length : 0;
+            });
+          }
+          return total;
+        };
 
-      return h(
-        "div",
-        { className: "op-board", style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
-        h(
+        return h(
           "div",
-          { className: "op-filter-bar" },
-          h("span", { className: "op-filter-pill is-active" }, "All"),
-          groups.map((g, gIdx) => {
-            const c = countRoles(g);
-            return h(
-              "span",
-              { className: "op-filter-pill", key: gIdx, "data-key-path": `groups.${gIdx}` },
-              h("span", {}, g.name || "Category"),
-              c > 0 && h("span", { className: "op-pill-count" }, String(c)),
-            );
-          }),
-        ),
-        h(
-          "div",
-          { className: "op-groups" },
-          groups.map((g, gIdx) => {
-            const directRoles = Array.isArray(g.roles) ? g.roles : [];
-            const subsystems = Array.isArray(g.subsystems) ? g.subsystems : [];
-            const count = countRoles(g);
-            const defaultOpen = count > 0 || (subsystems.length === 0 && Boolean(g.description));
-
-            return h(
-              "details",
+          { className: "op-board", style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
+          h(
+            "div",
+            { className: "op-filter-bar" },
+            h(
+              "button",
               {
-                className: "cms-live-details op-group-card",
-                open: defaultOpen,
-                key: gIdx,
-                "data-key-path": `groups.${gIdx}`,
+                type: "button",
+                className: `op-filter-pill${activeGroup === "all" ? " is-active" : ""}`,
+                onClick: () => this.setState({ activeGroup: "all" }),
               },
-              h(
-                "summary",
-                { className: "op-group-header" },
+              "All",
+            ),
+            groups.map((g, gIdx) => {
+              const grp = g || {};
+              const c = countRoles(grp);
+              const id = `group-${gIdx}`;
+              return h(
+                "button",
+                {
+                  type: "button",
+                  className: `op-filter-pill${activeGroup === id ? " is-active" : ""}`,
+                  key: gIdx,
+                  onClick: () => this.setState({ activeGroup: id }),
+                },
+                h("span", {}, grp.name || "Category"),
+                c > 0 && h("span", { className: "op-pill-count" }, String(c)),
+              );
+            }),
+          ),
+          h(
+            "div",
+            { className: "op-groups" },
+            groups.map((g, gIdx) => {
+              const id = `group-${gIdx}`;
+              if (activeGroup !== "all" && activeGroup !== id) return null;
+              const grp = g || {};
+              const directRoles = Array.isArray(grp.roles) ? grp.roles : [];
+              const subsystems = Array.isArray(grp.subsystems) ? grp.subsystems : [];
+              const count = countRoles(grp);
+              const defaultOpen = count > 0 || (subsystems.length === 0 && Boolean(grp.description));
+
+              return h(
+                "details",
+                {
+                  className: "cms-live-details op-group-card",
+                  open: defaultOpen,
+                  key: gIdx,
+                  "data-key-path": `groups.${gIdx}`,
+                },
+                h(
+                  "summary",
+                  { className: "op-group-header" },
+                  h(
+                    "div",
+                    { className: "op-group-title-wrap" },
+                    h("h3", { className: "op-group-title" }, grp.name || "Unnamed Category"),
+                    count > 0
+                      ? h(
+                          "span",
+                          { className: "op-badge op-badge--open" },
+                          `${count} open ${count === 1 ? "role" : "roles"}`,
+                        )
+                      : subsystems.length > 0
+                        ? h("span", { className: "op-badge op-badge--closed" }, "No open roles this semester")
+                        : h("span", { className: "op-badge op-badge--info" }, "Annual recruitment"),
+                  ),
+                  h("span", { className: "op-toggle-icon" }, defaultOpen ? "−" : "+"),
+                ),
                 h(
                   "div",
-                  { className: "op-group-title-wrap" },
-                  h("h3", { className: "op-group-title" }, g.name || "Unnamed Category"),
-                  count > 0
-                    ? h(
-                        "span",
-                        { className: "op-badge op-badge--open" },
-                        `${count} open ${count === 1 ? "role" : "roles"}`,
-                      )
-                    : subsystems.length > 0
-                      ? h("span", { className: "op-badge op-badge--closed" }, "No open roles this semester")
-                      : h("span", { className: "op-badge op-badge--info" }, "Annual recruitment"),
-                ),
-                h("span", { className: "op-toggle-icon" }, defaultOpen ? "−" : "+"),
-              ),
-              h(
-                "div",
-                { className: "op-group-body" },
-                g.description && h("div", { className: "op-group-desc" }, h("p", {}, g.description)),
-                directRoles.length > 0 &&
-                  h(
-                    "div",
-                    { className: "op-roles-grid" },
-                    directRoles.map((r, rIdx) =>
-                      renderRoleCard(r, `groups.${gIdx}.roles.${rIdx}`, applyEmail, rIdx),
+                  { className: "op-group-body" },
+                  grp.description && h("div", { className: "op-group-desc" }, h("p", {}, grp.description)),
+                  directRoles.length > 0 &&
+                    h(
+                      "div",
+                      { className: "op-roles-grid" },
+                      directRoles.map((r, rIdx) =>
+                        renderRoleCard(r, `groups.${gIdx}.roles.${rIdx}`, applyEmail, rIdx),
+                      ),
                     ),
-                  ),
-                subsystems.length > 0 &&
-                  h(
-                    "div",
-                    { className: "op-subsystems-grid" },
-                    subsystems.map((sub, sIdx) => {
-                      const subRoles = Array.isArray(sub.roles) ? sub.roles : [];
-                      const subCount = subRoles.length;
-                      return h(
-                        "details",
-                        {
-                          className: `cms-live-details op-subsystem-card${subCount > 0 ? " op-subsystem-card--has-roles" : ""}`,
-                          open: subCount > 0,
-                          key: sIdx,
-                          "data-key-path": `groups.${gIdx}.subsystems.${sIdx}`,
-                        },
-                        h(
-                          "summary",
-                          { className: "op-subsystem-header" },
+                  subsystems.length > 0 &&
+                    h(
+                      "div",
+                      { className: "op-subsystems-grid" },
+                      subsystems.map((sub, sIdx) => {
+                        const s = sub || {};
+                        const subRoles = Array.isArray(s.roles) ? s.roles : [];
+                        const subCount = subRoles.length;
+                        return h(
+                          "details",
+                          {
+                            className: `cms-live-details op-subsystem-card${subCount > 0 ? " op-subsystem-card--has-roles" : ""}`,
+                            open: subCount > 0,
+                            key: sIdx,
+                            "data-key-path": `groups.${gIdx}.subsystems.${sIdx}`,
+                          },
+                          h(
+                            "summary",
+                            { className: "op-subsystem-header" },
+                            h(
+                              "div",
+                              { className: "op-subsystem-title-wrap" },
+                              h("span", { className: "op-subsystem-title" }, s.name || "Subsystem"),
+                              subCount > 0
+                                ? h("span", { className: "op-badge op-badge--open" }, `${subCount} open`)
+                                : h("span", { className: "op-badge op-badge--closed" }, "Closed"),
+                            ),
+                            h(
+                              "span",
+                              { className: "op-toggle-icon op-toggle-icon--sm" },
+                              subCount > 0 ? "−" : "+",
+                            ),
+                          ),
                           h(
                             "div",
-                            { className: "op-subsystem-title-wrap" },
-                            h("span", { className: "op-subsystem-title" }, sub.name || "Subsystem"),
+                            { className: "op-subsystem-body" },
+                            s.description && h("p", { className: "op-subsystem-desc" }, s.description),
                             subCount > 0
-                              ? h("span", { className: "op-badge op-badge--open" }, `${subCount} open`)
-                              : h("span", { className: "op-badge op-badge--closed" }, "Closed"),
-                          ),
-                          h("span", { className: "op-toggle-icon op-toggle-icon--sm" }, subCount > 0 ? "−" : "+"),
-                        ),
-                        h(
-                          "div",
-                          { className: "op-subsystem-body" },
-                          sub.description && h("p", { className: "op-subsystem-desc" }, sub.description),
-                          subCount > 0
-                            ? h(
-                                "div",
-                                { className: "op-subsystem-roles" },
-                                subRoles.map((r, rIdx) =>
-                                  renderRoleCard(
-                                    r,
-                                    `groups.${gIdx}.subsystems.${sIdx}.roles.${rIdx}`,
-                                    applyEmail,
-                                    rIdx,
+                              ? h(
+                                  "div",
+                                  { className: "op-subsystem-roles" },
+                                  subRoles.map((r, rIdx) =>
+                                    renderRoleCard(
+                                      r,
+                                      `groups.${gIdx}.subsystems.${sIdx}.roles.${rIdx}`,
+                                      applyEmail,
+                                      rIdx,
+                                    ),
                                   ),
-                                ),
-                              )
-                            : h("p", { className: "op-empty-note" }, "No open roles for this semester."),
-                        ),
-                      );
-                    }),
-                  ),
-              ),
-            );
-          }),
-        ),
-      );
+                                )
+                              : h("p", { className: "op-empty-note" }, "No open roles for this semester."),
+                          ),
+                        );
+                      }),
+                    ),
+                ),
+              );
+            }),
+          ),
+        );
+      });
     },
   });
 

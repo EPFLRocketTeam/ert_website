@@ -11,16 +11,27 @@ body {
   color: #f6f6f6;
 }
 
-/* Keep the live hero header compact inside the split preview pane */
+/* Keep the live hero header compact and visible inside the split preview pane */
 .cms-preview-header.header {
+  isolation: isolate;
+  z-index: 0;
   height: auto !important;
-  min-height: 260px;
+  min-height: 240px;
   padding: 28px 24px;
 }
 
 .cms-preview-header .header-content-wrapper {
   position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  margin: 0;
   padding: 0;
+}
+
+/* Keep CTA visible even when the split preview iframe is narrower than 1100px */
+.cms-preview-header .call-to-action {
+  display: flex !important;
 }
 
 .cms-post-meta {
