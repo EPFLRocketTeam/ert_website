@@ -1,3 +1,4 @@
 name = "ert-website-sveltia-cms"
 main = "src/index.js"
 compatibility_date = "2026-11-11"
+keep_vars = true
