@@ -373,6 +373,10 @@ button {font-family: 'Aspekta-600';}
 
 .header-subtitle {
   margin: 0;
+  font-family: 'Aspekta';
+  font-size: 1.5em;
+  font-weight: bold;
+  text-align: left;
 }
 
 .header-title-container {

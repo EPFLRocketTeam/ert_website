@@ -11,6 +11,7 @@ FROM nginx:1.27-alpine AS runtime
 
 RUN sed -i 's|application/javascript[[:space:]]*js;|application/javascript js mjs;|' /etc/nginx/mime.types
 
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /site /usr/share/nginx/html
 
 EXPOSE 80
