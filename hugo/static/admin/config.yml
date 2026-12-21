@@ -326,7 +326,7 @@ collections:
           - *children_field
           - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
       - name: "board_page"
@@ -356,7 +356,7 @@ collections:
           - *cta_field
           - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< sponsor-tier ... >}} shortcodes here. Edit sponsor logos under Team & Sponsors → Sponsors." }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 6 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
       - name: "join_us"
@@ -423,7 +423,7 @@ collections:
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
           - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"] }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 8 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
       - name: "contact"
@@ -439,7 +439,7 @@ collections:
           - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
           - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 6 }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 9 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
       - name: "shop"

@@ -5,7 +5,7 @@ header_text: "A question? A request? A proposal or perhaps are you just wonderin
 header_background: "/images/originalQuality/Contact.jpg"
 menu: "main"
 padding: 30px
-weight: 6
+weight: 9
 layout: single
 ---
 
