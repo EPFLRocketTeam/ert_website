@@ -4,6 +4,7 @@ backend:
   name: github
   repo: EPFLRocketTeam/ert_website
   branch: main
+  base_url: https://ert-website-sveltia-cms.solitary-paper-e9a9.workers.dev
 
 site_url: https://epflrocketteam.ch
 logo_url: /icons/favicon.png
