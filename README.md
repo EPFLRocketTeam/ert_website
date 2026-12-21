@@ -5,7 +5,7 @@ This repository contains the EPFL Rocket Team website. The live site is a Hugo s
 ## Repository Layout
 
 - `hugo/` contains the Hugo project: content, data, static assets, theme, Dockerfile, and Dokploy Compose configuration.
-- `tools/` contains supporting project tools.
+- `tools/` contains supporting project tools, including the Sveltia CMS GitHub OAuth Cloudflare Worker (`tools/sveltia-cms-auth/`).
 - `unsorted/` contains archived or in-progress material and is not part of the production Hugo build.
 
 ## Local Development
@@ -61,7 +61,7 @@ A browser-based content editor powered by **Sveltia CMS** is served as static fi
   - **Pages**: all standalone pages under `hugo/content/`
   - **Posts**: `hugo/content/posts/`
 - **Local editing**: run `hugo server -D` and open `http://localhost:1313/admin/` in a Chromium browser to edit the local repository directly, or sign in with a GitHub Personal Access Token.
-- **Production GitHub login**: to enable one-click "Sign in with GitHub" at `https://epflrocketteam.ch/admin/` (without Personal Access Tokens), deploy a GitHub OAuth proxy (e.g. `sveltia-cms-auth` on Cloudflare Workers or as a companion service in Dokploy) and set `backend.base_url` in `hugo/static/admin/config.yml`.
+- **Production GitHub login**: handled by the `ert-website-sveltia-cms` Cloudflare Worker in `tools/sveltia-cms-auth/` (configured as `backend.base_url` in `hugo/static/admin/config.yml`). Cloudflare deploys it directly from this repository with root directory `/tools/sveltia-cms-auth` and deploy command `npx wrangler deploy`. Required runtime environment variables/secrets under **Worker → Settings → Variables and Secrets** are `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `ALLOWED_DOMAINS=epflrocketteam.ch` (see `tools/sveltia-cms-auth/README.md`).
 
 ## Validation
 
