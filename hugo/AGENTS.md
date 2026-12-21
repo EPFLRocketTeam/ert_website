@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a **Hugo static site** with **TinaCMS** for content management. The site is multilingual (English, French, German) and uses a custom theme `EPFL-Rocket-Team`.
+This is a **Hugo static site** for the EPFL Rocket Team. The site is multilingual (English, French, German) and uses a custom theme `EPFL-Rocket-Team`.
 
 ## Build Commands
 
@@ -18,23 +18,6 @@ hugo
 ```
 Generates the static site to the `public/` directory.
 
-### TinaCMS Development
-```bash
-npx tina-dev dev
-```
-Starts the TinaCMS dev server (requires `.env` with `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN`).
-
-### TinaCMS Production Build
-```bash
-npx tina build
-```
-Builds the TinaCMS admin panel.
-
-### Node Dependencies
-```bash
-yarn install   # Install dependencies
-```
-
 ### Image Optimization
 ```bash
 ./convert_to_webp.sh
@@ -47,14 +30,12 @@ Converts images to WebP format.
 hugo/
 ├── content/           # English content (Markdown)
 ├── content.fr/        # French translations
-├── content.de/       # German translations
-├── tina/
-│   └── config.ts      # TinaCMS content schema definition
+├── content.de/        # German translations
+├── data/              # Structured YAML data (board_members.yml, sponsors.yaml)
 ├── themes/
 │   └── EPFL-Rocket-Team/  # Custom theme
-├── static/            # Static assets (images, icons)
-├── hugo.toml          # Hugo configuration
-└── package.json       # Node dependencies (TinaCMS)
+├── static/            # Static assets (images, icons, admin/)
+└── hugo.toml          # Hugo configuration
 ```
 
 ## Content Guidelines
@@ -84,20 +65,6 @@ highlights:
     value: "Value"
 ---
 ```
-
-### Content Collections (TinaCMS)
-
-Defined in `tina/config.ts`:
-- `post` - Blog posts (`content/posts/`)
-- `about` - About pages (`content/about/`)
-- `contact` - Contact pages (`content/contact/`)
-- `join_us` - Join us pages (`content/join-us/`)
-- `projects` - Project pages (`content/projects/`)
-- `shop` - Shop pages (`content/shop/`)
-- `sponsors` - Sponsor pages (`content/sponsors/`)
-- `privacy_policy` - Privacy policy (`content/privacy-policy/`)
-- `space_race` - Space race pages (`content/space-race/`)
-- `board` - Board pages (`content/about/board/`)
 
 ### Available Shortcodes
 
@@ -137,13 +104,6 @@ PDF.js 5.4.394 is self-hosted in `static/vendor/pdfjs/` with its Apache-2.0 lice
 
 ## Code Style Guidelines
 
-### TypeScript (TinaCMS config)
-
-- Use **ES modules** (`import`/`export`)
-- Use **TypeScript** types from `@tinacms/cli`
-- Follow standard TypeScript naming: `PascalCase` for types, `camelCase` for variables
-- Use explicit return types for functions
-
 ### Hugo Templates
 
 - Use Hugo's built-in functions and template syntax
@@ -172,20 +132,11 @@ PDF.js 5.4.394 is self-hosted in `static/vendor/pdfjs/` with its Apache-2.0 lice
 
 ## Development Workflow
 
-1. Create/edit content in `content/` directory
+1. Create/edit content in `content/` or `data/`
 2. Run `hugo server -D` to preview changes
-3. For TinaCMS: Set environment variables and run `npx tina-dev dev`
-4. Build for production with `hugo`
-5. Commit changes to git
-
-## Environment Variables
-
-For TinaCMS development, create a `.env` file:
-```
-NEXT_PUBLIC_TINA_CLIENT_ID=your_client_id
-TINA_TOKEN=your_token
-```
+3. Build for production with `hugo`
+4. Commit changes to git
 
 ## No Tests
 
-This project does not have automated tests configured. The `package.json` test script is a placeholder.
+This project does not have automated tests configured.

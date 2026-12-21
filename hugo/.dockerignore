@@ -3,10 +3,6 @@ public/
 resources/
 isablefastrender/
 
-# Node/TinaCMS artifacts are not needed for a Hugo production build
-node_modules/
-.tina/
-
 # Version control and editor metadata
 .git/
 .gitignore

@@ -39,7 +39,7 @@ The builder uses `hugomods/hugo:nightly` (currently Hugo `0.166.0-DEV`). Keep it
 
 Dokploy builds and deploys the configured Git revision when a deployment is triggered. Automatic deploy-on-push depends on the repository and branch settings configured in Dokploy.
 
-The Hugo `.dockerignore` excludes generated output, local Node/TinaCMS artifacts, editor files, and `.env` secrets from the image build context.
+The Hugo `.dockerignore` excludes generated output, editor files, and `.env` secrets from the image build context.
 
 ## Content and Assets
 
@@ -49,22 +49,6 @@ The Hugo `.dockerignore` excludes generated output, local Node/TinaCMS artifacts
 - Theme layouts and shortcodes are in `hugo/themes/EPFL-Rocket-Team/`.
 
 Run `hugo --minify` from `hugo/` to generate a production build in `hugo/public/`.
-
-## TinaCMS (Optional)
-
-TinaCMS is used for content editing. From `hugo/`, install the Node dependencies and provide the credentials in a local `.env` file:
-
-```sh
-yarn install
-```
-
-Required variables are `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN`. Start TinaCMS with:
-
-```sh
-npx tina-dev dev
-```
-
-Do not commit `.env` files or credentials.
 
 ## Validation
 
