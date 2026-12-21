@@ -68,11 +68,9 @@ collections:
         icon: "badge"
         file: "hugo/data/board_members.yml"
         format: "yaml"
-        media_folder: "hugo/static/board"
+        media_folder: "/hugo/static/board"
         public_folder: "/board"
         preview_path: "/about/board/"
-        editor:
-          preview: false
         fields:
           - label: "Board Members"
             name: "members"
@@ -101,11 +99,9 @@ collections:
         icon: "handshake"
         file: "hugo/data/sponsors.yaml"
         format: "yaml"
-        media_folder: "hugo/static/images/originalQuality"
+        media_folder: "/hugo/static/images/originalQuality"
         public_folder: "/images/originalQuality"
         preview_path: "/sponsors/"
-        editor:
-          preview: false
         fields:
           - label: "Main / Prestige Sponsors"
             name: "prestige"
@@ -143,6 +139,8 @@ collections:
     description: "Edit existing rocket projects or create a new project page."
     folder: "hugo/content/projects"
     path: "{{slug}}/_index"
+    media_folder: "/hugo/static/images"
+    public_folder: "/images"
     create: true
     thumbnail: "header_background"
     summary: "{{title}}"
