@@ -1,13 +1,14 @@
 <!-- A partial to be overwritten by the user.
   Simply place a custom_head.html into
   your local /layouts/partials-directory -->
-<link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/header.css">
-<link rel="stylesheet" href="/stylesheet.css">
-<link rel="stylesheet" href="/content-components.css">
+{{- $v := now.Unix -}}
+<link rel="stylesheet" href="/fonts.css?v={{ $v }}">
+<link rel="stylesheet" href="/tokens.css?v={{ $v }}">
+<link rel="stylesheet" href="/header.css?v={{ $v }}">
+<link rel="stylesheet" href="/stylesheet.css?v={{ $v }}">
+<link rel="stylesheet" href="/content-components.css?v={{ $v }}">
 {{- with .Resources.GetMatch "page.css" }}
-<link rel="stylesheet" href="{{ .RelPermalink }}">
+<link rel="stylesheet" href="{{ .RelPermalink }}?v={{ $v }}">
 {{- end }}
 
 {{ if .HasShortcode "pdf-report" }}
