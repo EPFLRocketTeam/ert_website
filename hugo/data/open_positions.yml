@@ -1,0 +1,105 @@
+apply_email: info@epflrocketteam.ch
+groups:
+  - name: Management
+    description: Help run the association behind the scenes — sponsoring, communication, logistics, and IT.
+    roles:
+      - title: Sponsoring Team Member
+        description: >-
+          Our sponsorship team is responsible for seeking out new sponsors while developing the relationship we have with our current partners. This requires good interpersonal skills and some sales and negotiation skills. But we are also looking for students, experienced or not, who are motivated to find new ideas to make our sponsoring services as attractive as possible. This team is led by the Sponsoring Vice-President.
+        requirements:
+          - label: Skills required
+            text: French and English, German a real plus. All sections of EPFL, HEC or HEIG-VD welcome.
+
+      - title: Communication Team Member
+        description: >-
+          Our communication team is responsible for promoting the association on our social networks, on the EPFL campus and in the press. It is composed of editors, a community manager and also photographers, videographers and webmasters.
+        requirements:
+          - label: Skills required for the writing team
+            text: Flawless French, good knowledge of English, and good interpersonal skills. Good extension skills. All sections of EPFL, UNIL, SAWI, HEC or HEIG-VD welcome.
+          - label: Skills required for the visuals team
+            text: Sense of image, skills in photo and/or video editing. All sections of EPFL, ECAL, CEPV and other schools/universities welcome.
+
+      - title: Logistics Team Member
+        description: >-
+          Our logistics team is in charge of organizing our events, travels and manages the day-to-day logistics. You must be an organized person and have a car driving license. This is an opportunity to learn management and develop cross-functional skills. This team is led by the Head of Logistics.
+        requirements:
+          - label: Skills required
+            text: French and English, German a real plus. All sections of EPFL, HEC or HEIG-VD welcome.
+
+      - title: IT Team Member
+        description: >-
+          Our IT team is responsible for maintaining and developing the association's digital infrastructure, including our website, internal tools and automation systems. Whether you have experience or are just getting started, your motivation and curiosity are what matter most. This team is led by the Head of IT.
+        requirements:
+          - label: Skills required
+            text: Interest in web development, programming or automation. Experience is a plus but not required. French and English, German a real plus. All sections of EPFL, HEC or HEIG-VD welcome.
+
+  - name: Competition Project
+    subsystems:
+      - name: Avionics
+        description: >-
+          The Avionics allows the rocket to figure out and send to the ground information on the rocket's status (position, speed, acceleration, etc). The Avionics is also in charge of triggering recovery events to release the parachute at the right time. And finally, according to the engine used, it can also act as intermediary between propulsion systems and some of the ground segment systems.
+        roles: []
+
+      - name: Recovery
+        description: >-
+          The purpose of the Recovery subsystem is to slow down the rocket’s fall to ensure a safe landing after its ascent. This is usually done with parachutes, but experimentation is always welcome!
+        roles: []
+
+      - name: Structures
+        description: >-
+          The Structure Subsystem is in charge of designing and producing the rocket’s fuselage, as well as ensuring that it is capable of surviving mechanical and thermal stresses before, during, and after the flight.
+        roles: []
+
+      - name: Propulsion
+        description: >-
+          The Propulsion subsystem is where the magic happens. Fire comes out on one end, pushing the rocket towards its objective. This year, the team is aiming to fly its very first Liquid engine with Ethanol as fuel and Nitrous Oxide as the oxidizer.
+        roles: []
+
+      - name: Payload
+        description: >-
+          The Payload is the sub-system in charge of imagining, developing and integrating the scientific experiment powered by the rocket. This year's experiment is not yet chosen, give us your ideas!
+        roles: []
+
+      - name: Ground Segment
+        description: >-
+          The Ground Segment subsystem is in charge of all ground operations before, during and after the launch. This includes, among others, the management of a Ground Station equipped with radios and antennas, as well as a 9m tall Launch Rail.
+        roles: []
+
+      - name: Flight Dynamics
+        description: >-
+          The Flight Dynamics subsystem is in charge of all simulations related to the rocket in general. It is in particular flight simulations with commercial tools as well as with home-made simulators, and fluidic studies on the aerodynamics of the rocket. Simulations performed are, amongst others, predictions for the rocket's trajectory, statistical drop-zones for nominal and off-nominal trajectories, aerodynamics/thermal/fluid analysis on the airflow around the rocket at various velocities.
+        roles: []
+
+  - name: Icarus Project
+    subsystems:
+      - name: Avionics
+        roles: []
+
+      - name: GNC
+        roles: []
+
+      - name: Ground Segment
+        roles:
+          - title: Mechanical, Electrical and Software Development for Radio Communications
+            description: As a member of the team, you will be involved in the manufacturing, testing, and iteration of the design.
+            requirements:
+              - label: Skills required
+                text: All sections welcome.
+
+      - name: Structures
+        roles: []
+
+  - name: Plasma Project
+    subsystems:
+      - name: HET
+        roles: []
+      - name: SI
+        roles: []
+      - name: HC
+        roles: []
+
+  - name: Space Race
+    description: >-
+      This project involves building a relatively simple rocket in teams of 5–7 students. This project allows to learn the basics of rocketry while learning to work in a team. It is mostly aimed to the first and possibly second year students of EPFL. Recruitment takes place every year during September and October.
+
+      All sections are welcome.

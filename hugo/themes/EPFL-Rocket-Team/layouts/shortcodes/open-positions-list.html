@@ -1,0 +1,177 @@
+{{- $data := hugo.Data.open_positions -}}
+{{- $applyEmail := $data.apply_email | default "info@epflrocketteam.ch" -}}
+
+<div class="op-board" x-data="{ activeGroup: 'all' }">
+  <div class="op-filter-bar" role="tablist" aria-label="Filter open positions by category">
+    <button
+      type="button"
+      class="op-filter-pill"
+      :class="{ 'is-active': activeGroup === 'all' }"
+      x-on:click="activeGroup = 'all'"
+    >
+      All
+    </button>
+    {{- range $idx, $group := $data.groups }}
+      {{- $count := len ($group.roles | default slice) -}}
+      {{- range $group.subsystems }}
+        {{- $count = add $count (len (.roles | default slice)) -}}
+      {{- end }}
+      <button
+        type="button"
+        class="op-filter-pill"
+        :class="{ 'is-active': activeGroup === 'group-{{ $idx }}' }"
+        x-on:click="activeGroup = 'group-{{ $idx }}'"
+      >
+        <span>{{ $group.name }}</span>
+        {{- if gt $count 0 }}
+          <span class="op-pill-count">{{ $count }}</span>
+        {{- end }}
+      </button>
+    {{- end }}
+  </div>
+
+  <div class="op-groups">
+    {{- range $idx, $group := $data.groups }}
+      {{- $directRoles := $group.roles | default slice -}}
+      {{- $subsystems := $group.subsystems | default slice -}}
+      {{- $count := len $directRoles -}}
+      {{- range $subsystems }}
+        {{- $count = add $count (len (.roles | default slice)) -}}
+      {{- end }}
+      {{- $defaultOpen := or (gt $count 0) (and (eq (len $subsystems) 0) (ne ($group.description | default "") "")) -}}
+
+      <section
+        class="op-group-card"
+        x-show="activeGroup === 'all' || activeGroup === 'group-{{ $idx }}'"
+        x-data="{ open: {{ if $defaultOpen }}true{{ else }}false{{ end }} }"
+      >
+        <button
+          type="button"
+          class="op-group-header"
+          x-on:click="open = !open"
+          :aria-expanded="open.toString()"
+        >
+          <div class="op-group-title-wrap">
+            <h3 class="op-group-title">{{ $group.name }}</h3>
+            {{- if gt $count 0 }}
+              <span class="op-badge op-badge--open">{{ $count }} open {{ cond (eq $count 1) "role" "roles" }}</span>
+            {{- else if gt (len $subsystems) 0 }}
+              <span class="op-badge op-badge--closed">No open roles this semester</span>
+            {{- else }}
+              <span class="op-badge op-badge--info">Annual recruitment</span>
+            {{- end }}
+          </div>
+          <span class="op-toggle-icon" x-text="open ? '−' : '+'">{{ if $defaultOpen }}−{{ else }}+{{ end }}</span>
+        </button>
+
+        <div class="op-group-body" x-show="open" x-collapse>
+          {{- with $group.description }}
+            <div class="op-group-desc">{{ . | markdownify }}</div>
+          {{- end }}
+
+          {{- if gt (len $directRoles) 0 }}
+            <div class="op-roles-grid">
+              {{- range $directRoles }}
+                <div class="op-role-card" x-data="{ roleOpen: false }">
+                  <button
+                    type="button"
+                    class="op-role-header"
+                    x-on:click="roleOpen = !roleOpen"
+                    :aria-expanded="roleOpen.toString()"
+                  >
+                    <span class="op-role-title">{{ .title }}</span>
+                    <span class="op-toggle-icon op-toggle-icon--sm" x-text="roleOpen ? '−' : '+'">+</span>
+                  </button>
+                  <div class="op-role-body" x-show="roleOpen" x-collapse>
+                    <p class="op-role-desc">{{ .description }}</p>
+                    {{- range .requirements }}
+                      <div class="op-req-box">
+                        <strong>{{ .label }}:</strong> {{ .text }}
+                      </div>
+                    {{- end }}
+                    <a
+                      class="op-apply-btn"
+                      href="mailto:{{ $applyEmail }}?subject={{ printf "Application: %s" .title | urlquery }}"
+                    >
+                      Apply for this role →
+                    </a>
+                  </div>
+                </div>
+              {{- end }}
+            </div>
+          {{- end }}
+
+          {{- if gt (len $subsystems) 0 }}
+            <div class="op-subsystems-grid">
+              {{- range $sub := $subsystems }}
+                {{- $subRoles := $sub.roles | default slice -}}
+                {{- $subCount := len $subRoles -}}
+                <div
+                  class="op-subsystem-card{{ if gt $subCount 0 }} op-subsystem-card--has-roles{{ end }}"
+                  x-data="{ subOpen: {{ if gt $subCount 0 }}true{{ else }}false{{ end }} }"
+                >
+                  <button
+                    type="button"
+                    class="op-subsystem-header"
+                    x-on:click="subOpen = !subOpen"
+                    :aria-expanded="subOpen.toString()"
+                  >
+                    <div class="op-subsystem-title-wrap">
+                      <span class="op-subsystem-title">{{ $sub.name }}</span>
+                      {{- if gt $subCount 0 }}
+                        <span class="op-badge op-badge--open">{{ $subCount }} open</span>
+                      {{- else }}
+                        <span class="op-badge op-badge--closed">Closed</span>
+                      {{- end }}
+                    </div>
+                    <span class="op-toggle-icon op-toggle-icon--sm" x-text="subOpen ? '−' : '+'">{{ if gt $subCount 0 }}−{{ else }}+{{ end }}</span>
+                  </button>
+
+                  <div class="op-subsystem-body" x-show="subOpen" x-collapse>
+                    {{- with $sub.description }}
+                      <p class="op-subsystem-desc">{{ . }}</p>
+                    {{- end }}
+
+                    {{- if gt $subCount 0 }}
+                      <div class="op-subsystem-roles">
+                        {{- range $subRoles }}
+                          <div class="op-role-card" x-data="{ roleOpen: true }">
+                            <button
+                              type="button"
+                              class="op-role-header"
+                              x-on:click="roleOpen = !roleOpen"
+                              :aria-expanded="roleOpen.toString()"
+                            >
+                              <span class="op-role-title">{{ .title }}</span>
+                              <span class="op-toggle-icon op-toggle-icon--sm" x-text="roleOpen ? '−' : '+'">−</span>
+                            </button>
+                            <div class="op-role-body" x-show="roleOpen" x-collapse>
+                              <p class="op-role-desc">{{ .description }}</p>
+                              {{- range .requirements }}
+                                <div class="op-req-box">
+                                  <strong>{{ .label }}:</strong> {{ .text }}
+                                </div>
+                              {{- end }}
+                              <a
+                                class="op-apply-btn"
+                                href="mailto:{{ $applyEmail }}?subject={{ printf "Application: %s (%s)" .title $sub.name | urlquery }}"
+                              >
+                                Apply for this role →
+                              </a>
+                            </div>
+                          </div>
+                        {{- end }}
+                      </div>
+                    {{- else }}
+                      <p class="op-empty-note">No open roles for this semester.</p>
+                    {{- end }}
+                  </div>
+                </div>
+              {{- end }}
+            </div>
+          {{- end }}
+        </div>
+      </section>
+    {{- end }}
+  </div>
+</div>

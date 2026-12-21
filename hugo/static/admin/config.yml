@@ -54,6 +54,20 @@ x-fields:
         - { label: "Logo", name: "image", widget: "image" }
         - { label: "Website URL", name: "link", widget: "string" }
 
+  role_fields: &role_fields
+    - { label: "Role Title", name: "title", widget: "string" }
+    - { label: "Description", name: "description", widget: "text" }
+    - label: "Requirements"
+      name: "requirements"
+      widget: "list"
+      label_singular: "Requirement"
+      summary: "{{label}}"
+      required: false
+      collapsed: true
+      fields:
+        - { label: "Label", name: "label", widget: "string", default: "Skills required" }
+        - { label: "Details", name: "text", widget: "text" }
+
 collections:
   # =========================================================================
   # Structured YAML data files (Board Members, Sponsors & Semester Projects)
@@ -158,6 +172,50 @@ collections:
                   - { label: "Professor(s)", name: "professor", widget: "string", required: false }
                   - { label: "Skills", name: "skills", widget: "string", required: false }
                   - { label: "Credits (ECTS)", name: "credits", widget: "string", required: false, hint: "e.g. 10 or 12" }
+
+      - name: "open_positions"
+        label: "Open Positions"
+        icon: "work"
+        file: "hugo/data/open_positions.yml"
+        format: "yaml"
+        preview_path: "/join-us/open-positions/"
+        fields:
+          - { label: "Application Email", name: "apply_email", widget: "string", default: "info@epflrocketteam.ch" }
+          - label: "Categories / Projects"
+            name: "groups"
+            widget: "list"
+            label_singular: "Category"
+            summary: "{{name}}"
+            collapsed: true
+            fields:
+              - { label: "Category Name", name: "name", widget: "string" }
+              - { label: "Intro Description", name: "description", widget: "text", required: false }
+              - label: "Direct Roles"
+                name: "roles"
+                widget: "list"
+                label_singular: "Role"
+                summary: "{{title}}"
+                required: false
+                collapsed: true
+                fields: *role_fields
+              - label: "Subsystems"
+                name: "subsystems"
+                widget: "list"
+                label_singular: "Subsystem"
+                summary: "{{name}}"
+                required: false
+                collapsed: true
+                fields:
+                  - { label: "Subsystem Name", name: "name", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - label: "Open Roles"
+                    name: "roles"
+                    widget: "list"
+                    label_singular: "Role"
+                    summary: "{{title}}"
+                    required: false
+                    collapsed: true
+                    fields: *role_fields
 
   # =========================================================================
   # Projects (overview + individual project pages)
@@ -317,8 +375,8 @@ collections:
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 3 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
-      - name: "open_positions"
-        label: "Open Positions"
+      - name: "open_positions_page"
+        label: "Open Positions Page (Header & CTA)"
         icon: "work"
         file: "hugo/content/join-us/open-positions/_index.md"
         preview_path: "/join-us/open-positions/"
@@ -328,7 +386,7 @@ collections:
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
           - *cta_field
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Uses Hugo collapsible/subsystem shortcodes; Raw mode is recommended." }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< open-positions-list >}} here. Edit individual roles under Site Data → Open Positions." }
           - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
           - { label: "Enable Math", name: "math", widget: "boolean", required: false }
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }

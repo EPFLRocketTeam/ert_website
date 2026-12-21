@@ -89,6 +89,7 @@
     timeline: "EPFL Rocket Team Timeline",
     numbers: "Key Numbers Section",
     "open-positions": "Open Positions Intro",
+    "open-positions-list": "Open Positions Directory (edited in Site Data → Open Positions)",
     "semester-projects": "Semester Projects Section",
     "semester-projects-list": "Semester Projects List (edited in Site Data → Semester Projects)",
     "join-us": "Join Us Section",
@@ -677,6 +678,185 @@
     },
   });
 
+  // =========================================================================
+  // Open Positions Preview Template (matches open-positions-list.html 1:1)
+  // =========================================================================
+  const renderRoleCard = (role, keyPath, applyEmail, idx) =>
+    h(
+      "details",
+      { className: "cms-live-details op-role-card", open: true, key: idx, "data-key-path": keyPath },
+      h(
+        "summary",
+        { className: "op-role-header" },
+        h("span", { className: "op-role-title" }, role.title || "Untitled Role"),
+        h("span", { className: "op-toggle-icon op-toggle-icon--sm" }, "−"),
+      ),
+      h(
+        "div",
+        { className: "op-role-body" },
+        role.description && h("p", { className: "op-role-desc" }, role.description),
+        Array.isArray(role.requirements) &&
+          role.requirements.map((req, rIdx) =>
+            h(
+              "div",
+              { className: "op-req-box", key: rIdx },
+              h("strong", {}, `${req.label || "Requirements"}:`),
+              ` ${req.text || ""}`,
+            ),
+          ),
+        h(
+          "a",
+          {
+            className: "op-apply-btn",
+            href: `mailto:${applyEmail}`,
+            onClick: (e) => e.preventDefault(),
+          },
+          "Apply for this role →",
+        ),
+      ),
+    );
+
+  const OpenPositionsPreview = createClass({
+    render() {
+      const { entry } = this.props;
+      const raw = entry.get("data");
+      const data = raw ? raw.toJS() : {};
+      const applyEmail = data.apply_email || "info@epflrocketteam.ch";
+      const groups = Array.isArray(data.groups) ? data.groups : [];
+
+      const countRoles = (g) => {
+        let total = Array.isArray(g.roles) ? g.roles.length : 0;
+        if (Array.isArray(g.subsystems)) {
+          g.subsystems.forEach((s) => {
+            total += Array.isArray(s.roles) ? s.roles.length : 0;
+          });
+        }
+        return total;
+      };
+
+      return h(
+        "div",
+        { className: "op-board", style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
+        h(
+          "div",
+          { className: "op-filter-bar" },
+          h("span", { className: "op-filter-pill is-active" }, "All"),
+          groups.map((g, gIdx) => {
+            const c = countRoles(g);
+            return h(
+              "span",
+              { className: "op-filter-pill", key: gIdx, "data-key-path": `groups.${gIdx}` },
+              h("span", {}, g.name || "Category"),
+              c > 0 && h("span", { className: "op-pill-count" }, String(c)),
+            );
+          }),
+        ),
+        h(
+          "div",
+          { className: "op-groups" },
+          groups.map((g, gIdx) => {
+            const directRoles = Array.isArray(g.roles) ? g.roles : [];
+            const subsystems = Array.isArray(g.subsystems) ? g.subsystems : [];
+            const count = countRoles(g);
+            const defaultOpen = count > 0 || (subsystems.length === 0 && Boolean(g.description));
+
+            return h(
+              "details",
+              {
+                className: "cms-live-details op-group-card",
+                open: defaultOpen,
+                key: gIdx,
+                "data-key-path": `groups.${gIdx}`,
+              },
+              h(
+                "summary",
+                { className: "op-group-header" },
+                h(
+                  "div",
+                  { className: "op-group-title-wrap" },
+                  h("h3", { className: "op-group-title" }, g.name || "Unnamed Category"),
+                  count > 0
+                    ? h(
+                        "span",
+                        { className: "op-badge op-badge--open" },
+                        `${count} open ${count === 1 ? "role" : "roles"}`,
+                      )
+                    : subsystems.length > 0
+                      ? h("span", { className: "op-badge op-badge--closed" }, "No open roles this semester")
+                      : h("span", { className: "op-badge op-badge--info" }, "Annual recruitment"),
+                ),
+                h("span", { className: "op-toggle-icon" }, defaultOpen ? "−" : "+"),
+              ),
+              h(
+                "div",
+                { className: "op-group-body" },
+                g.description && h("div", { className: "op-group-desc" }, h("p", {}, g.description)),
+                directRoles.length > 0 &&
+                  h(
+                    "div",
+                    { className: "op-roles-grid" },
+                    directRoles.map((r, rIdx) =>
+                      renderRoleCard(r, `groups.${gIdx}.roles.${rIdx}`, applyEmail, rIdx),
+                    ),
+                  ),
+                subsystems.length > 0 &&
+                  h(
+                    "div",
+                    { className: "op-subsystems-grid" },
+                    subsystems.map((sub, sIdx) => {
+                      const subRoles = Array.isArray(sub.roles) ? sub.roles : [];
+                      const subCount = subRoles.length;
+                      return h(
+                        "details",
+                        {
+                          className: `cms-live-details op-subsystem-card${subCount > 0 ? " op-subsystem-card--has-roles" : ""}`,
+                          open: subCount > 0,
+                          key: sIdx,
+                          "data-key-path": `groups.${gIdx}.subsystems.${sIdx}`,
+                        },
+                        h(
+                          "summary",
+                          { className: "op-subsystem-header" },
+                          h(
+                            "div",
+                            { className: "op-subsystem-title-wrap" },
+                            h("span", { className: "op-subsystem-title" }, sub.name || "Subsystem"),
+                            subCount > 0
+                              ? h("span", { className: "op-badge op-badge--open" }, `${subCount} open`)
+                              : h("span", { className: "op-badge op-badge--closed" }, "Closed"),
+                          ),
+                          h("span", { className: "op-toggle-icon op-toggle-icon--sm" }, subCount > 0 ? "−" : "+"),
+                        ),
+                        h(
+                          "div",
+                          { className: "op-subsystem-body" },
+                          sub.description && h("p", { className: "op-subsystem-desc" }, sub.description),
+                          subCount > 0
+                            ? h(
+                                "div",
+                                { className: "op-subsystem-roles" },
+                                subRoles.map((r, rIdx) =>
+                                  renderRoleCard(
+                                    r,
+                                    `groups.${gIdx}.subsystems.${sIdx}.roles.${rIdx}`,
+                                    applyEmail,
+                                    rIdx,
+                                  ),
+                                ),
+                              )
+                            : h("p", { className: "op-empty-note" }, "No open roles for this semester."),
+                        ),
+                      );
+                    }),
+                  ),
+              ),
+            );
+          }),
+        ),
+      );
+    },
+  });
+
   // Register for collections & standalone pages
   CMS.registerPreviewTemplate("projects", PagePreview);
   CMS.registerPreviewTemplate("posts", PagePreview);
@@ -686,7 +866,7 @@
     "board_page",
     "sponsors_page",
     "join_us",
-    "open_positions",
+    "open_positions_page",
     "semester_projects_page",
     "gallery",
     "contact",
@@ -697,5 +877,6 @@
   CMS.registerPreviewTemplate("board_members", BoardPreview);
   CMS.registerPreviewTemplate("sponsors", SponsorsPreview);
   CMS.registerPreviewTemplate("semester_projects", SemesterProjectsPreview);
+  CMS.registerPreviewTemplate("open_positions", OpenPositionsPreview);
 })();
 
