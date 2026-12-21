@@ -1,0 +1,86 @@
+title: SEMESTER PROJECTS
+intro: Please contact the system engineer for the relevant subsystem if you are interested.
+subsystems:
+  - name: Structure
+    projects:
+      - name: Carbon Winding for COPV (X)
+        description: Develop a carbon-winding process for composite overwrapped pressure vessels (COPVs), including supplier research, CAD and FEA work, X-winder programming, and test preparation.
+        professor: Michaud
+        skills: composite materials, supplier research, FEA, CAD, winding software and test preparation
+        credits: "10"
+      - name: Friction Stir Welding for 6xxx Aluminium (X)
+        description: Develop and integrate a friction stir welding solution for 6xxx aluminium. The work covers mechanical design and CAD, electronics and sensor integration, embedded software and control systems, and welding-material behaviour.
+        skills: mechanical design, CAD, electronics, sensors, embedded software, control systems and welding fundamentals
+        credits: "10"
+
+  - name: Flight Dynamics
+    projects:
+      - name: CFD and FEA Analysis for Supersonic Fins Design (X)
+        description: Analyse and optimise supersonic rocket-fin designs using computational fluid dynamics and finite element analysis.
+        skills: CFD and FEA
+        credits: "10"
+
+  - name: Propulsion
+    projects:
+      - name: Data-driven Design and Production of a Pintle Injector for an EthaLOx Rocket Engine (X)
+        description: Design and produce a pintle injector for an ethanol and liquid-oxygen rocket engine using data-driven methods.
+        professor: Josie Hughes
+        skills: CFD, data-driven design, CAD, fluid mechanics, heat and mass transfer, structural mechanics
+        credits: "10"
+      - name: Preliminary Design and Compatibility Study for an Acoustic Resonance Igniter (X)
+        description: Perform a preliminary design and compatibility study for an acoustic resonance igniter for an EthaLOx rocket engine.
+        professor: Markus Jager
+        skills: CFD, data-driven design, CAD, fluid mechanics, heat and mass transfer and structural mechanics
+        credits: "10"
+      - name: Design and Production of a Third-generation Dynamic Pressure Regulator
+        description: Design and produce a third-generation dynamic pressure regulator for rocket-propellant pressurisation.
+        professor: Colin Jones
+        skills: control systems, fluid dynamics and mechanical dynamics
+        credits: "10"
+      - name: Design and Production of a 3D-printed 4.5 kN EthaLOx Rocket Engine
+        description: Design and produce a 4.5 kN, 3D-printed ethanol and liquid-oxygen rocket engine.
+        professor: Markus Jager
+        skills: space propulsion, fluid mechanics, heat and mass transfer, CFD, CAD, advanced mechanical design, structural mechanics and materials
+        credits: "10"
+      - name: Design of a Swirl Injector for an EthaLOx Rocket Engine (X)
+        description: Design a swirl injector for an ethanol and liquid-oxygen rocket engine.
+        professor: François Gallaire
+        skills: CFD, data-driven design, CAD, fluid mechanics, heat and mass transfer and structural mechanics
+        credits: "10"
+
+  - name: Avionics
+    projects:
+      - name: Design and Characterization of a BLDC Driver for Position Control
+        description: Design and characterise a BLDC motor driver for position-control applications.
+        skills: PCB design, power electronics, BLDC motor control and electronic-system testing
+        credits: "10"
+      - name: Design of a Hardware-in-the-Loop Test Bench to Support Avionics Development (X)
+        description: Develop a hardware-in-the-loop test bench to support avionics development by simulating sensors, flight conditions and communication interfaces.
+        professor: Mohamed Bouri, Adil Koukab and Francesco Mondada
+        skills: embedded systems, sensor simulation, communication protocols, flight dynamics, C, MATLAB and Python
+        credits: "12"
+
+  - name: Payload
+    projects:
+      - name: Design, Manufacturing and Test of a Guided Recovery System
+        description: Design, manufacture and test a guided recovery system for the rocket.
+        professor: Dario Floreano
+        skills: research and analysis, CAD, manufacturing, programming and testing
+        credits: "10"
+      - name: Navigation and Control Algorithm for a Guided Recovery System
+        description: Develop navigation and control algorithms for a guided recovery system, from sensing and state estimation to embedded implementation.
+        skills: IMU and GNSS integration, sensor fusion, state estimation, system modelling, navigation and control algorithms, embedded programming
+        credits: "10"
+
+  - name: Spaceshot Propulsion
+    projects:
+      - name: Launch Vehicle Sizing Optimised for Spaceshot Flight
+        description: Develop a launch-vehicle sizing approach optimised for a spaceshot flight.
+        professor: Emmanuelle David
+        skills: aerodynamics, programming, simulation and fluid mechanics
+        credits: "10"
+      - name: Trade-off Parameter Analysis for Pump Impeller Design
+        description: Perform a trade-off analysis of the parameters driving pump-impeller design.
+        professor: François Gallaire
+        skills: CAD, fluid mechanics and CFD
+        credits: "10"

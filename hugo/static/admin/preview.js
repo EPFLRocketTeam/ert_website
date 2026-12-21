@@ -90,6 +90,7 @@
     numbers: "Key Numbers Section",
     "open-positions": "Open Positions Intro",
     "semester-projects": "Semester Projects Section",
+    "semester-projects-list": "Semester Projects List (edited in Site Data → Semester Projects)",
     "join-us": "Join Us Section",
     "diagonal-display": "Diagonal Display Section",
     "diagonal-join-section": "Diagonal Join Section",
@@ -527,6 +528,155 @@
     },
   });
 
+  // =========================================================================
+  // Semester Projects Preview Template (matches semester-projects-list.html)
+  // =========================================================================
+  const SemesterProjectsPreview = createClass({
+    render() {
+      const { entry } = this.props;
+      const raw = entry.get("data");
+      const data = raw ? raw.toJS() : {};
+      const subsystems = Array.isArray(data.subsystems) ? data.subsystems : [];
+
+      return h(
+        "div",
+        { style: { margin: "24px auto", maxWidth: "1000px", padding: "0 16px" } },
+        h(
+          "details",
+          {
+            className: "cms-live-details details-big-wrapper",
+            open: true,
+            style: { background: "#171717", borderRadius: "12px", overflow: "hidden", marginBottom: "8px" },
+          },
+          h(
+            "summary",
+            {
+              className: "summary-big",
+              "data-key-path": "title",
+              style: {
+                background: "#171717",
+                padding: "12px",
+                display: "flex",
+                alignItems: "center",
+                cursor: "pointer",
+                fontFamily: "'Aspekta-600'",
+                fontSize: "1.8rem",
+                minHeight: "1.8rem",
+              },
+            },
+            h("div", { style: { flexGrow: 1 } }, data.title || "SEMESTER PROJECTS"),
+            h(
+              "div",
+              { style: { marginLeft: "auto" } },
+              h(
+                "span",
+                {
+                  style: {
+                    background: "#222222",
+                    height: "2.25rem",
+                    width: "2.25rem",
+                    borderRadius: "1.125em",
+                    color: "white",
+                    fontSize: "1.5rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  },
+                },
+                "−",
+              ),
+            ),
+          ),
+          h(
+            "div",
+            { style: { minHeight: "20px", padding: "12px", paddingTop: 0 } },
+            data.intro && h("p", { "data-key-path": "intro" }, data.intro),
+            subsystems.map((sub, sIdx) => {
+              const projects = Array.isArray(sub.projects) ? sub.projects : [];
+              return h(
+                "details",
+                {
+                  key: sIdx,
+                  className: "cms-live-details details-small-wrapper",
+                  open: true,
+                  "data-key-path": `subsystems.${sIdx}`,
+                  style: {
+                    background: "#292929",
+                    borderRadius: "16px",
+                    overflow: "hidden",
+                    marginBottom: "8px",
+                  },
+                },
+                h(
+                  "summary",
+                  {
+                    className: "summary-small",
+                    style: {
+                      padding: "8px 12px",
+                      display: "flex",
+                      alignItems: "center",
+                      cursor: "pointer",
+                      fontFamily: "'Aspekta-600'",
+                      fontSize: "1.5rem",
+                      minHeight: "1.5rem",
+                    },
+                  },
+                  h("div", { style: { flexGrow: 1 } }, sub.name || "Unnamed Subsystem"),
+                  h(
+                    "div",
+                    { style: { marginLeft: "auto" } },
+                    h(
+                      "span",
+                      {
+                        style: {
+                          background: "#222222",
+                          height: "2rem",
+                          width: "2rem",
+                          borderRadius: "1em",
+                          color: "white",
+                          fontSize: "1.2rem",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        },
+                      },
+                      "−",
+                    ),
+                  ),
+                ),
+                h(
+                  "div",
+                  { style: { minHeight: "20px", padding: "8px 12px", paddingTop: 0 } },
+                  projects.map((proj, pIdx) => {
+                    const prof = proj.professor || "";
+                    const profLabel = prof.includes(",") || prof.includes(" and ") ? "Professors" : "Professor";
+                    return h(
+                      "div",
+                      { key: pIdx, "data-key-path": `subsystems.${sIdx}.projects.${pIdx}` },
+                      h("h5", {}, proj.name || "Untitled Project"),
+                      proj.description && h("p", {}, proj.description),
+                      h(
+                        "p",
+                        {},
+                        prof && [h("b", { key: "pl" }, `${profLabel}:`), ` ${prof}`, h("br", { key: "pbr" })],
+                        proj.skills && [h("b", { key: "sl" }, "Skills:"), ` ${proj.skills}`],
+                        proj.credits && [
+                          proj.skills ? h("br", { key: "cbr" }) : null,
+                          h("b", { key: "cl" }, "Credits:"),
+                          ` ${proj.credits}`,
+                        ],
+                      ),
+                    );
+                  }),
+                ),
+              );
+            }),
+          ),
+        ),
+      );
+    },
+  });
+
   // Register for collections & standalone pages
   CMS.registerPreviewTemplate("projects", PagePreview);
   CMS.registerPreviewTemplate("posts", PagePreview);
@@ -537,7 +687,7 @@
     "sponsors_page",
     "join_us",
     "open_positions",
-    "semester_projects",
+    "semester_projects_page",
     "gallery",
     "contact",
     "shop",
@@ -546,5 +696,6 @@
 
   CMS.registerPreviewTemplate("board_members", BoardPreview);
   CMS.registerPreviewTemplate("sponsors", SponsorsPreview);
+  CMS.registerPreviewTemplate("semester_projects", SemesterProjectsPreview);
 })();
 

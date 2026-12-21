@@ -1,0 +1,126 @@
+{{- $data := hugo.Data.semester_projects -}}
+<div
+  x-data="{ isOpen: true }"
+  class="details-big-wrapper"
+  style="
+    background: #171717;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  "
+>
+  <div
+    x-on:click="isOpen = !isOpen"
+    class="summary-big"
+    style="
+      background: #171717;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Aspekta-600';
+      font-size: 1.8rem;
+      min-height: 1.8rem;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    "
+  >
+    <div style="flex-grow: 1;">{{ $data.title | default "SEMESTER PROJECTS" }}</div>
+    <div style="margin-left: auto;">
+      <button
+        style="
+          background: #222222;
+          aspect-ratio: 1/1;
+          height: 2.25rem;
+          border-radius: 1.125em;
+          color: white;
+          border: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+        x-text="isOpen ? '−' : '+'"
+      >
+        −
+      </button>
+    </div>
+  </div>
+
+  <div class="content-wrapper" x-show="isOpen" x-collapse>
+    <div style="min-height: 20px; padding: 12px; padding-top: 0;">
+      {{- with $data.intro }}
+      <p>{{ . }}</p>
+      {{- end }}
+
+      {{- range $data.subsystems }}
+      <div
+        x-data="{ isOpen: false }"
+        class="details-small-wrapper"
+        style="
+          background: #292929;
+          border-radius: 16px;
+          overflow: hidden;
+          margin-bottom: 8px;
+        "
+      >
+        <div
+          x-on:click="isOpen = !isOpen"
+          class="summary-small"
+          style="
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-family: 'Aspekta-600';
+            font-size: 1.5rem;
+            min-height: 1.5rem;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+          "
+        >
+          <div style="flex-grow: 1;">{{ .name }}</div>
+          <div style="margin-left: auto;">
+            <button
+              style="
+                background: #222222;
+                aspect-ratio: 1/1;
+                height: 2rem;
+                border-radius: 1em;
+                color: white;
+                border: none;
+                font-size: 1.2rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              x-text="isOpen ? '−' : '+'"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="component-content-wrapper" x-show="isOpen" x-collapse>
+          <div style="min-height: 20px; padding: 8px; padding-top: 0;">
+            {{- range .projects }}
+            <h5>{{ .name }}</h5>
+            {{ .description | markdownify }}
+            <p>
+              {{- with .professor }}
+                {{- $label := cond (or (strings.Contains . ",") (strings.Contains . " and ")) "Professors" "Professor" -}}
+                <b>{{ $label }}:</b> {{ . }}<br>
+              {{- end }}
+              {{- with .skills }}<b>Skills:</b> {{ . }}{{ end }}
+              {{- with .credits }}<br><b>Credits:</b> {{ . }}{{ end }}
+            </p>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>

@@ -56,7 +56,7 @@ A browser-based content editor powered by **Sveltia CMS** is served as static fi
 
 - Configuration: `hugo/static/admin/config.yml`
 - Editable collections:
-  - **Team & Sponsors**: `hugo/data/board_members.yml` (photos in `hugo/static/board/`) and `hugo/data/sponsors.yaml` (logos in `hugo/static/images/originalQuality/`)
+  - **Site Data**: `hugo/data/board_members.yml` (photos in `hugo/static/board/`), `hugo/data/sponsors.yaml` (logos in `hugo/static/images/originalQuality/`), and `hugo/data/semester_projects.yml`
   - **Projects**: `hugo/content/projects/` (overview page + individual projects with specs, highlights, FAQ, and call-to-action banners)
   - **Pages**: all standalone pages under `hugo/content/`
   - **Posts**: `hugo/content/posts/`

@@ -56,12 +56,12 @@ x-fields:
 
 collections:
   # =========================================================================
-  # Structured YAML data files (Board Members & Sponsors)
+  # Structured YAML data files (Board Members, Sponsors & Semester Projects)
   # =========================================================================
   - name: "data"
-    label: "Team & Sponsors"
+    label: "Site Data"
     icon: "groups"
-    description: "Manage board member cards and sponsor logos/tiers."
+    description: "Manage board members, sponsor logos/tiers, and semester projects."
     files:
       - name: "board_members"
         label: "Board Members"
@@ -128,6 +128,36 @@ collections:
             widget: "object"
             collapsed: true
             fields: *sponsor_tier_fields
+
+      - name: "semester_projects"
+        label: "Semester Projects"
+        icon: "school"
+        file: "hugo/data/semester_projects.yml"
+        format: "yaml"
+        preview_path: "/join-us/semester-projects/"
+        fields:
+          - { label: "Section Heading", name: "title", widget: "string", default: "SEMESTER PROJECTS" }
+          - { label: "Intro Note", name: "intro", widget: "text", required: false }
+          - label: "Subsystems"
+            name: "subsystems"
+            widget: "list"
+            label_singular: "Subsystem"
+            summary: "{{name}}"
+            collapsed: true
+            fields:
+              - { label: "Subsystem Name", name: "name", widget: "string" }
+              - label: "Projects"
+                name: "projects"
+                widget: "list"
+                label_singular: "Project"
+                summary: "{{name}}"
+                collapsed: true
+                fields:
+                  - { label: "Project Title", name: "name", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Professor(s)", name: "professor", widget: "string", required: false }
+                  - { label: "Skills", name: "skills", widget: "string", required: false }
+                  - { label: "Credits (ECTS)", name: "credits", widget: "string", required: false, hint: "e.g. 10 or 12" }
 
   # =========================================================================
   # Projects (overview + individual project pages)
@@ -304,8 +334,8 @@ collections:
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
-      - name: "semester_projects"
-        label: "Semester Projects"
+      - name: "semester_projects_page"
+        label: "Semester Projects Page (Header)"
         icon: "school"
         file: "hugo/content/join-us/semester-projects/_index.md"
         preview_path: "/join-us/semester-projects/"
@@ -314,7 +344,7 @@ collections:
           - { label: "Header Title", name: "header_title", widget: "string", required: false }
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< semester-projects-list >}} here. Edit individual projects under Site Data → Semester Projects." }
           - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 4 }
