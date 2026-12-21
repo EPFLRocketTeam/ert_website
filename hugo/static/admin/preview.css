@@ -327,51 +327,82 @@ code {
 
 .cms-board-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
 }
 
 .cms-board-card {
-  background: #141414;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+  background-color: #171717;
+  border-radius: 16px;
 }
 
 .cms-board-photo-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #1d1d1d;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #121212;
 }
 
 .cms-board-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
 
 .cms-board-info {
-  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0 12px 14px;
 }
 
 .cms-board-name {
-  font-weight: 600;
-  font-size: 0.98rem;
-  color: #fff;
+  color: #da291c;
+  font-size: 22px;
+  font-family: var(--font-family-base, "Aspekta", sans-serif);
+  font-weight: 400;
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.cms-board-divider {
+  height: 0;
+  border: 1px solid #da291c;
 }
 
 .cms-board-role {
-  font-size: 0.82rem;
-  color: #c5c5c5;
-  margin-top: 0.2rem;
+  color: #f6f6f6;
+  font-size: 15px;
+  font-family: var(--font-family-base, "Aspekta", sans-serif);
+  font-weight: 400;
+  line-height: 20px;
+  word-wrap: break-word;
 }
 
-.cms-board-email {
-  font-size: 0.74rem;
-  color: #8f8f8f;
-  margin-top: 0.35rem;
-  word-break: break-all;
+.cms-board-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cms-linkedin-icon {
+  height: 15px;
+  width: 15px;
+}
+
+.cms-mail-icon {
+  height: 20px;
+  width: 20px;
 }
 
 .cms-sponsor-tier {

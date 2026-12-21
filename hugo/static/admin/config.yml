@@ -84,7 +84,7 @@ collections:
               - { label: "Full Name", name: "name", widget: "string" }
               - { label: "Position / Role", name: "position", widget: "string" }
               - { label: "Photo", name: "image", widget: "image", default: "/board/DefaultProfile.png" }
-              - { label: "Photo Vertical Crop", name: "object_position", widget: "string", required: false, hint: "Optional CSS vertical position, e.g. 50% (center) or 58%" }
+              - { label: "Photo Horizontal Crop", name: "object_position", widget: "string", required: false, hint: "Optional CSS horizontal position, e.g. 50% (center) or 58%" }
               - label: "Photo Fit"
                 name: "object_fit"
                 widget: "select"

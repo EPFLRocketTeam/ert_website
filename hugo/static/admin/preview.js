@@ -272,7 +272,7 @@
   });
 
   // =========================================================================
-  // Board Members Preview Template (shows live crop & photo fit!)
+  // Board Members Preview Template (matches live board.html 1:1)
   // =========================================================================
   const BoardPreview = createClass({
     render() {
@@ -310,8 +310,24 @@
                 "div",
                 { className: "cms-board-info" },
                 h("div", { className: "cms-board-name" }, m.name || "Unnamed"),
+                h("div", { className: "cms-board-divider" }),
                 h("div", { className: "cms-board-role" }, m.position || ""),
-                m.email && h("div", { className: "cms-board-email" }, m.email),
+                h(
+                  "div",
+                  { className: "cms-board-icons" },
+                  m.linkedin &&
+                    h(
+                      "a",
+                      { href: m.linkedin, target: "_blank", rel: "noopener" },
+                      h("img", { className: "cms-linkedin-icon", src: "/icons/LinkedIn.svg", alt: "LinkedIn" }),
+                    ),
+                  m.email &&
+                    h(
+                      "a",
+                      { href: `mailto:${m.email}` },
+                      h("img", { className: "cms-mail-icon", src: "/icons/mail.svg", alt: "Email" }),
+                    ),
+                ),
               ),
             );
           }),
