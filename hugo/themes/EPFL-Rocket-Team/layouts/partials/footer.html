@@ -65,8 +65,9 @@
 
   <div class="footer"
     style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 90%; margin: 0; color: #aaaaaa; font-size: 16px; font-family: Aspekta; font-weight: 400; line-height: 20px; word-wrap: break-word; position: absolute; bottom: 0; left: 0; padding: 0 30px 30px 30px">
-    <div class="epfl-rocket-team" style="flex: 1 1 auto; margin: 4px; white-space: nowrap;">© 2025 EPFL Rocket Team
+    <div class="epfl-rocket-team" style="flex: 1 1 auto; margin: 4px; white-space: nowrap;">© <span id="copyright-year">{{ now.Year }}</span> EPFL Rocket Team
     </div>
+    <script>var y=String(new Date().getFullYear()),e=document.getElementById("copyright-year");if(e&&e.textContent!==y)e.textContent=y;</script>
     <div class="website-design" style="flex: 1 1 auto; margin: 4px; white-space: nowrap;">Design by <a
         href="https://fr.linkedin.com/in/marguerite-lorthiois-793913168" style="color: #aaaaaa;">Marguerite
         Lorthiois</a></div>
