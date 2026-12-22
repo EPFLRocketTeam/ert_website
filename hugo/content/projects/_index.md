@@ -14,15 +14,15 @@ callToAction:
 children:
   - name: "Competition"
     url: "/projects/firehorn/"
-  - name: "Plasma"
-    url: "/projects/plasma/"
   - name: "Icarus"
     url: "/projects/icarus/"
   - name: "Space Race"
     url: "/projects/space-race/"
+  - name: "Space Shot"
+    url: "/projects/space-shot/"
 ---
 
-# 2025-2026
+# Current Projects
 
 {{< grid >}}
 {{< card 
@@ -31,13 +31,6 @@ children:
     description="Firehorn is the EPFL Rocket Team’s cryogenic bi-liquid rocket, operating on an innovative architecture." 
     link="/projects/firehorn/"
 >}}
-
-{{< card
-title="Plasma"
-image="/images/originalQuality/plasma-Background.png"
-description="Develops and tests student-built plasma propulsion systems."
-link="/projects/plasma/" >}}
-
 
 {{< card 
     title="Icarus" 
@@ -53,7 +46,23 @@ link="/projects/plasma/" >}}
     link="/projects/space-race/"
 >}}
 
+{{< card
+    title="Space Shot"
+    image="/images/space-shot-cover.webp"
+    description="Working towards reaching space with a student-developed rocket."
+    link="/projects/space-shot/"
+>}}
+
 {{< /grid >}}
 
+# Past Projects
 
+{{< grid >}}
+{{< card
+    title="Plasma"
+    image="/images/originalQuality/plasma-Background.png"
+    description="Explored and tested student-built plasma propulsion systems."
+    link="/projects/plasma/"
+>}}
+{{< /grid >}}
 

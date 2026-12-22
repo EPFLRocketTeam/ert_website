@@ -17,7 +17,7 @@ projects:
     image: /images/op/op_icarus.webp
     use_3d_model: false
 
-  - name: Plasma
-    description: Develops and tests student-built plasma propulsion systems
-    image: /images/op/op_plasma.webp
+  - name: Space Shot
+    description: Working towards reaching space with a student-developed rocket
+    image: /images/space-shot-logo.webp
     use_3d_model: false

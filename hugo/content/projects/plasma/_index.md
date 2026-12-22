@@ -1,8 +1,8 @@
 ---
 title: "Plasma"
-subtitle: "R&D PROJECT"             # or whatever
+subtitle: "PAST R&D PROJECT"
 header_title: "PLASMA"
-header_text: "Electric propulsion is becoming the backbone of modern space mobility, and the Plasma Group of the EPFL Rocket Team is bringing this technology to the student world. Our team designs, builds and tests several classes of plasma engines such as pulsed plasma thrusters, arcjets and Hall effect thrusters, along with the power electronics and ground facilities needed to run them. This project blends research level engineering with hands on prototyping, giving students the chance to explore real spacecraft propulsion systems and contribute to the next generation of space technology."
+header_text: "The EPFL Rocket Team's Plasma project explored electric propulsion through hands-on research and prototyping. Students worked on plasma thrusters, power electronics and test facilities while developing their knowledge of spacecraft propulsion."
 header_background: "/images/originalQuality/plasma-Background.png"
 date: 2025-03-13T19:36:20+01:00
 layout: single
@@ -16,7 +16,7 @@ specs:
   - key: "Type"
     value: "R&D"
 highlights:
-  - key: " Our team reached a major milestone this year by successfully firing a pulsed plasma thruster inside a chamber pumped down to five times ten to the minus five mbar, demonstrating stable plasma pulses in true space like vacuum. This work was consolidated into our first peer reviewed conference publication at the International Electric Propulsion Conference, where we presented our full PPT architecture, pulse characterisation and system design. "
+  - key: " Our team reached a major milestone by successfully firing a pulsed plasma thruster inside a chamber pumped down to five times ten to the minus five mbar, demonstrating stable plasma pulses in true space like vacuum. This work was consolidated into our first peer reviewed conference publication at the International Electric Propulsion Conference, where we presented our full PPT architecture, pulse characterisation and system design. "
     value: " "
 ---
 
@@ -57,7 +57,7 @@ A Hall effect thruster accelerates ions using a radial magnetic field and an axi
 
 {{< component-section component="System Integration" image="/images/originalQuality/plasma-support.png" 
 object-fit="scale-down" >}}
-A thruster only matters if you can measure it, qualify it and fly it. Our system integration work covers everything needed to bring plasma engines into real mission environments. This includes the full integration of our pulsed plasma thruster into a one point five unit Cubesat frame, the development of precision thrust measurement setups and the design of test benches for the next generation of Hall and arcjet systems. This branch ensures that every engine we build can be characterised, compared and prepared for future in orbit demonstrations.
+A thruster only matters if you can measure it, qualify it and fly it. Our system integration work explored how to bring plasma engines into real mission environments. This included the integration of a pulsed plasma thruster into a one point five unit Cubesat frame, the development of precision thrust measurement setups and the design of test benches for Hall and arcjet systems.
 {{< /component-section >}}
 
 
