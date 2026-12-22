@@ -9,7 +9,7 @@ test('uses the configured endpoint, reports a failed acknowledgement and resets 
     let resets = 0;
     let requestedUrl;
     const form = {
-        dataset: { endpoint: 'https://contact.epflrocketteam.ch/contact' },
+        dataset: { endpoint: 'https://ert-contact.solitary-paper-e9a9.workers.dev/contact' },
         addEventListener: (_, listener) => { submit = listener; },
         reset: () => {},
     };

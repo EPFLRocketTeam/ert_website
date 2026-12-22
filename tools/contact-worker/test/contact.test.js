@@ -27,7 +27,7 @@ const env = {
 };
 
 function request(body = submission, requestOrigin = origin) {
-    return new Request('https://contact.epflrocketteam.ch/contact', {
+    return new Request('https://ert-contact.solitary-paper-e9a9.workers.dev/contact', {
         method: 'POST',
         headers: {
             Origin: requestOrigin,

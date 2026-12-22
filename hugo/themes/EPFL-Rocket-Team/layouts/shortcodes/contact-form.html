@@ -1,5 +1,5 @@
 <div class="contact-wrapper">
-  <form id="contactForm" data-endpoint="{{ if hugo.Data.contact_email.worker_enabled }}https://contact.epflrocketteam.ch/contact{{ else }}https://turnstile.epfl-rocket-team.ch/contact{{ end }}">
+  <form id="contactForm" data-endpoint="{{ if hugo.Data.contact_email.worker_enabled }}https://ert-contact.solitary-paper-e9a9.workers.dev/contact{{ else }}https://turnstile.epfl-rocket-team.ch/contact{{ end }}">
     <div class="form-group">
       <label for="name">Name</label>
       <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" maxlength="120">
