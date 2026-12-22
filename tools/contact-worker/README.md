@@ -12,7 +12,7 @@ This Worker verifies Cloudflare Turnstile and sends a team notification and a vi
    - `SES_FROM_EMAIL`: the SES-verified sender address.
    - `AWS_ACCESS_KEY_ID`: dedicated IAM access key ID.
    - `AWS_SECRET_ACCESS_KEY`: corresponding secret access key, stored as a secret.
-   - `TURNSTILE_SECRET_KEY`: the secret for the site's existing Turnstile widget, stored as a secret. The widget must allow `epflrocketteam.ch`.
+   - `TURNSTILE_SECRET_KEY`: the secret for the contact-specific Turnstile widget whose public sitekey is configured as `contactTurnstileSitekey` in `hugo/hugo.toml`, stored as a secret. The widget must allow `epflrocketteam.ch`. The legacy contact service uses the original sitekey instead.
    - `AWS_SESSION_TOKEN`: only if using temporary AWS credentials; store as a secret and arrange rotation before expiry.
 5. Deploy the website so `/contact-settings.json` exists. In Sveltia CMS, edit Site Data → Contact Form Email, then publish and deploy. Settings are public and must never contain secrets. SES sender and credentials are Worker settings, not CMS fields.
 6. Enable **Use New Contact Worker** in the CMS only after the Worker is deployed, then publish and deploy the site. Submit a real test message and verify receipt of both emails, that the team can reply to the visitor, and that the visitor can reply to the team. If the test fails, turn the switch off and redeploy to restore the previous contact endpoint.

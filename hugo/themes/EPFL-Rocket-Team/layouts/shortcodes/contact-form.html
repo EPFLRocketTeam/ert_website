@@ -1,5 +1,6 @@
+{{- $useContactWorker := hugo.Data.contact_email.worker_enabled -}}
 <div class="contact-wrapper">
-  <form id="contactForm" data-endpoint="{{ if hugo.Data.contact_email.worker_enabled }}https://ert-contact.solitary-paper-e9a9.workers.dev/contact{{ else }}https://turnstile.epfl-rocket-team.ch/contact{{ end }}">
+  <form id="contactForm" data-endpoint="{{ if $useContactWorker }}https://ert-contact.solitary-paper-e9a9.workers.dev/contact{{ else }}https://turnstile.epfl-rocket-team.ch/contact{{ end }}">
     <div class="form-group">
       <label for="name">Name</label>
       <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" maxlength="120">
@@ -15,7 +16,7 @@
       <textarea id="message" name="message" placeholder="Tell us what's on your mind..." rows="5" required maxlength="10000"></textarea>
     </div>
 
-    <div class="cf-turnstile" data-sitekey="{{ .Site.Params.turnstileSitekey }}" data-callback="onSubmitForm" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileExpired"></div>
+    <div class="cf-turnstile" data-sitekey="{{ if $useContactWorker }}{{ .Site.Params.contactTurnstileSitekey }}{{ else }}{{ .Site.Params.turnstileSitekey }}{{ end }}" data-callback="onSubmitForm" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileExpired"></div>
 
     <button id="submitButton" type="submit" disabled>
       <span class="btn-text">SEND</span>
