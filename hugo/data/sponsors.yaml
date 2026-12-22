@@ -4,36 +4,44 @@ prestige:
     - link: https://www.epfl.ch/
       image: /images/originalQuality/EPFL.png
       alt: EPFL
+      homepage: true
     - link: https://www.apco-technologies.eu/
       image: /images/originalQuality/apco.png
       alt: Apco Technologies
+      homepage: true
     - link: https://www.constellium.com/
       image: /images/originalQuality/Constellium.png
       alt: Constellium
+      homepage: true
     - link: https://www.linde.ch
       image: /images/originalQuality/linde.jpg
       alt: Linde
+      homepage: true
     - link: https://www.kistler.com/en/
       image: /images/originalQuality/KISTLER.png
       alt: Kistler
+      homepage: true
 gold:
   label: GOLD
   sponsors:
     - link: https://www.maxongroup.ch/maxon/view/content/index
       image: /images/originalQuality/maxon.png
       alt: maxon
+      homepage: true
     - link: https://www.sbo.at/
       image: /images/originalQuality/SBO-Logo-blue-korr.png
       alt: Schoeller-Bleckmann Oilfield Technology (SBO)
     - link: https://arbor.swagelok.com/en
       image: /images/originalQuality/Swagelok.png
       alt: Swagelok Switzerland
+      homepage: true
 silver:
   label: SILVER
   sponsors:
     - link: https://www.cadfem.net/ch/fr/home.html
       image: /images/originalQuality/CADFEM.jpg
       alt: CADFEM
+      homepage: true
     - link: https://www.latecoere.com/
       image: /images/originalQuality/Latecoere.avif
       alt: Latécoère Foundation

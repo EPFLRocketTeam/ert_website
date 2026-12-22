@@ -1,0 +1,23 @@
+heading: The EPFL Rocket Team is currently engaged in four different projects
+button_text: discover all our projects
+button_link: /projects/
+projects:
+  - name: Firehorn II
+    description: Designing and manufacturing a supersonic bi-liquid rocket for international competitions
+    image: /images/op/op_firehorn.webp
+    use_3d_model: true
+
+  - name: Space Race
+    description: Training students in aerospace technologies
+    image: /images/op/op_spacerace.webp
+    use_3d_model: false
+
+  - name: Icarus
+    description: Developing efficient GNC algorithms for a re-landing systems
+    image: /images/op/op_icarus.webp
+    use_3d_model: false
+
+  - name: Plasma
+    description: Develops and tests student-built plasma propulsion systems
+    image: /images/op/op_plasma.webp
+    use_3d_model: false

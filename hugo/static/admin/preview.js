@@ -902,6 +902,136 @@
     },
   });
 
+  // =========================================================================
+  // Homepage Projects Preview Template (matches shortcodes/our-projects.html)
+  // =========================================================================
+  const HomepageProjectsPreview = createClass({
+    getInitialState() {
+      return { selected: 0 };
+    },
+    render() {
+      return safeRender(() => {
+        const { entry, getAsset } = this.props;
+        const raw = entry?.get("data");
+        const data = raw && typeof raw.toJS === "function" ? raw.toJS() : raw || {};
+        const projects = Array.isArray(data.projects) ? data.projects : [];
+        const selected = Math.min(this.state?.selected || 0, Math.max(projects.length - 1, 0));
+        const activeProj = projects[selected] || {};
+        const imgUrl = resolveAsset(getAsset, activeProj.image);
+
+        return h(
+          "div",
+          { className: "main", style: { padding: "30px", margin: 0, overflow: "hidden" } },
+          h("div", { className: "page" }, "our projects"),
+          h("h2", { className: "zero-margin", "data-key-path": "heading" }, data.heading || ""),
+          h(
+            "div",
+            { id: "our-projects", style: { marginTop: "20px" } },
+            h(
+              "div",
+              { className: "our-project-list" },
+              projects.map((p, idx) => {
+                const proj = p || {};
+                const isSelected = idx === selected;
+                return h(
+                  "div",
+                  {
+                    key: idx,
+                    className: isSelected ? "zero-margin highlighted-project" : "",
+                    style: { cursor: "pointer" },
+                    "data-key-path": `projects.${idx}`,
+                    onClick: () => this.setState({ selected: idx }),
+                  },
+                  h(
+                    "h3",
+                    {
+                      className: "zero-margin",
+                      style: { fontFamily: "Aspekta", fontSize: "36px", color: isSelected ? "#fff" : "#808080" },
+                    },
+                    proj.name || "Untitled Project",
+                  ),
+                  h("p", { className: "zero-margin" }, proj.description || ""),
+                );
+              }),
+            ),
+            h(
+              "div",
+              { className: "our-project-images", style: { position: "relative" } },
+              imgUrl && h("img", { id: "project-image", src: imgUrl, alt: activeProj.name || "" }),
+              activeProj.use_3d_model &&
+                h(
+                  "div",
+                  { className: "cms-placeholder", style: { marginTop: "8px" } },
+                  "🚀 Interactive 3D Firehorn II model enabled on live site",
+                ),
+            ),
+          ),
+          data.button_text &&
+            h(
+              "a",
+              {
+                href: data.button_link || "/projects/",
+                className: "button-right right-align gray-button",
+                style: { display: "inline-block" },
+                onClick: (e) => e.preventDefault(),
+              },
+              data.button_text,
+            ),
+        );
+      });
+    },
+  });
+
+  // =========================================================================
+  // Testimonials Preview Template (matches shortcodes/testimonials.html)
+  // =========================================================================
+  const TestimonialsPreview = createClass({
+    render() {
+      return safeRender(() => {
+        const { entry, getAsset } = this.props;
+        const raw = entry?.get("data");
+        const js = raw && typeof raw.toJS === "function" ? raw.toJS() : raw;
+        const items = Array.isArray(js) ? js : Array.isArray(js?.items) ? js.items : [];
+
+        return h(
+          "div",
+          { className: "main", style: { padding: "24px 30px" } },
+          h("div", { className: "page zero-margin", style: { marginBottom: "20px" } }, "testimonials"),
+          items.map((t, idx) => {
+            const item = t || {};
+            const imgUrl = resolveAsset(getAsset, item.image);
+            return h(
+              "div",
+              {
+                key: idx,
+                className: "a-testimonial",
+                "data-key-path": `items.${idx}`,
+                style: {
+                  maxWidth: "100ch",
+                  marginBottom: "28px",
+                  paddingBottom: "24px",
+                  borderBottom: "1px solid #262626",
+                },
+              },
+              h("div", { className: "testimonial-text" }, `“${item.quote || ""}”`),
+              h(
+                "div",
+                { className: "testimonial-bio" },
+                imgUrl && h("img", { src: imgUrl, alt: item.name || "" }),
+                h(
+                  "div",
+                  { className: "testimonial-bio-text" },
+                  h("h3", { style: { margin: 0 } }, item.name || "Unnamed"),
+                  h("p", { style: { margin: 0 } }, item.role || ""),
+                ),
+              ),
+            );
+          }),
+        );
+      });
+    },
+  });
+
   // Register for collections & standalone pages
   CMS.registerPreviewTemplate("projects", PagePreview);
   CMS.registerPreviewTemplate("posts", PagePreview);
@@ -923,5 +1053,7 @@
   CMS.registerPreviewTemplate("sponsors", SponsorsPreview);
   CMS.registerPreviewTemplate("semester_projects", SemesterProjectsPreview);
   CMS.registerPreviewTemplate("open_positions", OpenPositionsPreview);
+  CMS.registerPreviewTemplate("homepage_projects", HomepageProjectsPreview);
+  CMS.registerPreviewTemplate("testimonials", TestimonialsPreview);
 })();
 

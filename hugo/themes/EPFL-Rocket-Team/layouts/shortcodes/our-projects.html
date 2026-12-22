@@ -1,34 +1,30 @@
+{{- $data := hugo.Data.homepage_projects -}}
+{{- $projects := $data.projects | default slice -}}
+{{- $firstImg := "/images/op/op_firehorn.webp" -}}
+{{- if gt (len $projects) 0 -}}
+  {{- $firstImg = (index $projects 0).image -}}
+{{- end -}}
 <div class="main" style="padding: 30px; margin: 0; overflow: hidden;">
     <div class="page">our projects</div>
-    <h2 class="zero-margin">The EPFL Rocket Team is currently engaged in four different projects</h2>
+    <h2 class="zero-margin">{{ $data.heading | default "The EPFL Rocket Team is currently engaged in four different projects" }}</h2>
     <div id="our-projects">
         <div class="our-project-list">
-            <div class="zero-margin highlighted-project" id="op-firehorn" data-project-image="/images/op/op_firehorn.webp" data-project-model>
-                <h3 class="zero-margin">Firehorn II</h3>
-                <p class="zero-margin">Designing and manufacturing a supersonic bi-liquid rocket for international competitions</p>
+            {{- range $idx, $proj := $projects }}
+            <div{{ if eq $idx 0 }} class="zero-margin highlighted-project"{{ end }} id="op-{{ $proj.name | urlize }}" data-project-image="{{ $proj.image }}"{{ if $proj.use_3d_model }} data-project-model{{ end }}>
+                <h3 class="zero-margin">{{ $proj.name }}</h3>
+                <p class="zero-margin">{{ $proj.description }}</p>
             </div>
-            <div id="op-spacerace" data-project-image="/images/op/op_spacerace.webp">
-                <h3 class="zero-margin">Space Race</h3>
-                <p class="zero-margin">Training students in aerospace technologies</p>
-            </div>
-            <div id="op-icarus" data-project-image="/images/op/op_icarus.webp">
-                <h3 class="zero-margin">Icarus</h3>
-                <p class="zero-margin">Developing efficient GNC algorithms for a re-landing systems</p>
-            </div>
-            <div id="op-plasma" data-project-image="/images/op/op_plasma.webp">
-                <h3 class="zero-margin">Plasma</h3>
-                <p class="zero-margin">Develops and tests student-built plasma propulsion systems</p>
-            </div>
+            {{- end }}
         </div>
         <div class="our-project-images">
-            <img loading="lazy" src="/images/op/op_firehorn.webp" id="project-image" alt="">
+            <img loading="lazy" src="{{ $firstImg }}" id="project-image" alt="">
             <!-- Firehorn II 3D model (static/js/firehorn-viewer.min.js), loaded only when
                  this block gets close to the screen. Until it is ready — or if WebGL is
                  unavailable / the visitor saves data — the picture above stays. -->
             <div id="project-model" class="op-model" role="img" aria-label="3D model of the Firehorn II rocket, drag to rotate"></div>
         </div>
     </div>
-    <a href="/projects/" class="button-right right-align gray-button" style="display:inline-block;">discover all our projects</a>
+    <a href="{{ $data.button_link | default "/projects/" }}" class="button-right right-align gray-button" style="display:inline-block;">{{ $data.button_text | default "discover all our projects" }}</a>
 </div>
 <style>
   .our-project-images { position: relative; }

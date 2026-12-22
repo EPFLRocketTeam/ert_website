@@ -4,14 +4,16 @@
   <h1 class="zero-margin">They believe in us</h1>
   <button type="button" onclick="location.href='/sponsors/'" class="button-right right-align">discover all our sponsors </button>
   <div class="container zero-margin">
-    <div class="column"><img loading="lazy" src="/images/EPFL.webp" alt="EPFL"></div>
-    <div class="column"><img loading="lazy" src="/images/apco.webp" alt="Apco Technologies"></div>
-    <div class="column"><img loading="lazy" src="/images/Constellium.webp" alt="Constellium"></div>
-    <div class="column"><img loading="lazy" src="/images/KISTLER.webp" alt="Kistler"></div>
-    <div class="column"><img loading="lazy" src="/images/originalQuality/linde.jpg" alt="Linde"></div>
-    <div class="column"><img loading="lazy" src="/images/maxon.webp" alt="maxon"></div>
-    <div class="column"><img loading="lazy" src="/images/swagelok_test.webp" alt="Swagelok Switzerland"></div>
-    <div class="column"><img loading="lazy" src="/images/originalQuality/CADFEM.jpg" alt="CADFEM"></div>
+    {{- range slice "prestige" "gold" "silver" "bronze" "support" }}
+      {{- $tier := index hugo.Data.sponsors . }}
+      {{- with $tier }}
+        {{- range .sponsors }}
+          {{- if .homepage }}
+    <div class="column"><img loading="lazy" src="{{ .image }}" alt="{{ .alt }}"></div>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
   </div>
   <h2>Become our sponsor and support us!</h2>
   <button type="button" onclick="location.href='/sponsors/'" class="button-right">learn more and become a sponsor </button>

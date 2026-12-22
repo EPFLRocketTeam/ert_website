@@ -53,6 +53,7 @@ x-fields:
         - { label: "Sponsor Name", name: "alt", widget: "string" }
         - { label: "Logo", name: "image", widget: "image" }
         - { label: "Website URL", name: "link", widget: "string" }
+        - { label: "Show on Homepage", name: "homepage", widget: "boolean", default: false, required: false }
 
   role_fields: &role_fields
     - { label: "Role Title", name: "title", widget: "string" }
@@ -216,6 +217,54 @@ collections:
                     required: false
                     collapsed: true
                     fields: *role_fields
+
+      - name: "homepage_projects"
+        label: "Homepage Projects"
+        icon: "rocket_launch"
+        file: "hugo/data/homepage_projects.yml"
+        format: "yaml"
+        media_folder: "/hugo/static/images/op"
+        public_folder: "/images/op"
+        preview_path: "/"
+        fields:
+          - { label: "Section Heading", name: "heading", widget: "string" }
+          - { label: "Button Label", name: "button_text", widget: "string", default: "discover all our projects" }
+          - { label: "Button Link", name: "button_link", widget: "string", default: "/projects/" }
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            label_singular: "Project"
+            summary: "{{name}}"
+            thumbnail: "image"
+            collapsed: true
+            fields:
+              - { label: "Project Name", name: "name", widget: "string" }
+              - { label: "Short Description", name: "description", widget: "text" }
+              - { label: "Preview Image", name: "image", widget: "image" }
+              - { label: "Use Interactive 3D Firehorn Model", name: "use_3d_model", widget: "boolean", default: false, required: false }
+
+      - name: "testimonials"
+        label: "Testimonials"
+        icon: "format_quote"
+        file: "hugo/data/testimonials.yml"
+        format: "yaml"
+        media_folder: "/hugo/static/images"
+        public_folder: "/images"
+        preview_path: "/"
+        fields:
+          - label: "Testimonials"
+            name: "items"
+            widget: "list"
+            root: true
+            label_singular: "Testimonial"
+            summary: "{{name}} — {{role}}"
+            thumbnail: "image"
+            collapsed: true
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role / Title", name: "role", widget: "string" }
+              - { label: "Portrait Photo", name: "image", widget: "image" }
+              - { label: "Quote", name: "quote", widget: "text" }
 
   # =========================================================================
   # Projects (overview + individual project pages)
