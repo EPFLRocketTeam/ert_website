@@ -78,6 +78,17 @@ collections:
     icon: "groups"
     description: "Manage board members, sponsor logos/tiers, and semester projects."
     files:
+      - name: "contact_email"
+        label: "Contact Form Email"
+        file: "hugo/data/contact_email.yml"
+        format: "yaml"
+        fields:
+          - { label: "Use New Contact Worker", name: "worker_enabled", widget: "boolean", default: false, hint: "Enable only after the contact Worker is deployed and tested." }
+          - { label: "Team Recipient Email", name: "recipient", widget: "string", hint: "In the SES sandbox this address must also be verified." }
+          - { label: "Team Email Subject", name: "team_subject", widget: "string" }
+          - { label: "Visitor Acknowledgement Subject", name: "acknowledgement_subject", widget: "string" }
+          - { label: "Visitor Acknowledgement Message", name: "acknowledgement_body", widget: "text" }
+
       - name: "board_members"
         label: "Board Members"
         icon: "badge"

@@ -1,0 +1,1 @@
+{{- hugo.Data.contact_email | jsonify -}}

@@ -12,6 +12,15 @@ defaultContentLanguage = "en"
 # Generate a nice robots.txt for SEO
 enableRobotsTXT = true
 
+[outputs]
+  home = ["HTML", "RSS", "ContactSettings"]
+
+[outputFormats.ContactSettings]
+  mediaType = "application/json"
+  baseName = "contact-settings"
+  isPlainText = true
+  notAlternative = true
+
 # Setup syntax highlighting without inline styles. For more information about
 # why you'd want to avoid inline styles, see
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/style-src#unsafe_inline_styles

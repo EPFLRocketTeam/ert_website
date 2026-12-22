@@ -1,0 +1,10 @@
+worker_enabled: false
+recipient: info@epflrocketteam.ch
+team_subject: New website contact message
+acknowledgement_subject: Thank you for contacting EPFL Rocket Team
+acknowledgement_body: |-
+  Thank you for contacting EPFL Rocket Team.
+
+  We have received your message and will get back to you as soon as possible.
+
+  EPFL Rocket Team

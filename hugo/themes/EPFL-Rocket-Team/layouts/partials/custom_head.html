@@ -36,9 +36,10 @@
 <script defer src="/swiper-initialisation.js"></script>
 {{- end }}
 
+{{- $isContactForm := .HasShortcode "contact-form" }}
 {{- with .Resources.GetMatch "page.js" }}
 <!-- page.js -->
-<script defer src="{{ .RelPermalink }}"></script>
+<script defer src="{{ .RelPermalink }}{{ if $isContactForm }}?v={{ $v }}{{ end }}"></script>
 {{- end }}
 
 {{- if .HasShortcode "contact-form" }}

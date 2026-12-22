@@ -1,16 +1,18 @@
 function onSubmitForm(token) {
     document.getElementById('contactForm').dataset.turnstileToken = token;
     const submitButton = document.getElementById('submitButton');
-    if (submitButton) {
+    if (submitButton && !submitButton.classList.contains('loading')) {
         submitButton.disabled = false;
     }
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    if (typeof turnstile !== 'undefined' && turnstile.reset) {
-        try { turnstile.reset(); } catch (e) {}
-    }
+function onTurnstileExpired() {
+    const form = document.getElementById('contactForm');
+    delete form.dataset.turnstileToken;
+    document.getElementById('submitButton').disabled = true;
+}
 
+document.addEventListener('DOMContentLoaded', function () {
     const contactForm = document.getElementById('contactForm');
     const submitButton = document.getElementById('submitButton');
     const formStatus = document.getElementById('formStatus');
@@ -43,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
         data.cf_turnstile_response = turnstileToken;
 
         try {
-            const response = await fetch('https://turnstile.epfl-rocket-team.ch/contact', {
+            const response = await fetch(contactForm.dataset.endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
@@ -52,20 +54,19 @@ document.addEventListener('DOMContentLoaded', function () {
             const result = await response.json();
 
             if (response.ok && result.success) {
-                showStatus('Message sent successfully! We will get back to you soon.', 'success');
+                showStatus(result.acknowledgementSent === false
+                    ? 'Your message was sent, but we could not send a confirmation email.'
+                    : 'Message sent successfully! We will get back to you soon.', 'success');
                 contactForm.reset();
-                try { turnstile.reset(); } catch (e) {}
             } else {
-                const errorMessage = result.errorCodes ? result.errorCodes.join(', ') : 'Unknown error';
-                showStatus('Failed to send message: ' + errorMessage, 'error');
-                try { turnstile.reset(); } catch (e) {}
+                showStatus('Failed to send message. Please try again or email us directly.', 'error');
             }
         } catch (error) {
             showStatus('An error occurred. Please try again later.', 'error');
-            try { turnstile.reset(); } catch (e) {}
         } finally {
             setLoading(false);
-            submitButton.disabled = true;
+            onTurnstileExpired();
+            if (typeof turnstile !== 'undefined') turnstile.reset();
         }
     });
 });

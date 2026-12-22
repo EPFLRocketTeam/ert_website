@@ -62,6 +62,7 @@ A browser-based content editor powered by **Sveltia CMS** is served as static fi
   - **Posts**: `hugo/content/posts/`
 - **Local editing**: run `hugo server -D` and open `http://localhost:1313/admin/` in a Chromium browser to edit the local repository directly, or sign in with a GitHub Personal Access Token.
 - **Production GitHub login**: handled by the `ert-website-sveltia-cms` Cloudflare Worker in `tools/sveltia-cms-auth/` (configured as `backend.base_url` in `hugo/static/admin/config.yml`). Cloudflare deploys it directly from this repository with root directory `/tools/sveltia-cms-auth` and deploy command `npx wrangler deploy`. Required runtime environment variables/secrets under **Worker → Settings → Variables and Secrets** are `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and `ALLOWED_DOMAINS=epflrocketteam.ch` (see `tools/sveltia-cms-auth/README.md`).
+- **Contact emails**: Site Data → Contact Form Email controls the recipient and email copy. The new Cloudflare Worker and Amazon SES integration must be configured before it is enabled; see `tools/contact-worker/README.md`. Until then the form keeps using the existing endpoint.
 
 ## Validation
 
