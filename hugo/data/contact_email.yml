@@ -1,5 +1,5 @@
 worker_enabled: true
-recipient: it@epflrocketteam.ch
+recipient: info@epflrocketteam.ch
 team_subject: New website contact message
 team_body: |-
   Name: {name}
