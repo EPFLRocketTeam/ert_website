@@ -139,7 +139,7 @@ export default {
             let settingsResponse;
             try {
                 settingsResponse = await fetch(SETTINGS_URL, {
-                    redirect: 'error',
+                    redirect: 'manual',
                     headers: { 'Cache-Control': 'no-cache' },
                 });
             } catch (error) {
