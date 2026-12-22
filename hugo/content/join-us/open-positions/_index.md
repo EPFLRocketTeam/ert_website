@@ -4,7 +4,8 @@ description: "Browse open positions at the EPFL Rocket Team across management, c
 header_title: "OPEN POSITIONS"
 header_text: "‎ "
 header_background: ""
-weight: 5
+menu: "main"
+weight: 3
 layout: single
 padding: 30px
 math: true

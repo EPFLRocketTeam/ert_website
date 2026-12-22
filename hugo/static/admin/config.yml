@@ -26,7 +26,7 @@ x-fields:
     fields:
       - { label: "Banner Text", name: "text", widget: "string", required: false }
       - { label: "Button Label", name: "action", widget: "string", required: false }
-      - { label: "Button Link", name: "link", widget: "string", required: false, hint: "Optional URL or mailto: link (defaults to /join-us/ if left empty)" }
+      - { label: "Button Link", name: "link", widget: "string", required: false, hint: "Optional URL or mailto: link (defaults to /join-us/open-positions/ if left empty)" }
 
   children: &children_field
     label: "Sub-Navigation Links"
@@ -408,23 +408,6 @@ collections:
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 6 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
-      - name: "join_us"
-        label: "Join Us"
-        icon: "group_add"
-        file: "hugo/content/join-us/_index.md"
-        preview_path: "/join-us/"
-        fields:
-          - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "SEO Description", name: "description", widget: "text", required: false }
-          - { label: "Header Title", name: "header_title", widget: "string", required: false }
-          - { label: "Header Description", name: "header_text", widget: "text", required: false }
-          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
-          - *children_field
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
-          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 3 }
-          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
-
       - name: "open_positions_page"
         label: "Open Positions Page (Header & CTA)"
         icon: "work"
@@ -440,7 +423,8 @@ collections:
           - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< open-positions-list >}} here. Edit individual roles under Site Data → Open Positions." }
           - { label: "Page Padding", name: "padding", widget: "string", required: false, default: "30px" }
           - { label: "Enable Math", name: "math", widget: "boolean", required: false }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
+          - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
+          - { label: "Menu Order", name: "weight", widget: "hidden", default: 3 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 
       - name: "semester_projects_page"

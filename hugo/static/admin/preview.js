@@ -1040,7 +1040,6 @@
     "about",
     "board_page",
     "sponsors_page",
-    "join_us",
     "open_positions_page",
     "semester_projects_page",
     "gallery",
