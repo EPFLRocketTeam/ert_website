@@ -65,3 +65,94 @@ body {
   padding: 8px 0;
 }
 
+.cms-email-preview {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(20px, 5vw, 40px);
+  background: #101113;
+  font-family: "Aspekta", sans-serif;
+}
+
+.cms-email-preview .cms-email-eyebrow {
+  color: #ef6a60;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+}
+
+.cms-email-preview h1 {
+  margin: 8px 0;
+  color: #f6f6f6;
+  font-size: 28px;
+}
+
+.cms-email-preview .cms-email-intro,
+.cms-email-preview .cms-email-note,
+.cms-email-preview .cms-email-warning {
+  margin: 0 0 22px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cms-email-preview .cms-email-note,
+.cms-email-preview .cms-email-warning {
+  padding: 10px 12px;
+  border: 1px solid #684235;
+  border-radius: 6px;
+  color: #f5b5a7;
+}
+
+.cms-email-card {
+  max-width: 720px;
+  margin: 0 0 26px;
+}
+
+.cms-email-card-label {
+  margin: 0 0 10px;
+  color: #b6b7b9;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.cms-email-content {
+  overflow: hidden;
+  background: #f7f7f8;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  color: #202124;
+}
+
+.cms-email-subject {
+  padding: 20px 22px 14px;
+  font-size: 18px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.cms-email-meta {
+  padding: 0 22px 16px;
+  border-bottom: 1px solid #e1e2e4;
+  color: #555b61;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.cms-email-meta span {
+  display: inline-block;
+  min-width: 58px;
+  color: #7a7f85;
+}
+
+.cms-email-body {
+  min-height: 100px;
+  padding: 20px 22px 26px;
+  color: #202124;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+

@@ -19,6 +19,8 @@ This Worker verifies Cloudflare Turnstile and sends a team notification and a vi
 
 For local configuration, fill in `tools/contact-worker/.env` (ignored by Git). Wrangler reads it for local development; it is not automatically uploaded by Git-based builds. To upload its values as Worker secrets instead of entering them in the dashboard, authenticate Wrangler and run `npx wrangler secret bulk .env` from `tools/contact-worker`. Fill in every uncommented value first; this updates matching bindings on the deployed Worker. Do not share or commit the file.
 
+In Site Data → Contact Form Email, the team message template must contain `{name}`, `{email}`, and `{message}`. The Worker replaces them with the visitor's details; both emails are sent as plain text. Deploy the Worker before publishing a custom team template. Until the updated site settings are deployed, the Worker uses the previous team email format.
+
 The Worker accepts requests only from `https://epflrocketteam.ch` and verifies the Turnstile hostname. Change the constant in `src/index.js`, the widget configuration, and the published settings URL together if the canonical domain changes. There is no local or staging origin configured by default.
 
 If the Worker moves to a different URL, update the contact form shortcode and the Netlify Content Security Policy as well.

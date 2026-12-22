@@ -9,7 +9,7 @@
   CMS.registerPreviewStyle("/header.css");
   CMS.registerPreviewStyle("/content-components.css?v=4");
   CMS.registerPreviewStyle("/sponsors/page.css");
-  CMS.registerPreviewStyle("/admin/preview.css?v=2");
+  CMS.registerPreviewStyle("/admin/preview.css?v=3");
 
   const safeRender = (fn) => {
     try {
@@ -425,6 +425,60 @@
             dangerouslySetInnerHTML: { __html: bodyHtml },
           }),
       );
+    },
+  });
+
+  const ContactEmailPreview = createClass({
+    render() {
+      return safeRender(() => {
+        const raw = this.props.entry?.get("data");
+        const data = raw && typeof raw.toJS === "function" ? raw.toJS() : raw || {};
+        const sample = {
+          name: "Alex Morgan",
+          email: "alex@example.com",
+          message: "Hello,\n\nI would like to know more about EPFL Rocket Team.\n\nThank you!",
+        };
+        const template = typeof data.team_body === "string"
+          ? data.team_body
+          : "Name: {name}\nEmail: {email}\n\n{message}";
+        const missing = ["name", "email", "message"].filter((key) => !template.includes(`{${key}}`));
+        const teamBody = template.replace(/\{(name|email|message)\}/g, (_, key) => sample[key]);
+        const emailCard = (title, to, replyTo, subject, body, subjectPath, bodyPath) =>
+          h(
+            "section",
+            { className: "cms-email-card" },
+            h("div", { className: "cms-email-card-label" }, title),
+            h(
+              "div",
+              { className: "cms-email-content" },
+              h("div", { className: "cms-email-subject", "data-key-path": subjectPath }, subject || "(No subject)"),
+              h("div", { className: "cms-email-meta" },
+                h("div", null, h("span", null, "From"), "Verified sender (Cloudflare)"),
+                h("div", null, h("span", null, "To"), to),
+                h("div", null, h("span", null, "Reply to"), replyTo),
+              ),
+              h("div", { className: "cms-email-body", "data-key-path": bodyPath }, body),
+            ),
+          );
+
+        return h(
+          "div",
+          { className: "cms-email-preview" },
+          h("div", { className: "cms-email-eyebrow" }, "CONTACT FORM"),
+          h("h1", null, "Email previews"),
+          h("p", { className: "cms-email-intro" }, "Example details are shown below. Emails are sent as plain text."),
+          !data.worker_enabled &&
+            h("p", { className: "cms-email-note" }, "The new contact Worker is disabled."),
+          missing.length > 0 &&
+            h("p", { className: "cms-email-warning", "data-key-path": "team_body" },
+              `Team message must include: ${missing.map((key) => `{${key}}`).join(", ")}`),
+          emailCard("TEAM NOTIFICATION", data.recipient || "(No recipient)", sample.email,
+            data.team_subject, teamBody, "team_subject", "team_body"),
+          emailCard("VISITOR ACKNOWLEDGEMENT", sample.email, data.recipient || "(No recipient)",
+            data.acknowledgement_subject, data.acknowledgement_body || "",
+            "acknowledgement_subject", "acknowledgement_body"),
+        );
+      });
     },
   });
 
@@ -1174,6 +1228,7 @@
   ].forEach((fileName) => CMS.registerPreviewTemplate(fileName, PagePreview));
 
   CMS.registerPreviewTemplate("board_members", BoardPreview);
+  CMS.registerPreviewTemplate("contact_email", ContactEmailPreview);
   CMS.registerPreviewTemplate("sponsors", SponsorsPreview);
   CMS.registerPreviewTemplate("semester_projects", SemesterProjectsPreview);
   CMS.registerPreviewTemplate("open_positions", OpenPositionsPreview);

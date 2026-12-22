@@ -4,6 +4,8 @@ const SITE_ORIGIN = 'https://epflrocketteam.ch';
 const SETTINGS_URL = `${SITE_ORIGIN}/contact-settings.json`;
 const EMAIL_PATTERN = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]+$/;
 const MAX_REQUEST_BYTES = 100000;
+const DEFAULT_TEAM_BODY = 'Name: {name}\nEmail: {email}\n\n{message}';
+const TEAM_PLACEHOLDERS = ['{name}', '{email}', '{message}'];
 const TURNSTILE_ERRORS = new Set([
     'missing-input-secret', 'invalid-input-secret', 'missing-input-response',
     'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error',
@@ -150,14 +152,28 @@ export default {
             stage = 'contact settings response';
             const settings = await settingsResponse.json();
             stage = 'contact settings validation';
+            const teamBodyTemplate = settings.team_body === undefined ? DEFAULT_TEAM_BODY : settings.team_body;
+            if (settings.team_body === undefined) {
+                console.warn('Contact settings use the legacy team email format');
+            }
             if (!validEmail(settings.recipient) ||
                 !validText(settings.team_subject, 200, true) ||
+                !validText(teamBodyTemplate, 10000) ||
+                !TEAM_PLACEHOLDERS.every((placeholder) => teamBodyTemplate.includes(placeholder)) ||
                 !validText(settings.acknowledgement_subject, 200, true) ||
                 !validText(settings.acknowledgement_body, 10000) ||
                 !validEmail(env.SES_FROM_EMAIL) ||
                 !env.AWS_REGION || !env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
                 throw new Error('Invalid contact settings');
             }
+
+            const values = {
+                name: submission.name.trim(),
+                email: submission.email,
+                message: submission.message.trim(),
+            };
+            const teamBody = teamBodyTemplate.replace(/\{(name|email|message)\}/g, (_, key) => values[key]);
+            if (teamBody.length > 100000) throw new Error('Team email is too long');
 
             const ses = new SESv2Client({
                 region: env.AWS_REGION,
@@ -172,7 +188,7 @@ export default {
                 env.SES_FROM_EMAIL,
                 settings.recipient,
                 settings.team_subject,
-                `Name: ${submission.name.trim()}\nEmail: ${submission.email}\n\n${submission.message.trim()}`,
+                teamBody,
                 submission.email,
             ));
 
