@@ -4,6 +4,10 @@ const SITE_ORIGIN = 'https://epflrocketteam.ch';
 const SETTINGS_URL = `${SITE_ORIGIN}/contact-settings.json`;
 const EMAIL_PATTERN = /^[^\s@<>(),;:"\\[\]]+@[^\s@<>(),;:"\\[\]]+\.[^\s@<>(),;:"\\[\]]+$/;
 const MAX_REQUEST_BYTES = 100000;
+const TURNSTILE_ERRORS = new Set([
+    'missing-input-secret', 'invalid-input-secret', 'missing-input-response',
+    'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error',
+]);
 
 function response(data, status = 200) {
     return Response.json(data, {
@@ -68,6 +72,7 @@ function emailCommand(from, to, subject, body, replyTo) {
 export default {
     async fetch(request, env) {
         if (request.headers.get('Origin') !== SITE_ORIGIN) {
+            console.error('Contact request rejected: unexpected origin');
             return response({ success: false }, 403);
         }
         if (new URL(request.url).pathname !== '/contact') {
@@ -118,7 +123,15 @@ export default {
             });
             if (!verification.ok) throw new Error('Turnstile verification unavailable');
             const challenge = await verification.json();
-            if (!challenge.success || challenge.hostname !== new URL(SITE_ORIGIN).hostname) {
+            if (!challenge.success) {
+                const codes = Array.isArray(challenge['error-codes'])
+                    ? challenge['error-codes'].filter((code) => TURNSTILE_ERRORS.has(code))
+                    : [];
+                console.error('Contact Turnstile rejected:', codes.join(', ') || 'unknown');
+                return response({ success: false }, 403);
+            }
+            if (challenge.hostname !== new URL(SITE_ORIGIN).hostname) {
+                console.error('Contact Turnstile rejected: unexpected hostname');
                 return response({ success: false }, 403);
             }
 

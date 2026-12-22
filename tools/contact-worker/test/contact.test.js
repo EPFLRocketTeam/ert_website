@@ -99,8 +99,20 @@ test('rejects invalid input and foreign origins before calling external services
 test('rejects a Turnstile token for a different hostname', async () => {
     mockServices('example.com');
     const sent = mock.method(SESv2Client.prototype, 'send', async () => ({}));
+    const log = mock.method(console, 'error', () => {});
     assert.equal((await worker.fetch(request(), env)).status, 403);
     assert.equal(sent.mock.callCount(), 0);
+    assert.deepEqual(log.mock.calls[0].arguments, ['Contact Turnstile rejected: unexpected hostname']);
+});
+
+test('logs a Turnstile failure code without logging the token', async () => {
+    mock.method(globalThis, 'fetch', async () => Response.json({
+        success: false,
+        'error-codes': ['invalid-input-secret', submission.cf_turnstile_response],
+    }));
+    const log = mock.method(console, 'error', () => {});
+    assert.equal((await worker.fetch(request(), env)).status, 403);
+    assert.deepEqual(log.mock.calls[0].arguments, ['Contact Turnstile rejected:', 'invalid-input-secret']);
 });
 
 test('rate limits before sending mail', async () => {
