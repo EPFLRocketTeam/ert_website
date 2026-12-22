@@ -115,6 +115,20 @@ test('logs a Turnstile failure code without logging the token', async () => {
     assert.deepEqual(log.mock.calls[0].arguments, ['Contact Turnstile rejected:', 'invalid-input-secret']);
 });
 
+test('logs settings fetch errors without sending email', async () => {
+    mock.method(globalThis, 'fetch', async (url) => {
+        if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
+            return Response.json({ success: true, hostname: 'epflrocketteam.ch' });
+        }
+        throw new TypeError('fetch failed');
+    });
+    const sent = mock.method(SESv2Client.prototype, 'send', async () => ({}));
+    const log = mock.method(console, 'error', () => {});
+    assert.equal((await worker.fetch(request(), env)).status, 502);
+    assert.deepEqual(log.mock.calls[0].arguments, ['Contact settings fetch failed:', 'fetch failed']);
+    assert.equal(sent.mock.callCount(), 0);
+});
+
 test('rate limits before sending mail', async () => {
     const limited = { ...env, CONTACT_RATE_LIMITER: { limit: async () => ({ success: false }) } };
     const result = await worker.fetch(request(), limited);

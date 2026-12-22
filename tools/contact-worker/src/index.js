@@ -136,12 +136,20 @@ export default {
             }
 
             stage = 'contact settings';
-            const settingsResponse = await fetch(SETTINGS_URL, {
-                redirect: 'error',
-                headers: { 'Cache-Control': 'no-cache' },
-            });
+            let settingsResponse;
+            try {
+                settingsResponse = await fetch(SETTINGS_URL, {
+                    redirect: 'error',
+                    headers: { 'Cache-Control': 'no-cache' },
+                });
+            } catch (error) {
+                console.error('Contact settings fetch failed:', error instanceof Error ? error.message : 'Unknown error');
+                throw error;
+            }
             if (!settingsResponse.ok) throw new Error('Contact settings unavailable');
+            stage = 'contact settings response';
             const settings = await settingsResponse.json();
+            stage = 'contact settings validation';
             if (!validEmail(settings.recipient) ||
                 !validText(settings.team_subject, 200, true) ||
                 !validText(settings.acknowledgement_subject, 200, true) ||
