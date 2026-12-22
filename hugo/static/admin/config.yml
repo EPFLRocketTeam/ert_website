@@ -266,6 +266,42 @@ collections:
               - { label: "Portrait Photo", name: "image", widget: "image" }
               - { label: "Quote", name: "quote", widget: "text" }
 
+      - name: "team_members"
+        label: "Team Members"
+        icon: "diversity_3"
+        file: "hugo/data/team_members.yml"
+        format: "yaml"
+        preview_path: "/about/"
+        fields:
+          - { label: "Season / Year", name: "year", widget: "string", default: "2026 - 2027" }
+          - label: "Departments"
+            name: "departments"
+            widget: "list"
+            label_singular: "Department"
+            summary: "{{name}} (#{{id}})"
+            collapsed: true
+            fields:
+              - { label: "URL Hash ID", name: "id", widget: "string", hint: "Lowercase slug used in #hash links, e.g. management, competition, space-race" }
+              - { label: "Department Name", name: "name", widget: "string" }
+              - label: "Subteams"
+                name: "subteams"
+                widget: "list"
+                label_singular: "Subteam"
+                summary: "{{name}}"
+                collapsed: true
+                fields:
+                  - { label: "Subteam Name", name: "name", widget: "string" }
+                  - label: "Members"
+                    name: "members"
+                    widget: "list"
+                    label_singular: "Member"
+                    summary: "{{name}} — {{role}}"
+                    collapsed: true
+                    fields:
+                      - { label: "Full Name", name: "name", widget: "string" }
+                      - { label: "Role", name: "role", widget: "string", default: "Team Member" }
+                      - { label: "Photo (optional)", name: "image", widget: "image", required: false }
+
   # =========================================================================
   # Projects (overview + individual project pages)
   # =========================================================================
@@ -363,8 +399,8 @@ collections:
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 1 }
 
       - name: "about"
-        label: "About Us"
-        icon: "info"
+        label: "Team Page (Header)"
+        icon: "groups"
         file: "hugo/content/about/_index.md"
         preview_path: "/about/"
         fields:
@@ -372,23 +408,8 @@ collections:
           - { label: "Header Title", name: "header_title", widget: "string", required: false }
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
-          - *children_field
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["rich_text", "raw"] }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< team-directory >}} here. Edit members under Site Data → Board Members and Team Members." }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
-          - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
-          - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
-
-      - name: "board_page"
-        label: "Board Page (Header)"
-        icon: "badge"
-        file: "hugo/content/about/board/_index.md"
-        preview_path: "/about/board/"
-        fields:
-          - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "Header Title", name: "header_title", widget: "string", required: false }
-          - { label: "Header Description", name: "header_text", widget: "text", required: false }
-          - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< board >}} here. Edit individual board members under Team & Sponsors → Board Members." }
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 5 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }
 

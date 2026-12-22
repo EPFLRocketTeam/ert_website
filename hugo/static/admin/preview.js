@@ -7,7 +7,7 @@
   CMS.registerPreviewStyle("/tokens.css");
   CMS.registerPreviewStyle("/stylesheet.css");
   CMS.registerPreviewStyle("/header.css");
-  CMS.registerPreviewStyle("/content-components.css?v=2");
+  CMS.registerPreviewStyle("/content-components.css?v=4");
   CMS.registerPreviewStyle("/sponsors/page.css");
   CMS.registerPreviewStyle("/admin/preview.css?v=2");
 
@@ -89,7 +89,8 @@
   };
 
   const DYNAMIC_LABELS = {
-    board: "Board Members Grid (edited in Team & Sponsors → Board Members)",
+    board: "Board Members Grid (edited in Site Data → Board Members)",
+    "team-directory": "Team Directory (edited in Site Data → Board Members & Team Members)",
     "sponsor-tier": "Sponsor Tier Logos (edited in Team & Sponsors → Sponsors)",
     sponsors: "Sponsors Section",
     "contact-form": "Contact Form (Cloudflare Turnstile)",
@@ -1032,13 +1033,137 @@
     },
   });
 
+  // =========================================================================
+  // Team Members Preview Template (matches shortcodes/team-directory.html)
+  // =========================================================================
+  const TeamMembersPreview = createClass({
+    getInitialState() {
+      return { activeIdx: 0 };
+    },
+    render() {
+      return safeRender(() => {
+        const { entry, getAsset } = this.props;
+        const raw = entry?.get("data");
+        const data = raw && typeof raw.toJS === "function" ? raw.toJS() : raw || {};
+        const depts = Array.isArray(data.departments) ? data.departments : [];
+        const activeIdx = Math.min(this.state?.activeIdx || 0, Math.max(depts.length - 1, 0));
+        const activeDept = depts[activeIdx] || {};
+        const subteams = Array.isArray(activeDept.subteams) ? activeDept.subteams : [];
+
+        const deptCount = (d) =>
+          (Array.isArray(d?.subteams) ? d.subteams : []).reduce(
+            (sum, s) => sum + (Array.isArray(s?.members) ? s.members.length : 0),
+            0,
+          );
+
+        const getInitials = (name) =>
+          String(name || "")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((p) => (p[0] || "").toUpperCase())
+            .join("");
+
+        return h(
+          "section",
+          { className: "team-directory" },
+          h(
+            "div",
+            { className: "team-heading-block" },
+            h(
+              "h2",
+              { className: "team-year-title", "data-key-path": "year" },
+              "TEAM ",
+              h("span", {}, data.year || "2027"),
+            ),
+          ),
+          h(
+            "div",
+            { className: "team-shell" },
+            h(
+              "div",
+              { className: "team-tabs" },
+              depts.map((d, idx) => {
+                const dept = d || {};
+                return h(
+                  "button",
+                  {
+                    key: idx,
+                    type: "button",
+                    className: `team-tab${idx === activeIdx ? " is-active" : ""}`,
+                    onClick: () => this.setState({ activeIdx: idx }),
+                  },
+                  h("span", {}, dept.name || "Department"),
+                  h("span", { className: "team-tab-count" }, String(deptCount(dept))),
+                );
+              }),
+            ),
+            h(
+              "div",
+              { className: "team-subteams", "data-key-path": `departments.${activeIdx}` },
+              subteams.map((s, sIdx) => {
+                const sub = s || {};
+                const members = Array.isArray(sub.members) ? sub.members : [];
+                return h(
+                  "div",
+                  { className: "team-subteam", key: sIdx, "data-key-path": `departments.${activeIdx}.subteams.${sIdx}` },
+                  h(
+                    "div",
+                    { className: "team-subteam-header" },
+                    h("h3", { className: "team-subteam-title" }, sub.name || "Subteam"),
+                    h("span", { className: "team-subteam-count" }, String(members.length)),
+                  ),
+                  h(
+                    "div",
+                    { className: "team-members-grid" },
+                    (() => {
+                      const hasHead = members.some((x) => String(x?.role || "").toLowerCase().includes("head"));
+                      return members.map((m, mIdx) => {
+                        const mem = m || {};
+                        const roleLower = String(mem.role || "").toLowerCase();
+                        const isLead = hasHead
+                          ? roleLower.includes("head")
+                          : /(head|leader|president|officer|engineer|se -|manager|board)/.test(roleLower);
+                        const imgUrl = resolveAsset(getAsset, mem.image);
+                        return h(
+                          "div",
+                          {
+                            key: mIdx,
+                            className: `team-member-card${isLead ? " team-member-card--lead" : ""}`,
+                            "data-key-path": `departments.${activeIdx}.subteams.${sIdx}.members.${mIdx}`,
+                          },
+                          imgUrl
+                            ? h("img", { className: "team-avatar-img", src: imgUrl, alt: mem.name || "" })
+                            : h("div", { className: "team-avatar" }, getInitials(mem.name)),
+                          h(
+                            "div",
+                            { className: "team-member-meta" },
+                            h("div", { className: "team-member-name" }, mem.name || "Unnamed"),
+                            h(
+                              "div",
+                              { className: `team-member-role${isLead ? " team-member-role--lead" : ""}` },
+                              mem.role || "",
+                            ),
+                          ),
+                        );
+                      });
+                    })(),
+                  ),
+                );
+              }),
+            ),
+          ),
+        );
+      });
+    },
+  });
+
   // Register for collections & standalone pages
   CMS.registerPreviewTemplate("projects", PagePreview);
   CMS.registerPreviewTemplate("posts", PagePreview);
   [
     "home",
     "about",
-    "board_page",
     "sponsors_page",
     "open_positions_page",
     "semester_projects_page",
@@ -1054,5 +1179,6 @@
   CMS.registerPreviewTemplate("open_positions", OpenPositionsPreview);
   CMS.registerPreviewTemplate("homepage_projects", HomepageProjectsPreview);
   CMS.registerPreviewTemplate("testimonials", TestimonialsPreview);
+  CMS.registerPreviewTemplate("team_members", TeamMembersPreview);
 })();
 

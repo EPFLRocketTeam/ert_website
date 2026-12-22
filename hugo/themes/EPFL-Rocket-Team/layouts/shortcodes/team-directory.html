@@ -1,0 +1,144 @@
+{{- $team := hugo.Data.team_members -}}
+{{- $board := hugo.Data.board_members -}}
+{{- $departments := $team.departments | default slice -}}
+{{- $validIds := slice "board" -}}
+{{- range $departments -}}
+  {{- $validIds = $validIds | append .id -}}
+{{- end -}}
+
+<section
+  class="team-directory"
+  x-data="{
+    valid: {{ $validIds | jsonify }},
+    tab: 'board',
+    init() {
+      const sync = () => {
+        const h = window.location.hash.replace(/^#/, '');
+        if (this.valid.includes(h)) this.tab = h;
+      };
+      sync();
+      window.addEventListener('hashchange', sync);
+    },
+    select(id) {
+      this.tab = id;
+      if (window.location.hash !== '#' + id) {
+        history.replaceState(null, '', '#' + id);
+      }
+    }
+  }"
+>
+  <div class="team-heading-block">
+    <h2 class="team-year-title">TEAM <span>{{ $team.year | default now.Year }}</span></h2>
+  </div>
+
+  <div class="team-shell">
+    <div class="team-tabs" role="tablist" aria-label="Team departments">
+      <button
+        type="button"
+        role="tab"
+        class="team-tab"
+        :class="{ 'is-active': tab === 'board' }"
+        :aria-selected="(tab === 'board').toString()"
+        x-on:click="select('board')"
+      >
+        <span>Board</span>
+        <span class="team-tab-count">{{ len $board }}</span>
+      </button>
+
+      {{- range $dept := $departments }}
+        {{- $count := 0 -}}
+        {{- range $dept.subteams -}}
+          {{- $count = add $count (len .members) -}}
+        {{- end }}
+        <button
+          type="button"
+          role="tab"
+          class="team-tab"
+          :class="{ 'is-active': tab === '{{ $dept.id }}' }"
+          :aria-selected="(tab === '{{ $dept.id }}').toString()"
+          x-on:click="select('{{ $dept.id }}')"
+        >
+          <span>{{ $dept.name }}</span>
+          <span class="team-tab-count">{{ $count }}</span>
+        </button>
+      {{- end }}
+    </div>
+
+    <!-- Board tab (full portrait cards) -->
+    <div id="board" class="team-panel" x-show="tab === 'board'">
+      <div class="board-container team-board-container">
+        {{- range $board }}
+        <div class="board-item">
+          <div class="image-container">
+            <div style="background: #121212; width: 100%; height: 100%; position: absolute;"></div>
+            <img loading="lazy" src="{{ .image }}" alt="{{ .name }}" style="width: 100%; height: 100%; position: absolute; object-fit: {{ .object_fit | default "cover" }}; object-position: {{ .object_position | default "50%" }} center;">
+          </div>
+          <div class="info-container">
+            <div class="info-title">{{ .name }}</div>
+            <div class="info-divider"></div>
+            <div class="info-subtitle">{{ .position }}</div>
+            <div style="display: flex">
+              {{- if .linkedin }}
+              <a href="{{ .linkedin }}" aria-label="{{ .name }} on LinkedIn" target="_blank" rel="noopener noreferrer">
+                <img class="linkedin-icon" loading="lazy" src="/icons/LinkedIn.svg" alt="LinkedIn">
+              </a>
+              {{- end }}
+              {{- if .email }}
+              <a href="mailto:{{ .email }}" aria-label="Email {{ .name }}">
+                <img class="mail-icon" loading="lazy" src="/icons/mail.svg" alt="Email">
+              </a>
+              {{- end }}
+            </div>
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+
+    <!-- Department tabs -->
+    {{- range $dept := $departments }}
+    <div id="{{ $dept.id }}" class="team-panel" x-show="tab === '{{ $dept.id }}'" x-cloak>
+      <div class="team-subteams">
+        {{- range $sub := $dept.subteams }}
+        <div class="team-subteam">
+          <div class="team-subteam-header">
+            <h3 class="team-subteam-title">{{ $sub.name }}</h3>
+            <span class="team-subteam-count">{{ len $sub.members }}</span>
+          </div>
+          <div class="team-members-grid">
+            {{- $hasHead := false -}}
+            {{- range $sub.members -}}
+              {{- if in (lower (.role | default "")) "head" -}}
+                {{- $hasHead = true -}}
+              {{- end -}}
+            {{- end -}}
+            {{- range $m := $sub.members }}
+              {{- $parts := split $m.name " " -}}
+              {{- $initials := "" -}}
+              {{- range first 2 $parts -}}
+                {{- if gt (len .) 0 -}}
+                  {{- $initials = printf "%s%s" $initials (substr . 0 1 | upper) -}}
+                {{- end -}}
+              {{- end -}}
+              {{- $roleLower := lower ($m.role | default "") -}}
+              {{- $isLead := cond $hasHead (in $roleLower "head") (or (in $roleLower "head") (in $roleLower "leader") (in $roleLower "president") (in $roleLower "officer") (in $roleLower "engineer") (in $roleLower "se -") (in $roleLower "manager") (in $roleLower "board")) -}}
+              <div class="team-member-card{{ if $isLead }} team-member-card--lead{{ end }}">
+                {{- if $m.image }}
+                  <img class="team-avatar-img" loading="lazy" src="{{ $m.image }}" alt="{{ $m.name }}">
+                {{- else }}
+                  <div class="team-avatar" aria-hidden="true">{{ $initials }}</div>
+                {{- end }}
+                <div class="team-member-meta">
+                  <div class="team-member-name">{{ $m.name }}</div>
+                  <div class="team-member-role{{ if $isLead }} team-member-role--lead{{ end }}">{{ $m.role }}</div>
+                </div>
+              </div>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>

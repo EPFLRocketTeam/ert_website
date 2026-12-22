@@ -1,0 +1,533 @@
+year: 2026 - 2027
+departments:
+- id: management
+  name: Management
+  subteams:
+  - name: Executive
+    members:
+    - name: Jeremy Jariod
+      role: President
+    - name: Dominic Thomson
+      role: Vice President
+    - name: Pedro Sanchez
+      role: Chief Technical Officer
+  - name: Launch Campaign
+    members:
+    - name: Eleonore Salin
+      role: Launch Campaign Manager
+  - name: Logistics
+    members:
+    - name: Téa Cherbuliez
+      role: Head
+    - name: Cleophee Lecointe-Depaix
+      role: Team Member
+    - name: Cyprien Metzger
+      role: Team Member
+  - name: Sponsoring
+    members:
+    - name: Gabriel Poncet
+      role: Head
+    - name: Yeongoh Han
+      role: Team Member
+    - name: Evan Salvi
+      role: Team Member
+    - name: Hugo Rey
+      role: Team Member
+    - name: Marius Borgonie
+      role: Team Member
+    - name: Paul Gauthier
+      role: Team Member
+  - name: Communication
+    members:
+    - name: Jerry Zeng
+      role: Head
+    - name: Ghada El Halili Benomar
+      role: Team Member
+    - name: Bianca López
+      role: Team Member
+    - name: Camille Constantin
+      role: Team Member
+  - name: IT
+    members:
+    - name: Jordan Warne
+      role: Head
+    - name: Nikita Slieptsov
+      role: Team Leader
+    - name: Aya Arrafi
+      role: Team Leader
+    - name: Nima Dekhli
+      role: Team Leader
+    - name: Edouard Mignan
+      role: Team Member
+    - name: Marcos Skorupsky
+      role: Team Member
+  - name: Safety
+    members:
+    - name: Jonas Vauthey
+      role: Head
+    - name: Arthur Marie
+      role: Team Member
+  - name: Finance
+    members:
+    - name: Maxime Wilhelm
+      role: Head
+    - name: Pauline Blacque
+      role: Team Member
+  - name: Sustainability
+    members:
+    - name: Ada Nil Beyazay
+      role: Head
+- id: competition
+  name: Competition
+  subteams:
+  - name: Executive
+    members:
+    - name: Pedro Sanchez
+      role: Chief Technical Officer
+  - name: System Engineers
+    members:
+    - name: Pedro Soares
+      role: SE - PR
+    - name: Gabriel Mollet
+      role: SE - ST
+    - name: Tom Jorand
+      role: SE - MGS/TE
+    - name: Tim Vial
+      role: SE - PL/AV/EGS
+    - name: Célestin Balas
+      role: SE - RE/FD
+  - name: Test
+    members:
+    - name: Damien Bader
+      role: Team Leader
+    - name: Luca Bianchi
+      role: Team Member
+    - name: Sacha Bumann
+      role: Team Member
+    - name: Luna Robichon
+      role: Team Member
+    - name: Stéphane Weber
+      role: Team Member
+    - name: Ko Okura
+      role: Team Member
+    - name: Philippe Locher
+      role: Team Member
+    - name: Mehmet Keskin
+      role: Team Member
+  - name: Recovery
+    members:
+    - name: Alessia Papaldo
+      role: Team Leader
+    - name: Miguel Grande Ferrando
+      role: Team Member
+    - name: Vlasios Makris
+      role: Team Member
+    - name: Maxence Cantoni
+      role: Team Member
+    - name: Adrien Jungbadoor
+      role: Team Member
+  - name: Ground Segment
+    members:
+    - name: Julien Corthay
+      role: Team Leader
+    - name: Valentino Lekimpe Calienes
+      role: Team Leader
+    - name: Anna Barjonet
+      role: Team Member
+    - name: Noah Lachat
+      role: Team Member
+    - name: Arthur De Bremaeker
+      role: Team Member
+    - name: Camils Bouafe
+      role: Team Member
+    - name: Nicolas Nouel
+      role: Team Member
+    - name: Adrian Slavoiu
+      role: Team Member
+  - name: Avionics
+    members:
+    - name: Max Ciriani
+      role: Team Leader
+    - name: Karim Ezzeddine
+      role: Team Leader
+    - name: Tidiane Barry
+      role: Team Leader
+    - name: Thinat Jérémie
+      role: Team Member
+    - name: Taieb Hefaiedh Adam
+      role: Team Member
+    - name: Ameur Yasser
+      role: Team Member
+    - name: Thomsen Alexander
+      role: Team Member
+    - name: Ibrahim Sara
+      role: Team Member
+    - name: Agouzzal Ilyass
+      role: Team Member
+    - name: Vernerey Antoine
+      role: Team Member
+  - name: Payload
+    members:
+    - name: Titouan de la Brassinne
+      role: Team Leader
+    - name: Augustin Monpays
+      role: Team Member
+    - name: Imran Tadzhidinov
+      role: Team Member
+    - name: Saikiran Anna
+      role: Team Member
+    - name: Olivia Pavlovic Blanco
+      role: Team Member
+    - name: Yann Chraiteh
+      role: Team Member
+    - name: Ethel Amor
+      role: Team Member
+    - name: Célian Sanlaville
+      role: Team Member
+    - name: Ambroise Jinot
+      role: Team Member
+    - name: Dominic Stratila
+      role: Team Member
+    - name: Briyan Sivakumar
+      role: PDS
+  - name: Structures
+    members:
+    - name: Benoît Gauye
+      role: Team Leader
+    - name: Yannick Hansen
+      role: Team Leader
+    - name: Nolan Voisard
+      role: Team Member
+    - name: Théo ADAM
+      role: Team Member
+    - name: Gordan Vucicevic
+      role: Team Member
+    - name: Sacha Loiseau
+      role: Team Member
+    - name: Matilde Faudeil
+      role: Team Member
+    - name: Dimitri Bernis
+      role: Team Member
+    - name: Lara Bektas
+      role: Team Member
+    - name: Baptiste Musquet
+      role: TM, PDS
+    - name: Anas Erraihani
+      role: Team Member
+    - name: Louis Fanelli
+      role: Team Member
+    - name: Lara Schmidt
+      role: Team Member
+    - name: Alexander Mitev
+      role: Team Member
+    - name: Justin Laybros
+      role: Team Member
+    - name: Jorand PDS
+      role: Member
+    - name: Bader PDS
+      role: Member
+  - name: Flight Dynamics – Simulation
+    members:
+    - name: Maxime Pralong
+      role: Team Leader
+    - name: Valentine Thürler
+      role: Team Leader
+    - name: Leity Thiongane
+      role: Team Member
+    - name: Eduardo Paciencia
+      role: Team Member
+    - name: Vincent Macé
+      role: Team Member
+  - name: Propulsion
+    members:
+    - name: Raphael Carli
+      role: Team Leader
+    - name: Nicolas Alexandre
+      role: Team Leader
+    - name: Myriam Cheradame
+      role: Team Member
+    - name: Matthew Cox-Lockhart
+      role: Team Member
+    - name: Martin Cremel
+      role: Team Member
+    - name: Pablo Diaz Lobo
+      role: Team Member
+    - name: Samuel Gebhard
+      role: Team Member
+    - name: Cyril Giger
+      role: Team Member
+    - name: Saleh Jamaleddine
+      role: Team Member
+    - name: Francesco Pieri
+      role: Team Member
+    - name: Alban Sibileau
+      role: Team Member
+    - name: Samo Stuhec
+      role: Team Member
+    - name: Celestin Balas
+      role: PDS
+    - name: Hugo Jorand
+      role: PDS
+    - name: Emma Gerart
+      role: PDS
+  - name: Electrical Ground Segment
+    members:
+    - name: Ikrami SMAIL
+      role: Team Leader
+    - name: Oiva Savo
+      role: Team Member
+    - name: Rached Arfa
+      role: Team Member
+    - name: Omar El Amraoui
+      role: Team Member
+    - name: Youssef Ben Salah
+      role: PDS
+    - name: Erwann Guidicelli
+      role: Team Member
+    - name: Raphael Thuss
+      role: Team Member
+    - name: Bazoret Pierre
+      role: Team Member
+  - name: Flight Dynamics – Aerodynamics
+    members:
+    - name: Maxime Pralong
+      role: Team Leader
+    - name: Fabio Feig
+      role: Team Leader
+    - name: Jason Houeiss
+      role: Team Member
+    - name: Léo Gallacio
+      role: Team Member
+    - name: Chloé Vicat
+      role: Team Member
+    - name: Giovanni Cavagna
+      role: Team Member
+    - name: Wacim Bounatiro
+      role: Team Member
+    - name: Soares PDS
+      role: Member
+- id: icarus
+  name: Icarus
+  subteams:
+  - name: Executive
+    members:
+    - name: Pedro Sanchez
+      role: Chief Technical Officer
+  - name: System Engineers
+    members:
+    - name: Aymeric Blaizot
+      role: System Engineer
+    - name: Jan-Amitai Livny
+      role: System Engineer
+  - name: Guidance, Navigation & Control (GNC)
+    members:
+    - name: Louis Horak
+      role: Team Leader
+    - name: Mehdi Belmajdoub
+      role: Team Member
+    - name: Petr Sicho
+      role: Team Member
+    - name: Ledermann Theophile
+      role: Team Member
+    - name: Anatole Debierre
+      role: Team Member
+  - name: Avionics
+    members:
+    - name: Plewinski Gabriel
+      role: Team Member
+    - name: Skander Mahbouli
+      role: Team Member
+    - name: Jack Bennett
+      role: Team Member
+  - name: Structures & Propulsion
+    members:
+    - name: Lucas Olivier
+      role: Team Leader
+    - name: Dimitri Le Boubennec
+      role: Team Member
+    - name: Emile Naegelen
+      role: Team Member
+    - name: Ripoll-Granjoux Arnau
+      role: Team Member
+    - name: Aklin Maxime
+      role: Team Member
+- id: space-shot
+  name: Space Shot
+  subteams:
+  - name: Executive
+    members:
+    - name: Pedro Sanchez
+      role: Chief Technical Officer
+  - name: System Engineers
+    members:
+    - name: Hugo Jorand
+      role: SE - PR
+    - name: Stanislas Dupanloup
+      role: SE - ST
+    - name: Théo Hollender
+      role: SE - AV
+- id: space-race
+  name: Space Race
+  subteams:
+  - name: Space Race Board
+    members:
+    - name: Saikiran Anna
+      role: Space Race Board
+    - name: Baran Bahari
+      role: Space Race Board
+    - name: Victor Lancieux
+      role: Space Race Board
+    - name: Amaury Chevoir
+      role: Space Race Board
+  - name: Team 1
+    members:
+    - name: Ghali Alami
+      role: Team Member
+    - name: Jean Bernard
+      role: Team Member
+    - name: Michel Braidy
+      role: Team Member
+    - name: Léonard Arthur Duparc
+      role: Team Member
+    - name: Fahd El Ouafy
+      role: Team Member
+    - name: Thomas Pirmin Hombach
+      role: Team Member
+    - name: Ben Jeddou Mohamed
+      role: Team Member
+    - name: Nehme Antoine
+      role: Team Member
+    - name: Carl Mansour
+      role: Team Member
+  - name: Team 2
+    members:
+    - name: Youssef Ghomraci
+      role: Team Member
+    - name: Léontine Colombe Sara Guichard
+      role: Team Member
+    - name: Badra Khlifi Taghzouti
+      role: Team Member
+    - name: Alessandro George Morello
+      role: Team Member
+    - name: Zoé Maria Pavillet
+      role: Team Member
+    - name: Arthur Perrin
+      role: Team Member
+    - name: Diane Follonier
+      role: Team Member
+    - name: Joseph Comon
+      role: Team Member
+  - name: Team 3
+    members:
+    - name: Ohoue Elie Guillaume Anongba
+      role: Team Member
+    - name: Pedro Quinto Antonini
+      role: Team Member
+    - name: Henrik Oscar Jonas Bernellon
+      role: Team Member
+    - name: Ayman Bouzaid
+      role: Team Member
+    - name: Abdurrahman Jatri El Marzouqui
+      role: Team Member
+    - name: Othmane Jkini
+      role: Team Member
+    - name: Mohamed Adnane Moussaoui
+      role: Team Member
+    - name: Alexander Vladimir Niggli
+      role: Team Member
+    - name: Youssef Zannoud
+      role: Team Member
+  - name: Team 4
+    members:
+    - name: Rayane Arhab
+      role: Team Member
+    - name: Léonce Marie Hippolyte Deville
+      role: Team Member
+    - name: Matthias Fazio
+      role: Team Member
+    - name: Roman David Fierz
+      role: Team Member
+    - name: Ketan Jain
+      role: Team Member
+    - name: Aurélien Joël Sartori
+      role: Team Member
+    - name: Léo Wang--Wu
+      role: Team Member
+    - name: Julien Guy
+      role: Team Member
+  - name: Team 5
+    members:
+    - name: Octavien Beaufort
+      role: Team Member
+    - name: Arthur Cyprien Chessel
+      role: Team Member
+    - name: Ghada El Halili Benomar
+      role: Team Member
+    - name: Ahmed Kaaniche
+      role: Team Member
+    - name: Mohamed Amine Riahi
+      role: Team Member
+    - name: Maxim Stebelski Raynaud
+      role: Team Member
+    - name: Samuel Owen Viault
+      role: Team Member
+    - name: Eric Hong Rui Wei
+      role: Team Member
+    - name: Ilyes Zouari
+      role: Team Member
+  - name: Team 6
+    members:
+    - name: Emna Bellouchi
+      role: Team Member
+    - name: Lucas Barretto Benezet
+      role: Team Member
+    - name: Perla Sarah Brodowicz
+      role: Team Member
+    - name: Lucie Anne Cloux
+      role: Team Member
+    - name: Maxime Dominguez
+      role: Team Member
+    - name: Arthur Pierre Marie Leblond
+      role: Team Member
+    - name: Rares-Nicolae Tofan
+      role: Team Member
+    - name: Lou Vonlanthen
+      role: Team Member
+  - name: Team 7
+    members:
+    - name: Tom Christophe Jérôme Deltour
+      role: Team Member
+    - name: Olti Hoxha
+      role: Team Member
+    - name: Maximilian Emanuel Ratzenböck
+      role: Team Member
+    - name: Mamoun Regragui
+      role: Team Member
+    - name: Benjamin Schilton Dit Chilton
+      role: Team Member
+    - name: Gaspar Louis Weiler
+      role: Team Member
+    - name: Mohamed Turki
+      role: Team Member
+    - name: Sarra Reguig
+      role: Team Member
+    - name: Ofir Kedem
+      role: Team Member
+  - name: Team 8
+    members:
+    - name: Ayoub Boulfrad
+      role: Team Member
+    - name: Alice Vittoria Haxby
+      role: Team Member
+    - name: Noah James Ligertwood
+      role: Team Member
+    - name: Ariadni Moutsouri
+      role: Team Member
+    - name: Maskymilian Peryt
+      role: Team Member
+    - name: Jan Tarcz
+      role: Team Member
+    - name: Lithiksena Suganandam Preeth Thirukonda
+      role: Team Member
+    - name: Matisse André Alessandro Tronchin
+      role: Team Member
