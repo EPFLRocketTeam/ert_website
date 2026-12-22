@@ -53,7 +53,7 @@ x-fields:
         - { label: "Sponsor Name", name: "alt", widget: "string" }
         - { label: "Logo", name: "image", widget: "image" }
         - { label: "Website URL", name: "link", widget: "string" }
-        - { label: "Show on Homepage", name: "homepage", widget: "boolean", default: false, required: false }
+        - { label: "Show on Homepage", name: "homepage", widget: "boolean", default: false, required: false, hint: "Enable to include this sponsor in the homepage sponsor section." }
 
   role_fields: &role_fields
     - { label: "Role Title", name: "title", widget: "string" }
@@ -76,10 +76,11 @@ collections:
   - name: "data"
     label: "Site Data"
     icon: "groups"
-    description: "Manage board members, sponsor logos/tiers, and semester projects."
+    description: "Manage team members, sponsors and homepage features, recruitment, and contact email settings."
     files:
       - name: "contact_email"
         label: "Contact Form Email"
+        icon: "mail"
         file: "hugo/data/contact_email.yml"
         format: "yaml"
         fields:
@@ -121,7 +122,7 @@ collections:
               - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
 
       - name: "sponsors"
-        label: "Sponsors"
+        label: "Sponsors & Homepage"
         icon: "handshake"
         file: "hugo/data/sponsors.yaml"
         format: "yaml"
@@ -435,7 +436,7 @@ collections:
           - { label: "Header Description", name: "header_text", widget: "text", required: false }
           - { label: "Header Background Image", name: "header_background", widget: "image", required: false }
           - *cta_field
-          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< sponsor-tier ... >}} shortcodes here. Edit sponsor logos under Team & Sponsors → Sponsors." }
+          - { label: "Page Content", name: "body", widget: "markdown", required: false, modes: ["raw", "rich_text"], hint: "Keep {{< sponsor-tier ... >}} shortcodes here. Edit sponsor logos under Site Data → Sponsors & Homepage." }
           - { label: "Menu", name: "menu", widget: "hidden", default: "main" }
           - { label: "Menu Order", name: "weight", widget: "hidden", default: 6 }
           - { label: "Layout", name: "layout", widget: "hidden", default: "single" }

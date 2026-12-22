@@ -91,7 +91,7 @@
   const DYNAMIC_LABELS = {
     board: "Board Members Grid (edited in Site Data → Board Members)",
     "team-directory": "Team Directory (edited in Site Data → Board Members & Team Members)",
-    "sponsor-tier": "Sponsor Tier Logos (edited in Team & Sponsors → Sponsors)",
+    "sponsor-tier": "Sponsor Tier Logos (edited in Site Data → Sponsors & Homepage)",
     sponsors: "Sponsors Section",
     "contact-form": "Contact Form (Cloudflare Turnstile)",
     "photo-gallery": "Photo Gallery",
