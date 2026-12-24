@@ -4,13 +4,13 @@ theme = "EPFL-Rocket-Team"
 copyright = "EPFL Rocket Team"
 defaultContentLanguage = "en"
 
+# Generate a nice robots.txt for SEO
+enableRobotsTXT = true
+
 [[menu.main]]
   name = "Shop"
   url = "https://shop.epflrocketteam.ch/"
   weight = 7
-
-# Generate a nice robots.txt for SEO
-enableRobotsTXT = true
 
 [outputs]
   home = ["HTML", "RSS", "ContactSettings"]
