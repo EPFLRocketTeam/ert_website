@@ -532,6 +532,44 @@ color: #da291c;
     align-self: flex-end;
   }
 
+  .testimonials-swiper .swiper-slide {
+    padding: 30px 84px;
+  }
+
+  .testimonials-swiper .a-testimonial {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .testimonials-swiper .testimonial-text {
+    font-size: clamp(16px, 1.65vw, 23px);
+    line-height: 1.4;
+    text-align: left;
+    text-indent: 0;
+  }
+
+  .testimonials-swiper .testimonial-bio {
+    align-items: center;
+  }
+
+  .testimonials-swiper .testimonial-bio img {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .testimonials-swiper .testimonial-bio-text {
+    min-width: 0;
+    align-self: center;
+  }
+
+  .testimonials-swiper .testimonial-bio h3 {
+    display: block;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
+  }
+
   .numbers-box {
     display: flex;
     flex-direction: column;
@@ -638,14 +676,22 @@ color: #da291c;
 
   .parent {
     display: grid;
-    width: 105vw;
-    height: 130vh;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(10, 1fr);
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(40px, auto));
     gap: 15px;
   }
 
+  .parent > div {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+
   .parent img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -706,16 +752,33 @@ color: #da291c;
     grid-column-end: 6;
   }
 
+  .div7 h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.12;
+  }
+
+  .div7 p {
+    font-size: clamp(16px, 1.3vw, 20px);
+  }
+
   .parent-mission {
     display: grid;
     width: 100%;
     height: auto;
-    grid-template-columns: repeat(11, 1fr);
-    grid-template-rows: repeat(12, 1fr);
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    grid-template-rows: repeat(12, minmax(30px, auto));
     gap: 15px;
   }
 
+  .parent-mission > div {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+
   .parent-mission img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -723,12 +786,16 @@ color: #da291c;
   }
 
   .mission1 {
-    /*   position: relative;
-    right: 20px; */
   grid-row-start: 1;
   grid-column-start: 1;
-  grid-row-end: 4;
+  grid-row-end: 5;
   grid-column-end: 8;
+}
+
+.mission1 h3 {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
 }
 
 .mission2 {
@@ -767,10 +834,10 @@ color: #da291c;
 }
 
 .mission7 {
-  grid-row-start: 15;
+  grid-row-start: 5;
   grid-column-start: 1;
-  grid-row-end: 15;
-  grid-column-end: 6;
+  grid-row-end: 7;
+  grid-column-end: 4;
 }
 
 .line {
@@ -1251,16 +1318,6 @@ h6 span{
     line-height: 50px;
   }
 
-  .mission1 {
-    grid-column-end: 7;
-  }
-
-
-  .mission7 {
-    grid-row-start: 4;
-    grid-column-end: 7;
-  }
-
   .button-right,
   .button-right::after,
   .page {
@@ -1428,30 +1485,27 @@ h6 span{
   }
 
   .parent {
-    height: 90vh;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(10, 1fr);
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 90px 90px auto;
+    grid-template-areas:
+      "intro intro"
+      "photo1 photo2"
+      "photo3 photo2"
+      "action action";
+    gap: 12px;
   }
 
   .div1 {
-    grid-row-start: 4;
-    grid-column-start: 4;
-    grid-row-end: 6;
-    grid-column-end: 7;
+    grid-area: photo1;
   }
 
   .div2 {
-    grid-row-start: 6;
-    grid-column-start: 4;
-    grid-row-end: 7;
-    grid-column-end: 7;
+    grid-area: photo3;
   }
 
   .div3 {
-    grid-row-start: 5;
-    grid-column-start: 1;
-    grid-row-end: 8;
-    grid-column-end: 4;
+    grid-area: photo2;
   }
 
   .div4,
@@ -1460,70 +1514,11 @@ h6 span{
   }
 
   .div6 {
-    grid-row-start: 8;
-    grid-column-start: 1;
-    grid-row-end: 10;
-    grid-column-end: 7;
+    grid-area: action;
   }
 
   .div7 {
-    grid-row-start: 1;
-    grid-column-start: 1;
-    grid-row-end: 4;
-    grid-column-end: 7;
-  }
-
-  .parent-mission {
-    height: auto;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    gap: 15px;
-  }
-
-  .mission1 {
-    grid-row-start: 1;
-    grid-column-start: 1;
-    grid-row-end: 5;
-    grid-column-end: 7;
-  }
-
-  .mission2 {
-    grid-row-start: 7;
-    grid-column-start: 1;
-    grid-row-end: 8;
-    grid-column-end: 4;
-  }
-
-  .mission3 {
-    grid-row-start: 7;
-    grid-column-start: 4;
-    grid-row-end: 9;
-    grid-column-end: 7;
-  }
-
-  .mission4 {
-    grid-row-start: 8;
-    grid-column-start: 1;
-    grid-row-end: 9;
-    grid-column-end: 4;
-  }
-
-  .mission5 {
-    display: none;
-  }
-
-  .mission6 {
-    grid-row-start: 9;
-    grid-column-start: 1;
-    grid-row-end: 10;
-    grid-column-end: 7;
-  }
-
-  .mission7 {
-    grid-row-start: 5;
-    grid-column-start: 1;
-    grid-row-end: 7;
-    grid-column-end: 7;
+    grid-area: intro;
   }
 
   #numstudents{
@@ -1620,6 +1615,64 @@ h6 span{
   .oppos-flex img{
     width: 100%;
     height: auto;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  .parent-mission {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 80px 80px 160px;
+    grid-template-areas:
+      "title title"
+      "button button"
+      "image1 image2"
+      "image3 image2"
+      "image4 image4";
+    gap: 12px;
+  }
+
+  .parent-mission img {
+    display: block;
+  }
+
+  .mission1 {
+    grid-area: title;
+  }
+
+  .mission1 h3 {
+    font-size: clamp(28px, 7vw, 42px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .mission2 {
+    grid-area: image1;
+  }
+
+  .mission3 {
+    grid-area: image2;
+  }
+
+  .mission4 {
+    grid-area: image3;
+  }
+
+  .mission5 {
+    display: none;
+  }
+
+  .mission6 {
+    grid-area: image4;
+  }
+
+  .mission7 {
+    grid-area: button;
+  }
+
+  .testimonials-swiper .swiper-slide {
+    padding: 20px 46px;
   }
 
 }
