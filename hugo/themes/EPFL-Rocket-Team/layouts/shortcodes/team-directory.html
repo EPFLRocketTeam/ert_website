@@ -71,7 +71,7 @@
         <div class="board-item">
           <div class="image-container">
             <div style="background: #121212; width: 100%; height: 100%; position: absolute;"></div>
-            <img loading="lazy" src="{{ .image }}" alt="{{ .name }}" style="width: 100%; height: 100%; position: absolute; object-fit: {{ .object_fit | default "cover" }}; object-position: {{ .object_position | default "50%" }} center;">
+            <img loading="lazy" src="{{ partialCached "image-url.html" (dict "src" .image "width" 800) .image 800 }}" alt="{{ .name }}" style="width: 100%; height: 100%; position: absolute; object-fit: {{ .object_fit | default "cover" }}; object-position: {{ .object_position | default "50%" }} center;">
           </div>
           <div class="info-container">
             <div class="info-title">{{ .name }}</div>
@@ -124,7 +124,7 @@
               {{- $isLead := cond $hasHead (in $roleLower "head") (or (in $roleLower "head") (in $roleLower "leader") (in $roleLower "president") (in $roleLower "officer") (in $roleLower "engineer") (in $roleLower "se -") (in $roleLower "manager") (in $roleLower "board")) -}}
               <div class="team-member-card{{ if $isLead }} team-member-card--lead{{ end }}">
                 {{- if $m.image }}
-                  <img class="team-avatar-img" loading="lazy" src="{{ $m.image }}" alt="{{ $m.name }}">
+                  <img class="team-avatar-img" loading="lazy" src="{{ partialCached "image-url.html" (dict "src" $m.image "width" 400) $m.image 400 }}" alt="{{ $m.name }}">
                 {{- else }}
                   <div class="team-avatar" aria-hidden="true">{{ $initials }}</div>
                 {{- end }}

@@ -3,7 +3,7 @@ title: "Gallery"
 subtitle: "EPFL ROCKET TEAM"
 header_title: "GALLERY"
 header_text: "A selection of moments from the EPFL Rocket Team: designing, building, testing, launching, and celebrating together."
-header_background: "/images/originalQuality/ERT-team.jpg"
+header_background: "/images/library/general/ERT-team.jpg"
 menu: main
 weight: 8
 layout: single

@@ -1,0 +1,2 @@
+{{- $src := .Destination -}}
+<img src="{{ partialCached "image-url.html" (dict "src" $src) $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

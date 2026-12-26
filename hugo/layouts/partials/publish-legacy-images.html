@@ -1,0 +1,9 @@
+{{- range hugo.Data.legacy_images -}}
+  {{- $old := .old -}}
+  {{- with resources.Get (printf "site-media/%s" (strings.TrimPrefix "/" .source)) -}}
+    {{- $copy := resources.Copy (strings.TrimPrefix "/" $old) . -}}
+    {{- $url := $copy.RelPermalink -}}
+  {{- else -}}
+    {{- errorf "Legacy image source not found for %s" $old -}}
+  {{- end -}}
+{{- end -}}

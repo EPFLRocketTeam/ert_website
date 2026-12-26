@@ -17,47 +17,47 @@ weight: 1
 {{< separator margin="0 30px">}}
 
 {{< image_row margin="0 20px" >}}
-  {{< image_in_row src="/images/ert_photo_07.webp" >}}
-  {{< image_in_row src="/images/ert_photo_08.webp" >}}
-  {{< image_in_row src="/images/ert_photo_09.webp" >}}
-  {{< image_in_row src="/images/ert_photo_10.webp" >}}
-  {{< image_in_row src="/images/ert_photo_11.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_07.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_08.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_09.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_10.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_11.webp" >}}
   {{< number_in_row value="200+" unit="Students" >}}
-  {{< image_in_row src="/images/ert_photo_12.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_12.webp" >}}
 {{< /image_row >}}
 
 {{< separator margin="0 30px">}}
 
 {{< image_row margin="0 30px" >}}
-  {{< image_in_row src="/images/ert_photo_15.webp" >}}
-  {{< image_in_row src="/images/ert_photo_19.webp" >}}
-  {{< image_in_row src="/images/ert_photo_20.webp" >}}
-  {{< image_in_row src="/images/ert_photo_21.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_15.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_19.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_20.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_21.webp" >}}
   {{< number_in_row value="50+" unit="Launches" >}}
-  {{< image_in_row src="/images/ert_photo_22.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_22.webp" >}}
 {{< /image_row >}}
 
 {{< separator margin="0 30px">}}
 
 {{< image_row margin="0 30px" >}}
-  {{< image_in_row src="/images/ert_photo_23.webp" >}}
-  {{< image_in_row src="/images/ert_photo_25.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_23.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_25.webp" >}}
   {{< number_in_row value="15" unit="Projects" >}}
-  {{< image_in_row src="/images/ert_photo_26.webp" >}}
-  {{< image_in_row src="/images/ert_photo_27.webp" >}}
-  {{< image_in_row src="/images/ert_photo_28.webp" >}}
-  {{< image_in_row src="/images/ert_photo_29.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_26.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_27.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_28.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_29.webp" >}}
 {{< /image_row >}}
 
 {{< separator margin="0 30px">}}
 
 {{< image_row margin="0 30px" >}}
-  {{< image_in_row src="/images/ert_photo_30.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_30.webp" >}}
   {{< number_in_row value="7" unit="Awards in competition">}}
-  {{< image_in_row src="/images/ert_photo_31.webp" >}}
-  {{< image_in_row src="/images/RocketLaunch3.webp" >}}
-  {{< image_in_row src="/images/S9FlightAward.webp" >}}
-  {{< image_in_row src="/images/RocketBuilding2.webp" >}}
+  {{< image_in_row src="/images/library/gallery/ert_photo_31.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketLaunch3.webp" >}}
+  {{< image_in_row src="/images/library/general/S9FlightAward.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketBuilding2.webp" >}}
 {{< /image_row >}}
 
 {{< separator margin="0 30px">}}
@@ -65,12 +65,12 @@ weight: 1
 {{< image_row margin="0 30px" >}}
   {{< number_in_row value="4" unit="Research papers">}}
   
-  {{< image_in_row src="/images/RocketBuilding1.webp" >}}
-  {{< image_in_row src="/images/RocketBuilding3.webp" >}}
-  {{< image_in_row src="/images/RocketLaunch1.webp" >}}
-  {{< image_in_row src="/images/RocketLaunch2.webp" >}}
-  {{< image_in_row src="/images/RocketTeam1.webp" >}}
-  {{< image_in_row src="/images/BuildingParts1.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketBuilding1.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketBuilding3.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketLaunch1.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketLaunch2.webp" >}}
+  {{< image_in_row src="/images/library/general/RocketTeam1.webp" >}}
+  {{< image_in_row src="/images/library/general/BuildingParts1.webp" >}}
 {{< /image_row >}}
 
 {{< separator margin="0 30px">}}

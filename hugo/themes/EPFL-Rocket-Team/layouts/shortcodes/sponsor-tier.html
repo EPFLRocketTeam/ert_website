@@ -4,7 +4,7 @@
   <span class="{{ $tier }}-label">{{ $sponsors.label }}</span>
   <div class="{{ $tier }}-sponsors">
     {{ range $sponsors.sponsors }}
-    <a class="{{ $tier }}-sponsor sponsor-logo-card" target="_blank" rel="noopener noreferrer" href="{{ .link }}"><img src="{{ .image }}" alt="{{ .alt }}"></a>
+    <a class="{{ $tier }}-sponsor sponsor-logo-card" target="_blank" rel="noopener noreferrer" href="{{ .link }}"><img src="{{ partialCached "image-url.html" (dict "src" .image "width" 800) .image 800 }}" alt="{{ .alt }}"></a>
     {{ end }}
   </div>
 </div>

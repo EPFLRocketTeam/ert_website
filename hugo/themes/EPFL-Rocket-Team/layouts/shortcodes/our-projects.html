@@ -1,6 +1,6 @@
 {{- $data := hugo.Data.homepage_projects -}}
 {{- $projects := $data.projects | default slice -}}
-{{- $firstImg := "/images/op/op_firehorn.webp" -}}
+{{- $firstImg := "/images/library/projects/op_firehorn.webp" -}}
 {{- if gt (len $projects) 0 -}}
   {{- $firstImg = (index $projects 0).image -}}
 {{- end -}}
@@ -10,14 +10,14 @@
     <div id="our-projects">
         <div class="our-project-list">
             {{- range $idx, $proj := $projects }}
-            <div{{ if eq $idx 0 }} class="zero-margin highlighted-project"{{ end }} id="op-{{ $proj.name | urlize }}" data-project-image="{{ $proj.image }}"{{ if $proj.use_3d_model }} data-project-model{{ end }}>
+            <div{{ if eq $idx 0 }} class="zero-margin highlighted-project"{{ end }} id="op-{{ $proj.name | urlize }}" data-project-image="{{ partialCached "image-url.html" (dict "src" $proj.image) $proj.image }}"{{ if $proj.use_3d_model }} data-project-model{{ end }}>
                 <h3 class="zero-margin">{{ $proj.name }}</h3>
                 <p class="zero-margin">{{ $proj.description }}</p>
             </div>
             {{- end }}
         </div>
         <div class="our-project-images">
-            <img loading="lazy" src="{{ $firstImg }}" id="project-image" alt="">
+            <img loading="lazy" src="{{ partialCached "image-url.html" (dict "src" $firstImg) $firstImg }}" id="project-image" alt="">
             <!-- Firehorn II 3D model (static/js/firehorn-viewer.min.js), loaded only when
                  this block gets close to the screen. Until it is ready — or if WebGL is
                  unavailable / the visitor saves data — the picture above stays. -->

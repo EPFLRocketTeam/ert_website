@@ -5,7 +5,7 @@ FROM hugomods/hugo:nightly AS builder
 
 WORKDIR /src
 COPY . .
-RUN hugo --minify --destination /site
+RUN --mount=type=cache,target=/src/resources/_gen/images hugo --minify --destination /site
 
 FROM nginx:1.27-alpine AS runtime
 

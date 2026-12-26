@@ -7,11 +7,11 @@
   {{ else }}
   <div
     class="background-image"
-    style="background-image: url('{{ .Params.header_background }}');"
+    style="background-image: url('{{ partialCached "image-url.html" (dict "src" .Params.header_background) .Params.header_background }}');"
   ></div>
   {{ end }}
   {{ else }}
-  <video autoplay muted loop playsinline preload="metadata" poster="/images/landingPageRocket.webp">
+  <video autoplay muted loop playsinline preload="metadata" poster="/images/library/general/landingPageRocket.webp">
     <source src="/images/uploads/2024_trailer_ert.webm" type="video/webm" />
     <source src="/images/uploads/2024_trailer_ert.mp4" type="video/mp4" />
   </video>
@@ -27,7 +27,7 @@
           <img
             alt="EPFL Rocket Team Logo"
             class="navbar-logo"
-            src="/images/originalQuality/ERT.png"
+            src="{{ partialCached "image-url.html" (dict "src" "/images/library/branding/ERT.png" "width" 800) "/images/library/branding/ERT.png" 800 }}"
           />
         </a>
       </li>

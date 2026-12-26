@@ -20,9 +20,9 @@ Generates the static site to the `public/` directory.
 
 ### Image Optimization
 ```bash
-./convert_to_webp.sh
+hugo --minify
 ```
-Converts images to WebP format.
+Generates cached WebP variants for supported images used by the site.
 
 ## Project Structure
 
@@ -125,10 +125,14 @@ PDF.js 5.4.394 is self-hosted in `static/vendor/pdfjs/` with its Apache-2.0 lice
 
 ### Images
 
-- Place images in `static/images/`
-- Use WebP format when possible
-- Keep original quality images in `static/images/originalQuality/`
-- Reference images with absolute paths from static (e.g., `/images/path.jpg`)
+- Keep original images in `static/images/library/`, grouped by purpose (projects, sponsors, team, gallery, etc.).
+- Reference their public paths, for example `/images/library/projects/example.jpg`. The CMS stores new uploads in the
+  relevant library folder.
+- Templates use the `image-url.html` partial to generate cached WebP variants for JPEG and PNG files under `/images/`
+  or `/board/`, and resize oversized WebP files. Markdown images and the `image-url` shortcode use the same
+  processing. SVG, AVIF, GIF, video, and remote URLs are left unchanged.
+- `data/legacy_images.yml` maps former public paths to moved source files. Hugo republishes those original bytes at
+  the old URLs; keep the mappings and source files together when editing the library.
 
 ## Development Workflow
 

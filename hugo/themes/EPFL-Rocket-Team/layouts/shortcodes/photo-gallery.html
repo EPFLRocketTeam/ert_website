@@ -1,15 +1,14 @@
 {{ $images := slice }}
 {{ range seq 1 31 }}
   {{ if ne . 24 }}
-    {{ $thumbnailExtension := "webp" }}
     {{ $fullExtension := "jpg" }}
     {{ if eq . 18 }}
-      {{ $thumbnailExtension = "png" }}
       {{ $fullExtension = "png" }}
     {{ end }}
     {{ $number := printf "%02d" . }}
-    {{ $thumbnail := printf "/images/ert_photo_%s.%s" $number $thumbnailExtension }}
-    {{ $fullImage := printf "/images/ert_photo_%s.%s" $number $fullExtension }}
+    {{ $source := printf "/images/library/gallery/ert_photo_%s.%s" $number $fullExtension }}
+    {{ $thumbnail := partialCached "image-url.html" (dict "src" $source "width" 640) $source 640 }}
+    {{ $fullImage := partialCached "image-url.html" (dict "src" $source "width" 2400) $source 2400 }}
     {{ $images = $images | append (dict "thumbnail" $thumbnail "full" $fullImage "alt" (printf "EPFL Rocket Team photo %d" .)) }}
   {{ end }}
 {{ end }}

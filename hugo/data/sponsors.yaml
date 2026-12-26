@@ -2,139 +2,139 @@ prestige:
   label: MAIN
   sponsors:
     - link: https://www.epfl.ch/
-      image: /images/originalQuality/EPFL.png
+      image: /images/library/sponsors/EPFL.png
       alt: EPFL
       homepage: true
     - link: https://www.apco-technologies.eu/
-      image: /images/originalQuality/apco.png
+      image: /images/library/sponsors/apco.png
       alt: Apco Technologies
       homepage: true
     - link: https://www.constellium.com/
-      image: /images/originalQuality/Constellium.png
+      image: /images/library/sponsors/Constellium.png
       alt: Constellium
       homepage: true
     - link: https://www.linde.ch
-      image: /images/originalQuality/linde.jpg
+      image: /images/library/sponsors/linde.jpg
       alt: Linde
       homepage: true
     - link: https://www.kistler.com/en/
-      image: /images/originalQuality/KISTLER.png
+      image: /images/library/sponsors/KISTLER.png
       alt: Kistler
       homepage: true
 gold:
   label: GOLD
   sponsors:
     - link: https://www.maxongroup.ch/maxon/view/content/index
-      image: /images/originalQuality/maxon.png
+      image: /images/library/sponsors/maxon.png
       alt: maxon
       homepage: true
     - link: https://www.sbo.at/
-      image: /images/originalQuality/SBO-Logo-blue-korr.png
+      image: /images/library/sponsors/SBO-Logo-blue-korr.png
       alt: Schoeller-Bleckmann Oilfield Technology (SBO)
     - link: https://arbor.swagelok.com/en
-      image: /images/originalQuality/Swagelok.png
+      image: /images/library/sponsors/Swagelok.png
       alt: Swagelok Switzerland
       homepage: true
 silver:
   label: SILVER
   sponsors:
     - link: https://www.cadfem.net/ch/fr/home.html
-      image: /images/originalQuality/CADFEM.jpg
+      image: /images/library/sponsors/CADFEM.jpg
       alt: CADFEM
       homepage: true
     - link: https://www.latecoere.com/
-      image: /images/originalQuality/Latecoere.avif
+      image: /images/library/sponsors/Latecoere.avif
       alt: Latécoère Foundation
 bronze:
   label: BRONZE
   sponsors:
     - link: https://www.janestreet.com/
-      image: /images/originalQuality/JaneStreet.png
+      image: /images/library/sponsors/JaneStreet.png
       alt: Jane Street
     - link: https://www.swiss-aeropole.ch/
-      image: /images/originalQuality/SwissAeropole.jpg
+      image: /images/library/sponsors/SwissAeropole.jpg
       alt: Swiss Aeropole
     - link: https://www.norelem.ch/
-      image: /images/originalQuality/norelem.png
+      image: /images/library/sponsors/norelem.png
       alt: norelem
     - link: https://www.logitech.com/
-      image: /images/originalQuality/Logitech.png
+      image: /images/library/sponsors/Logitech.png
       alt: Logitech
     - link: https://www.solidworks.com/
-      image: /images/originalQuality/SolidWorks.jpg
+      image: /images/library/sponsors/SolidWorks.jpg
       alt: SOLIDWORKS
     - link: https://swiza.com/
-      image: /images/originalQuality/SWIZA.png
+      image: /images/library/sponsors/SWIZA.png
       alt: SWIZA
     - link: https://www.spacerockettechnology-shop.de/en/
-      image: /images/originalQuality/rocket_science.png
+      image: /images/library/sponsors/rocket_science.png
       alt: Space Rocket Technology
     - link: https://www.exellocation.ch/
-      image: /images/originalQuality/ExelLocation.png
+      image: /images/library/sponsors/ExelLocation.png
       alt: Exel Location
     - link: https://www.abbox.ch/
-      image: /images/originalQuality/ABBoxSA.png
+      image: /images/library/sponsors/ABBoxSA.png
       alt: AB Box SA
     - link: https://www.swisscom.ch/
-      image: /images/originalQuality/Swisscom.png
+      image: /images/library/sponsors/Swisscom.png
       alt: Swisscom
     - link: https://www.cfturbo.com/
-      image: /images/originalQuality/CFturbo.png
+      image: /images/library/sponsors/CFturbo.png
       alt: CFturbo
     - link: https://aisler.net
-      image: /images/originalQuality/AISLER.png
+      image: /images/library/sponsors/AISLER.png
       alt: Aisler
 support:
   label: SUPPORT
   sponsors:
     - link: https://www.jaksa.si/
-      image: /images/originalQuality/Jaksa.png
+      image: /images/library/sponsors/Jaksa.png
       alt: Jakša Solenoid Valves
     - link: https://www.ballons-castellane.ch/
-      image: /images/originalQuality/BallonsChateauDOex.svg
+      image: /images/library/sponsors/BallonsChateauDOex.svg
       alt: Ballons du Château-d'Oex
     - link: https://www.gcm.ch/fr
-      image: /images/originalQuality/GCM-SA.jpg
+      image: /images/library/sponsors/GCM-SA.jpg
       alt: GCM SA
     - link: https://chiwi.ch/
-      image: /images/originalQuality/ChiWi.png
+      image: /images/library/sponsors/ChiWi.png
       alt: ChiWi Stiftung
     - link: https://thecountdowncompany.ch/
-      image: /images/originalQuality/TheCountdownCompany.png
+      image: /images/library/sponsors/TheCountdownCompany.png
       alt: The Countdown Company
     - link: https://space.epfl.ch/
-      image: /images/originalQuality/EPFLSpaceCenter.png
+      image: /images/library/sponsors/EPFLSpaceCenter.png
       alt: EPFL Space Center
     - link: https://www.epfl.ch/research/facilities/scitas/
-      image: /images/originalQuality/EPFLscitas.jpg
+      image: /images/library/sponsors/EPFLscitas.jpg
       alt: EPFL SCITAS
     - link: https://www.epfl.ch/schools/enac/gis/
-      image: /images/originalQuality/GIS-Platform.svg
+      image: /images/library/sponsors/GIS-Platform.svg
       alt: GIS Platform
     - link: https://kulite.com/
-      image: /images/originalQuality/kulite.png
+      image: /images/library/sponsors/kulite.png
       alt: Kulite
     - link: https://inartis.ch/
-      image: /images/originalQuality/InArTiS.png
+      image: /images/library/sponsors/InArTiS.png
       alt: Inartis Foundation
     - link: https://www.loro.ch/fr
-      image: /images/originalQuality/LoterieRomande.png
+      image: /images/library/sponsors/LoterieRomande.png
       alt: Loterie Romande
     - link: https://www.empa.ch/web/empa/advanced-materials-and-surfaces
-      image: /images/originalQuality/Empa.jpg
+      image: /images/library/sponsors/Empa.jpg
       alt: Empa
     - link: https://www.epfl.ch/labs/lpac/
-      image: /images/originalQuality/LPAC.jpg
+      image: /images/library/sponsors/LPAC.jpg
       alt: LPAC
     - link: https://www.epfl.ch/labs/skil/
-      image: /images/originalQuality/Skill.png
+      image: /images/library/sponsors/Skill.png
       alt: SKIL
     - link: https://space-innovation.ch/
-      image: /images/originalQuality/SpaceInnovation.png
+      image: /images/library/sponsors/SpaceInnovation.png
       alt: Space Innovation
     - link: https://www.fondation-novandi.ch/
-      image: /images/originalQuality/FondationNovandi.jpg
+      image: /images/library/sponsors/FondationNovandi.jpg
       alt: Fondation Novandi
     - link: https://www.reqview.com/
-      image: /images/originalQuality/ReqView.svg
+      image: /images/library/sponsors/ReqView.svg
       alt: ReqView

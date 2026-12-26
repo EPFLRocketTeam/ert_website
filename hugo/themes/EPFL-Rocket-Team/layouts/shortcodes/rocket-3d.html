@@ -1,16 +1,16 @@
 {{- /*
   Interactive 3D model (orbit all around, zoom, pan, fullscreen).
   Usage in content:  {{< rocket-3d >}}
-  Optional params:   src="/models/firehorn_ii.glb" poster="/images/op/op_firehorn.webp" title="Firehorn II"
+  Optional params:   src="/models/firehorn_ii.glb" poster="/images/library/projects/op_firehorn.webp" title="Firehorn II"
   Uses static/js/firehorn-viewer.min.js (source: tools/firehorn-viewer). The files are only
   downloaded when the block gets near the screen; the poster stays if WebGL isn't available.
 */ -}}
 {{- $src := .Get "src" | default "/models/firehorn_ii.glb" -}}
-{{- $poster := .Get "poster" | default "/images/op/op_firehorn.webp" -}}
+{{- $poster := .Get "poster" | default "/images/library/projects/op_firehorn.webp" -}}
 {{- $title := .Get "title" | default "Firehorn II" -}}
 <div class="rocket3d" data-src="{{ $src }}" data-draco="/vendor/draco/" data-script="/js/firehorn-viewer.min.js">
   <div class="rocket3d__stage" role="img" aria-label="Interactive 3D model of {{ $title }}">
-    <img class="rocket3d__poster" src="{{ $poster }}" alt="{{ $title }}" loading="lazy">
+    <img class="rocket3d__poster" src="{{ partialCached "image-url.html" (dict "src" $poster) $poster }}" alt="{{ $title }}" loading="lazy">
     <div class="rocket3d__loading" hidden>Loading 3D model…</div>
     <div class="rocket3d__hint" aria-hidden="true">Hold Ctrl (⌘ on Mac) and scroll to zoom</div>
   </div>

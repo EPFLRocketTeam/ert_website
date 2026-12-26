@@ -1,0 +1,2 @@
+{{- $src := .Get "src" -}}
+{{- partialCached "image-url.html" (dict "src" $src) $src -}}

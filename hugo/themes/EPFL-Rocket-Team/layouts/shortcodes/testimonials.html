@@ -13,7 +13,7 @@
           “{{ .quote }}”
         </div>
         <div class="testimonial-bio">
-          <img loading="lazy" src="{{ .image }}" alt="{{ .name }}">
+          <img loading="lazy" src="{{ partialCached "image-url.html" (dict "src" .image "width" 800) .image 800 }}" alt="{{ .name }}">
           <div class="testimonial-bio-text">
             <h3 style="margin: 0;">{{ .name }}</h3>
             <p style="margin: 0;">{{ .role }}</p>

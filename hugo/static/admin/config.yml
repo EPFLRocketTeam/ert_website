@@ -9,8 +9,8 @@ backend:
 site_url: https://epflrocketteam.ch
 logo_url: /icons/favicon.png
 
-media_folder: "hugo/static/images"
-public_folder: "/images"
+media_folder: "hugo/static/images/library/general"
+public_folder: "/images/library/general"
 
 output:
   omit_empty_optional_fields: true
@@ -101,8 +101,8 @@ collections:
         icon: "badge"
         file: "hugo/data/board_members.yml"
         format: "yaml"
-        media_folder: "/hugo/static/board"
-        public_folder: "/board"
+        media_folder: "/hugo/static/images/library/team/board"
+        public_folder: "/images/library/team/board"
         preview_path: "/about/board/"
         fields:
           - label: "Board Members"
@@ -116,7 +116,7 @@ collections:
             fields:
               - { label: "Full Name", name: "name", widget: "string" }
               - { label: "Position / Role", name: "position", widget: "string" }
-              - { label: "Photo", name: "image", widget: "image", default: "/board/DefaultProfile.png" }
+              - { label: "Photo", name: "image", widget: "image", default: "/images/library/team/board/DefaultProfile.png" }
               - { label: "Photo Horizontal Crop", name: "object_position", widget: "string", required: false, hint: "Optional CSS horizontal position, e.g. 50% (center) or 58%" }
               - label: "Photo Fit"
                 name: "object_fit"
@@ -132,8 +132,8 @@ collections:
         icon: "handshake"
         file: "hugo/data/sponsors.yaml"
         format: "yaml"
-        media_folder: "/hugo/static/images/originalQuality"
-        public_folder: "/images/originalQuality"
+        media_folder: "/hugo/static/images/library/sponsors"
+        public_folder: "/images/library/sponsors"
         preview_path: "/sponsors/"
         fields:
           - label: "Main / Prestige Sponsors"
@@ -241,8 +241,8 @@ collections:
         icon: "rocket_launch"
         file: "hugo/data/homepage_projects.yml"
         format: "yaml"
-        media_folder: "/hugo/static/images/op"
-        public_folder: "/images/op"
+        media_folder: "/hugo/static/images/library/projects"
+        public_folder: "/images/library/projects"
         preview_path: "/"
         fields:
           - { label: "Section Heading", name: "heading", widget: "string" }
@@ -266,8 +266,8 @@ collections:
         icon: "format_quote"
         file: "hugo/data/testimonials.yml"
         format: "yaml"
-        media_folder: "/hugo/static/images"
-        public_folder: "/images"
+        media_folder: "/hugo/static/images/library/general"
+        public_folder: "/images/library/general"
         preview_path: "/"
         fields:
           - label: "Testimonials"
@@ -289,6 +289,8 @@ collections:
         icon: "diversity_3"
         file: "hugo/data/team_members.yml"
         format: "yaml"
+        media_folder: "/hugo/static/images/library/team"
+        public_folder: "/images/library/team"
         preview_path: "/about/"
         fields:
           - { label: "Season / Year", name: "year", widget: "string", default: "2026 - 2027" }
@@ -330,8 +332,8 @@ collections:
     description: "Edit existing rocket projects or create a new project page."
     folder: "hugo/content/projects"
     path: "{{slug}}/_index"
-    media_folder: "/hugo/static/images"
-    public_folder: "/images"
+    media_folder: "/hugo/static/images/library/projects"
+    public_folder: "/images/library/projects"
     create: true
     thumbnail: "header_background"
     summary: "{{title}}"

@@ -9,7 +9,7 @@
       {{- with $tier }}
         {{- range .sponsors }}
           {{- if .homepage }}
-    <div class="column"><img loading="lazy" src="{{ .image }}" alt="{{ .alt }}"></div>
+    <div class="column"><img loading="lazy" src="{{ partialCached "image-url.html" (dict "src" .image "width" 800) .image 800 }}" alt="{{ .alt }}"></div>
           {{- end }}
         {{- end }}
       {{- end }}

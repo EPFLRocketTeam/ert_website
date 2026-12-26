@@ -7,6 +7,18 @@ defaultContentLanguage = "en"
 # Generate a nice robots.txt for SEO
 enableRobotsTXT = true
 
+[[module.mounts]]
+  source = "static"
+  target = "static"
+
+[[module.mounts]]
+  source = "static"
+  target = "assets/site-media"
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
 [[menu.main]]
   name = "Shop"
   url = "https://shop.epflrocketteam.ch/"
@@ -59,7 +71,7 @@ enableRobotsTXT = true
   # to your site. Ignored if `generateSocialCard = true`. For more information
   # about previews, see https://gohugo.io/templates/internal#twitter-cards and
   # https://gohugo.io/templates/internal#open-graph
-  images = ["/images/ShareCardERT.webp"]
+  images = ["/images/library/branding/ShareCardERT.webp"]
 
   # This title is used as the site_name on the Hugo's internal opengraph
   # structured data template

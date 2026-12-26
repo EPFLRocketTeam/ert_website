@@ -1,0 +1,16 @@
+{{- $src := .src -}}
+{{- $width := .width | default 1600 -}}
+{{- $result := $src -}}
+{{- $path := strings.TrimPrefix "/" $src -}}
+{{- if and (or (hasPrefix $src "/images/") (hasPrefix $src "/board/")) (in (slice ".jpg" ".jpeg" ".png" ".webp") (lower (path.Ext $path))) -}}
+  {{- with resources.Get (printf "site-media/%s" $path) -}}
+    {{- if gt .Width $width -}}
+      {{- $result = (.Resize (printf "%dx webp q82" $width)).RelPermalink -}}
+    {{- else if ne (lower (path.Ext $path)) ".webp" -}}
+      {{- $result = (.Process "webp q82").RelPermalink -}}
+    {{- end -}}
+  {{- else -}}
+    {{- warnf "Image not found for processing: %s" $src -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

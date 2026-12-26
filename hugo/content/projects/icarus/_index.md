@@ -3,7 +3,7 @@ title: "Icarus"
 subtitle: "RESEARCH PROJECT"
 header_title: "ICARUS"
 header_text: "Founded in 2020, ICARUS is a research and development project on active control technologies for future rocket teams. These technologies are crucial throughout the flight to control the trajectory and its smooth progress. The main objective is also to get our rockets back by landing them propulsively by reigniting their engines, thus training students in technologies that are crucial to lowering the cost to reach space."
-header_background: "/images/originalQuality/Icarus-Background.png"
+header_background: "/images/library/projects/Icarus-Background.png"
 date: 2025-03-13T19:36:30+01:00
 layout: single
 padding: 30px
@@ -78,7 +78,7 @@ Due to the complexity of the task and the number of parameters taken into accoun
 
 {{< flexbox gap="30px" align="center" >}}
 <div style="flex: 1; max-width: 400px;">
-  <img src="/images/originalQuality/icarus-image2.png" style="width: 100%; height: auto; object-fit: contain;" alt="Icarus Hopper Overview">
+  <img src="{{< image-url src="/images/library/projects/icarus-image2.png" >}}" style="width: 100%; height: auto; object-fit: contain;" alt="Icarus Hopper Overview">
 </div>
 <div style="flex: 1; min-width: 300px;">
   <p>The Hopper, a pioneering vehicle showing off the ERT versatility, is a new vehicle with custom control systems and homemade structure, GNC algorithms and electronics. Capable of propulsive landing, propelled by our bi-liquid ethanol-N2O DEMO A3 engine.</p>
@@ -86,24 +86,24 @@ Due to the complexity of the task and the number of parameters taken into accoun
 {{< /flexbox >}}
 
 
-{{< component-section component="AVIONICS BAY" image="/images/originalQuality/icarus-image7.png" >}}
+{{< component-section component="AVIONICS BAY" image="/images/library/projects/icarus-image7.png" >}}
 Composed of 4 main parts, the avionics hardware collects the sensor data, treats it and feeds it to GNC to subsequently actuate the engine.
 {{< /component-section >}}
 
-{{< component-section component="UPPER STRUCTURE" image="/images/originalQuality/icarus-image6.png" >}}
+{{< component-section component="UPPER STRUCTURE" image="/images/library/projects/icarus-image6.png" >}}
 The Hopper's Upper Structure consists of a SRAD coaxial tank, a COPV tank, the Avionics bay, and the Battery box.
 
 {{< /component-section >}}
 
-{{< component-section component="MIDDLE STRUCTURE" image="/images/originalQuality/icarus-image5.png" >}}
+{{< component-section component="MIDDLE STRUCTURE" image="/images/library/projects/icarus-image5.png" >}}
 As the central part of the Hopper, the Middle Structure consists as a interface between legs and Upper structure. Mounted on it are the batteries, the flight termination system, COPV, and propulsion interfaces.
 {{< /component-section >}}
 
-{{< component-section component="GIMBAL" image="/images/originalQuality/icarus-image3.png" >}}
+{{< component-section component="GIMBAL" image="/images/library/projects/icarus-image3.png" >}}
 Built with cross-spring pivots, the 2 degree of freedom gimbal mechanism assures Thrust Vector Control (TVC) required to develop an actively controlled hopper vehicle.
 {{< /component-section >}}
 
-{{< component-section component="LEGS" image="/images/originalQuality/icarus-image4.png" >}}
+{{< component-section component="LEGS" image="/images/library/projects/icarus-image4.png" >}}
 Designed to land the Hopper and absorb a 10g vertical deceleration equivalent to a 1.5 meters drop. The legs of the Hopper consist of one central leg equipped with a damper and two lateral legs.
 
 {{< /component-section >}}
@@ -124,7 +124,7 @@ The drone’s structure combines carbon and aluminum tubes, spring steel blades,
 
 
 <div align="center">
-  <img src="/images/originalQuality/icarus-image1.png" style="margin: 0; max-width: 100%; height: auto; max-height: 16rem; width: auto; object-fit: {{ .Get "object-fit" | default "contain" }};"/>
+  <img src="{{< image-url src="/images/library/projects/icarus-image1.png" >}}" style="margin: 0; max-width: 100%; height: auto; max-height: 16rem; width: auto; object-fit: {{ .Get "object-fit" | default "contain" }};"/>
   <div style="font-family:'Aspekta-300'; font-size: 1.15rem; width:50%">
   Made from functionally efficient, innovative bi-material 3D-printed (PETG + TPU), the 3-pylon, 3 legs drone design is lighter, more flexible and allows better disassembly.
   </div>

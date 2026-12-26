@@ -50,13 +50,27 @@ The Hugo `.dockerignore` excludes generated output, editor files, and `.env` sec
 
 Run `hugo --minify` from `hugo/` to generate a production build in `hugo/public/`.
 
+### Images
+
+Source images are organised under `hugo/static/images/library/` by purpose, including `projects/`, `sponsors/`,
+`team/`, and `gallery/`. The CMS uploads to the appropriate library folder. Keep source images in their original
+format; Hugo generates cached WebP variants for JPEG and PNG images under `/images/` and `/board/`, and resizes
+oversized WebP images. This applies where the site's templates or Markdown image renderer use the image processor.
+SVG, AVIF, GIF, video, and external images are left unchanged. For raw HTML, use the `image-url` shortcode; template
+authors can use the `image-url.html` partial.
+
+Existing image URLs are preserved by `hugo/data/legacy_images.yml`: Hugo publishes the original bytes at each old URL
+as well as the organised source path. Do not remove a mapped source without updating that compatibility mapping.
+Originals remain publicly available, so this migration reduces image transfer sizes but not published site size.
+The first build may take several minutes; Docker builds cache generated variants when BuildKit's cache is retained.
+
 ## Sveltia CMS (`/admin/`)
 
 A browser-based content editor powered by **Sveltia CMS** is served as static files from `hugo/static/admin/` (no Node build step required).
 
 - Configuration: `hugo/static/admin/config.yml`
 - Editable collections:
-  - **Site Data**: `hugo/data/board_members.yml` (photos in `hugo/static/board/`), `hugo/data/team_members.yml`, `hugo/data/sponsors.yaml` (logos in `hugo/static/images/originalQuality/`, with `homepage` toggle for featured homepage sponsors), `hugo/data/semester_projects.yml`, `hugo/data/open_positions.yml`, `hugo/data/homepage_projects.yml`, and `hugo/data/testimonials.yml`
+  - **Site Data**: `hugo/data/board_members.yml` (photos in `hugo/static/images/library/team/board/`), `hugo/data/team_members.yml`, `hugo/data/sponsors.yaml` (logos in `hugo/static/images/library/sponsors/`, with `homepage` toggle for featured homepage sponsors), `hugo/data/semester_projects.yml`, `hugo/data/open_positions.yml`, `hugo/data/homepage_projects.yml`, and `hugo/data/testimonials.yml`
   - **Projects**: `hugo/content/projects/` (overview page + individual projects with specs, highlights, FAQ, and call-to-action banners)
   - **Pages**: all standalone pages under `hugo/content/`
   - **Posts**: `hugo/content/posts/`
@@ -67,4 +81,8 @@ A browser-based content editor powered by **Sveltia CMS** is served as static fi
 
 ## Validation
 
-There is no automated test suite configured. A Hugo production build (`hugo --minify`) validates templates and generates the site; the Dokploy Docker build runs the same Hugo production build inside its builder stage.
+A Hugo production build (`hugo --minify`) validates templates and generates the site; the Dokploy Docker build runs
+the same Hugo production build inside its builder stage.
+
+After building, run `sh tests/check-image-output.sh public` from `hugo/` to verify legacy image URLs and representative
+processed images.

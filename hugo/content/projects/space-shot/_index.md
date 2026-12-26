@@ -3,7 +3,7 @@ title: "Space Shot"
 subtitle: "SPACE SHOT PROJECT"
 header_title: "SPACE SHOT"
 header_text: "Space Shot is EPFL Rocket Team's mission to reach space with a student-developed rocket. The project brings students together to tackle the challenges of a suborbital flight."
-header_background: "/images/space-shot-cover.webp"
+header_background: "/images/library/projects/space-shot-cover.webp"
 layout: single
 padding: 30px
 callToAction:
@@ -23,7 +23,7 @@ specs:
 {{< flexbox >}}
   {{< specs >}}
   <div style="flex: 1; min-width: 250px; display: flex; justify-content: center; align-items: center;">
-    <img src="/images/space-shot-logo.webp" alt="Space Shot project emblem" style="max-width: 100%; max-height: 18rem;" loading="lazy">
+    <img src="{{< image-url src="/images/library/projects/space-shot-logo.webp" >}}" alt="Space Shot project emblem" style="max-width: 100%; max-height: 18rem;" loading="lazy">
   </div>
 {{< /flexbox >}}
 
