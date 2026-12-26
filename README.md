@@ -50,6 +50,12 @@ The Hugo `.dockerignore` excludes generated output, editor files, and `.env` sec
 
 Run `hugo --minify` from `hugo/` to generate a production build in `hugo/public/`.
 
+### LLM-friendly index
+
+Hugo generates `/llms.txt` at build time from published page titles and descriptions. It uses a page's `description`
+front matter, falling back to `header_text`; the introduction comes from the site description in `hugo/hugo.toml`.
+The file helps compatible AI tools discover the site's content, but does not guarantee discovery or inclusion.
+
 ### Images
 
 Source images are organised under `hugo/static/images/library/` by purpose, including `projects/`, `sponsors/`,
@@ -86,3 +92,4 @@ the same Hugo production build inside its builder stage.
 
 After building, run `sh tests/check-image-output.sh public` from `hugo/` to verify legacy image URLs and representative
 processed images.
+Run `sh tests/check-llms-output.sh public` to verify the generated LLM index and its page links.

@@ -25,11 +25,17 @@ enableRobotsTXT = true
   weight = 7
 
 [outputs]
-  home = ["HTML", "RSS", "ContactSettings"]
+  home = ["HTML", "RSS", "ContactSettings", "LLMSTXT"]
 
 [outputFormats.ContactSettings]
   mediaType = "application/json"
   baseName = "contact-settings"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.LLMSTXT]
+  mediaType = "text/plain"
+  baseName = "llms"
   isPlainText = true
   notAlternative = true
 

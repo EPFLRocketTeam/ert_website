@@ -11,6 +11,9 @@
 
     {{- partial "seo_tags.html" . -}}
     <meta name="referrer" content="no-referrer-when-downgrade" />
+    {{ with .Site.Home.OutputFormats.Get "LLMSTXT" -}}
+    <link rel="describedby" type="text/plain" href="{{ .RelPermalink }}">
+    {{ end -}}
 
     <!-- {{ $style := print (default "original" .Site.Params.themeStyle) ".css" | resources.Get | minify }}
       <link href="{{ $style.RelPermalink }}" rel="stylesheet"> -->

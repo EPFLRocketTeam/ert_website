@@ -1,0 +1,20 @@
+{{- printf "# %s\n\n> %s\n" .Site.Title .Site.Params.description -}}
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Permalink" "ne" "" -}}
+{{- $groups := slice
+  (dict "title" "Pages" "pages" (where $pages "Section" "ne" "projects"))
+  (dict "title" "Projects" "pages" (where $pages "Section" "projects"))
+-}}
+{{- range $groups }}
+
+## {{ .title }}
+{{- if eq .title "Pages" }}
+{{ printf "\n- [Home](%s)" site.Home.Permalink -}}
+{{- end }}
+{{- range .pages.ByTitle }}
+{{- $title := .Title | replaceRE `([\[\]\\])` `\$1` -}}
+{{- $description := default .Params.header_text .Description | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 240 -}}
+{{ printf "\n- [%s](%s)" $title .Permalink -}}
+{{- with $description }}: {{ . }}{{ end -}}
+{{- end }}
+{{ end }}
