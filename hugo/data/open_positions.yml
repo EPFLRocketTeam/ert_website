@@ -20,6 +20,8 @@ groups:
         requirements:
           - label: Skills required
             text: French and English, German a real plus. All sections of EPFL, HEC or HEIG-VD welcome.
+      - title: Head of IT (from Feb 2027)
+        description: Our IT team is responsible for maintaining and developing the association's digital infrastructure, including our website, internal tools and automation systems. Whether you have experience or are just getting started, your motivation and curiosity are what matter most.
       - title: IT Team Member
         description: Our IT team is responsible for maintaining and developing the association's digital infrastructure, including our website, internal tools and automation systems. Whether you have experience or are just getting started, your motivation and curiosity are what matter most. This team is led by the Head of IT.
         requirements:
